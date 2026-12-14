@@ -1,0 +1,13 @@
+{
+  "name": "Ensemble v3",
+  "date": "2026-12-11",
+  "formula": "score = ( sqrt(RF5 * TS) + ET32 ) / 2",
+  "threshold": 0.41,
+  "change": "feb -> dm_mean (mean of Dec, Jan, Feb, Mar DW built rise, village drift removed); jfm_n -> dm_n",
+  "labels": 1905,
+  "real": 465,
+  "unseen": {
+    "fresh5": "TP 43 FP 14 FN 22 TN 220, P 75 R 66",
+    "best5": "TP 111 FP 83 FN 122 TN 754, P 57 R 48 (unreviewed labels)"
+  }
+}
