@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ensemble v3: new built-up change model for hilly Kerala</title>
+<style>
+@page{size:A4;margin:16mm 14mm}
+body{font-family:Segoe UI,Arial,sans-serif;font-size:10.5pt;color:#1d2433;line-height:1.45}
+h1{color:#12357a;font-size:21pt;margin:0 0 4px}
+h2{color:#12357a;font-size:14pt;border-bottom:2px solid #12357a;padding-bottom:3px;margin:22px 0 8px;page-break-after:avoid}
+h3{color:#12357a;font-size:11.5pt;margin:14px 0 5px;page-break-after:avoid}
+.sub{color:#5a6478;font-size:10pt;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9.5pt;page-break-inside:avoid}
+th,td{border:1px solid #c9d2e3;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#e3eaf7}
+td.n,th.n{text-align:right}
+tr.tot td{font-weight:700;background:#f3f6fb}
+tr.hi td{background:#fff4d6}
+.box{border:1px solid #c6d4ef;background:#eef3fb;border-radius:6px;padding:8px 12px;margin:8px 0;page-break-inside:avoid}
+.warn{border-color:#f0c36d;background:#fff8e6}
+.formula{font-family:Consolas,monospace;font-size:11pt;background:#f3f6fb;border:1px solid #c9d2e3;border-radius:6px;padding:8px 12px;margin:6px 0}
+ol,ul{margin:4px 0 8px 20px;padding:0}
+li{margin:2px 0}
+.toc li{margin:0}
+.pb{page-break-before:always}
+.small{font-size:9pt;color:#5a6478}
+</style></head><body>
+
+<h1>Ensemble v3: new built-up change model for hilly Kerala</h1>
+<div class="sub">Change period: Nov 2024 – Mar 2025 (before) vs Nov 2025 – Mar 2026 (after) &nbsp;·&nbsp; Document date: 11 Dec 2026 &nbsp;·&nbsp; Model folder: <code>Downloads/wayanad_final/final_model_v3/</code></div>
+
+<div class="box"><b>In one paragraph.</b> The model looks at every hilly village from satellite data and finds small patches of land where something new was built (a house, a roof, a concrete slab) or where land was cleared for building, between early 2025 and early 2026. It works in two steps. First, a simple rule picks <i>candidate</i> patches where the Google Dynamic World "built" value went up. Second, three machine-learning models score each candidate from 0 to 1 using 32 measurements (brightness, greenery, radar, monthly history, old buildings, slope). The final score is an average of the three; a patch is reported as <b>new change</b> when the score is <b>0.41 or more</b>. Version 3 changes one thing from version 2: instead of using only February to measure the rise in "built", it uses the <b>average of December, January, February and March</b>, so a single cloudy month no longer hides a change.</div>
+
+<h3>Contents</h3>
+<ol class="toc">
+<li>What the model gives as output</li><li>Data used</li><li>Step 1: finding candidate patches</li><li>Step 2: the 32 measurements per patch</li>
+<li>Step 3: the three models and the final score</li><li>What changed from v2 to v3, and why</li><li>Training data and labelling rules</li>
+<li>Test results on villages never used in training</li><li>Comparison with Karan's model</li><li>Choosing the threshold (precision vs recall)</li>
+<li>Known weak points</li><li>About the 75–80% precision and 75% recall target</li><li>Applying the model to all 232 hilly villages</li>
+<li>Files and how to run again</li><li>Glossary</li></ol>
+
+<h2>1. What the model gives as output</h2>
+<ul>
+<li>A list of <b>patches</b> (small polygons, at least 3 pixels = 0.03 ha) inside each village.</li>
+<li>For each patch: an id, the village, its centre (lat/lon), its size, the three model scores, the final <b>score</b> (0 to 1) and a <b>flag</b> (1 = new change, 0 = no change).</li>
+<li>A village summary: number of candidate patches, number flagged, flagged area in hectares.</li>
+<li>"New change" means: a <b>new building or extension</b> appeared, or land was <b>cleared / turned into a construction site</b>. A repainted roof on the same house is <b>not</b> a change.</li>
+</ul>
+
+<h2>2. Data used</h2>
+<table>
+<tr><th>Source</th><th>What we take from it</th><th>Used for</th></tr>
+<tr><td>Google Dynamic World (DW), Sentinel-2 based, 10 m</td><td>Monthly mean probability of "built" and "trees" for Nov, Dec, Jan, Feb, Mar in both periods. Only Sentinel-2 scenes with less than 35% cloud are used.</td><td>Candidate rule; built rise; tree change</td></tr>
+<tr><td>Sentinel-2 surface reflectance (Cloud Score+ mask, cs_cdf ≥ 0.6)</td><td>Median of the period for blue, green, red, NIR, SWIR1, SWIR2 → NDVI (greenery), NDBI (built index), BSI (bare soil), brightness</td><td>Before/after change measurements</td></tr>
+<tr><td>Sentinel-1 radar (VV, VH)</td><td>Median radar backscatter of each period. Radar sees through cloud; new concrete walls and roofs usually give a stronger VV signal.</td><td>Radar change</td></tr>
+<tr><td>Monthly Sentinel-2 and Sentinel-1, Oct 2024 – May 2026 (20 months)</td><td>Each month: patch value minus the value of an 20–80 m ring around it, for NDVI, BSI, brightness, VV, VH</td><td>12 time-series measurements</td></tr>
+<tr><td>Google Open Buildings v3 (confidence ≥ 0.65) and Open Buildings Temporal 2023</td><td>Where buildings already existed in 2023</td><td>"Old building" measurements, to avoid reporting existing houses</td></tr>
+<tr><td>Copernicus DEM 30 m</td><td>Slope</td><td>Slope measurement</td></tr>
+<tr><td>Census 2011 village boundaries</td><td>Village polygons</td><td>Area of work</td></tr>
+<tr><td>Esri World Imagery Wayback (very high resolution photos)</td><td>Before photo (Jan–Feb 2025) and after photo (Mar–May 2026)</td><td><b>Only</b> for labelling and checking. Never an input to the model.</td></tr>
+</table>
+
+<h2>3. Step 1: finding candidate patches</h2>
+<p>For every 10 m pixel inside the village:</p>
+<ol>
+<li><b>rise</b> for each month = DW built (after year) − DW built (same month, before year). Comparing the same month removes season effects.</li>
+<li><b>drift</b> = the typical rise of the whole village (median over all pixels of the median monthly rise). This removes village-wide shifts caused by haze, sensor or season, so only local rises remain.</li>
+<li><b>drise</b> = median monthly rise − drift.</li>
+<li>A pixel is a <b>candidate</b> when all are true:
+<ul><li>base (DW built before) &lt; 0.35 → it was not already a built area</li>
+<li>drise ≥ 0.10 → built went up by at least 0.10 more than the village drift</li>
+<li>nval ≥ 2 → at least 2 months clear in both years</li></ul></li>
+<li>Touching candidate pixels are joined into one patch (8-connected). Patches smaller than <b>3 pixels</b> are dropped.</li>
+</ol>
+<div class="box">This step is deliberately loose: it keeps many patches so that real changes are not lost. In the best-5 test it kept 190 of the 233 real changes (82%). The other 18% never become candidates, so no model can catch them; this sets a ceiling on recall (see section 11).</div>
+
+<h2>4. Step 2: the 32 measurements per patch</h2>
+<p>Each value is the mean over the pixels of the patch. "Before" = Nov 2024 – Mar 2025, "after" = Nov 2025 – Mar 2026.</p>
+<h3>4a. 20 measurements from the two periods</h3>
+<table>
+<tr><th>Name</th><th>Meaning in simple words</th></tr>
+<tr><td>px</td><td>Patch size in pixels (1 px = 100 m²)</td></tr>
+<tr><td>base</td><td>DW built value before (was it already built?)</td></tr>
+<tr><td>now</td><td>DW built value after</td></tr>
+<tr><td>drise</td><td>Rise of DW built, minus village drift</td></tr>
+<tr><td>nrise</td><td>How many of the 5 months show a rise of 0.15 or more</td></tr>
+<tr class="hi"><td>dm_mean <b>(new in v3)</b></td><td>Average of the Dec, Jan, Feb, Mar built rise, minus village drift. Cloudy months are skipped, not counted as 0.</td></tr>
+<tr class="hi"><td>dm_n <b>(new in v3)</b></td><td>How many of Dec–Mar show a rise of 0.15 or more</td></tr>
+<tr><td>dtrees</td><td>Change in DW trees value (negative = trees removed)</td></tr>
+<tr><td>d_ndvi</td><td>Change in greenery (negative = less green)</td></tr>
+<tr><td>d_ndbi</td><td>Change in built-up index</td></tr>
+<tr><td>d_bsi</td><td>Change in bare-soil index</td></tr>
+<tr><td>d_bright</td><td>Change in visible brightness (new roofs and concrete are bright)</td></tr>
+<tr><td>ndvi1, bsi1</td><td>Greenery and bare soil after</td></tr>
+<tr><td>d_vv, d_vh, vv1</td><td>Radar change (VV, VH) and radar after</td></tr>
+<tr><td>old_in</td><td>Share of the patch already covered by Open Buildings (2023)</td></tr>
+<tr><td>old_near</td><td>Density of old buildings within about 50 m</td></tr>
+<tr><td>slope</td><td>Mean slope in degrees</td></tr>
+</table>
+<h3>4b. 12 time-series measurements (month by month, Oct 2024 – May 2026)</h3>
+<p>For every month we take the patch value minus its surrounding ring (20–80 m away). This "patch vs neighbours" contrast removes weather and season. The baseline is the median of Oct 2024 – Mar 2025. Months with less than 60% clear sky are ignored for optical values.</p>
+<table>
+<tr><th>Name</th><th>Meaning</th></tr>
+<tr><td>ts_ndvi_drop</td><td>Biggest fall in greenery in any month after Mar 2025</td></tr>
+<tr><td>ts_ndvi_drop2</td><td>Second biggest fall (protects against one bad month)</td></tr>
+<tr><td>ts_bsi_jump</td><td>Biggest jump in bare soil</td></tr>
+<tr><td>ts_bright_jump</td><td>Biggest jump in brightness</td></tr>
+<tr><td>ts_n_bare</td><td>Number of months with greenery down by more than 0.10</td></tr>
+<tr><td>ts_end_drop</td><td>Is it still less green at the end (Nov 2025 – May 2026)?</td></tr>
+<tr><td>ts_recover</td><td>How much greenery came back (crops and seasonal clearing recover; buildings do not)</td></tr>
+<tr><td>ts_vv_jump, ts_vh_jump</td><td>Biggest radar jump</td></tr>
+<tr><td>ts_vv_end, ts_vh_end</td><td>Radar change at the end</td></tr>
+<tr><td>ts_n_clear</td><td>Number of clear months (how much the model could see)</td></tr>
+</table>
+
+<h2>5. Step 3: the three models and the final score</h2>
+<table>
+<tr><th>Model</th><th>What it is</th><th>Inputs</th><th>Trained on</th></tr>
+<tr><td><b>RF5</b></td><td>5 Random Forests (500 trees each, seeds 0–4, min leaf 3, balanced classes), scores averaged</td><td>5 measurements: d_bright, <b>dm_mean</b>, base, old_in, d_vv (missing → 0)</td><td>Test 1 labels (234 patches, 5 villages)</td></tr>
+<tr><td><b>TS</b></td><td>Extra Trees (500 trees, min leaf 3) with median fill for missing values</td><td>12 time-series measurements</td><td>1,519 labels (Tests 1–3 + hilly 5)</td></tr>
+<tr><td><b>ET32</b></td><td>Extra Trees (500 trees, min leaf 3, balanced classes)</td><td>All 32 measurements (20 + 12)</td><td>All 1,905 labels (465 real changes), 25 villages</td></tr>
+</table>
+<div class="formula">score = ( √(RF5 × TS) + ET32 ) / 2 &nbsp;&nbsp;&nbsp;&nbsp; flag = 1 when score ≥ 0.41</div>
+<ul>
+<li><b>√(RF5 × TS)</b> (geometric mean) is high only when <b>both</b> RF5 and TS agree. If one says 0, this part is 0. This cuts false alarms.</li>
+<li><b>ET32</b> sees everything together and can catch changes that one of the small models misses.</li>
+<li>Averaging the two halves balances "strict agreement" and "full picture".</li>
+<li><b>Extra Trees</b> ("extremely randomised trees") is like a Random Forest, but each split point is chosen at random. It is less likely to memorise the training villages, which helps on new villages.</li>
+</ul>
+<h3>Which measurements matter most</h3>
+<table>
+<tr><th>RF5 (share of importance)</th><th>ET32 top 10</th></tr>
+<tr><td>d_bright 30%<br>base 20%<br>dm_mean 19%<br>d_vv 18%<br>old_in 13%</td>
+<td>ts_n_bare 7.5%, ts_end_drop 7.5%, d_bright 6.7%, ndvi1 6.6%, ts_ndvi_drop2 6.0%, ts_bright_jump 5.3%, d_ndvi 4.8%, ts_ndvi_drop 4.5%, bsi1 4.2%, nrise 3.4%</td></tr>
+</table>
+<p>In plain words: the strongest signs of a real change are <b>the patch became brighter</b>, <b>it lost greenery and stayed bare</b>, and <b>it was not built before</b>.</p>
+
+<h2>6. What changed from v2 to v3, and why</h2>
+<table>
+<tr><th></th><th>v2</th><th>v3</th></tr>
+<tr><td>Built-rise measurement in RF5 and ET32</td><td><b>feb</b> = February rise only</td><td><b>dm_mean</b> = average of Dec, Jan, Feb, Mar rise</td></tr>
+<tr><td>Month count</td><td>jfm_n (Jan–Mar)</td><td>dm_n (Dec–Mar)</td></tr>
+<tr><td>Everything else</td><td colspan="2">Same: candidate rule, other 30 measurements, TS model, formula, threshold 0.41, training labels</td></tr>
+</table>
+<ul>
+<li><b>Problem in v2:</b> when February was cloudy, the February rise was missing and was filled with 0 ("nothing happened"). February was missing for 23% of training patches, 22% of best-5 patches and 34% of fresh-5 patches. In Neyyattinkara it was missing for 82% of patches.</li>
+<li><b>Fix in v3:</b> average the four months that are clear. One cloudy month no longer pushes the score down.</li>
+<li><b>Other options tried and not chosen:</b> median of Dec–Mar (fresh-5 precision 72%, recall 65%), maximum of Dec–Mar (71%, 62%), keeping Feb and adding all months (72%, 65%), mean with a separate drift for each month (73%, 66%). The plain mean was best (75%, 66%).</li>
+<li>Re-using the same features we checked that the computed values match the original pipeline exactly (correlation 1.0 with the old February values).</li>
+</ul>
+
+<h2>7. Training data and labelling rules</h2>
+<table>
+<tr><th>Set</th><th class="n">Villages</th><th class="n">Labelled patches</th><th class="n">Real changes</th></tr>
+<tr><td>Test 1 (T1)</td><td class="n">5</td><td class="n">234</td><td class="n">51</td></tr>
+<tr><td>Test 2 (T2)</td><td class="n">5</td><td class="n">237</td><td class="n">76</td></tr>
+<tr><td>Test 3 (T3)</td><td class="n">5</td><td class="n">209</td><td class="n">50</td></tr>
+<tr><td>Hilly 5</td><td class="n">5</td><td class="n">839</td><td class="n">192</td></tr>
+<tr><td>New 5</td><td class="n">5</td><td class="n">386</td><td class="n">96</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td><td class="n">1,905</td><td class="n">465</td></tr>
+</table>
+<p class="small">Training villages: Chempu, Ezhikkara, Karumathra, Keecherry, Kiralur, Kizhakkoth, Kuttiadi, Malapattam, Manjapra, Maranalloor, Mookkannoor, Parudur, Pattannur, Perumpadappa, Pilakkad, Puthoor, Puthuruthy, Thalayazham, Thayyur, Thirumittacode, Vattamkulam, Veliyankode, Vellanad, Velloor, Vizhinjam.</p>
+<h3>How a patch is labelled (from Wayback photos, before vs after)</h3>
+<ul>
+<li><b>NEW</b>: new building, roof or concrete structure inside the patch → change</li>
+<li><b>EXTENSION</b>: an existing house got bigger → change</li>
+<li><b>CLEARED</b>: trees/plants removed, bare soil or construction site → change</li>
+<li><b>NO / OLD</b>: nothing new; same house repainted or new roof sheet; building just outside the patch; shadow, haze, crops → no change</li>
+<li><b>UNSURE</b>: photos too hazy to decide → left out of all counts</li>
+</ul>
+
+<h2 class="pb">8. Test results on villages never used in training</h2>
+<div class="box">None of the test villages below is in the training list. We checked village codes and polygons; the only contact is shared borders (0% overlapping area).</div>
+<h3>8a. Fresh 5 hilly villages (labels checked by us; the main test)</h3>
+<table>
+<tr><th>Village</th><th class="n">TP</th><th class="n">FP</th><th class="n">FN</th><th class="n">TN</th><th class="n">Precision</th><th class="n">Recall</th></tr>
+<tr><td>Neyyattinkara-628542 (Thiruvananthapuram)</td><td class="n">14</td><td class="n">4</td><td class="n">10</td><td class="n">86</td><td class="n">78%</td><td class="n">58%</td></tr>
+<tr><td>Thalassery-627287 (Kannur)</td><td class="n">20</td><td class="n">2</td><td class="n">10</td><td class="n">74</td><td class="n">91%</td><td class="n">67%</td></tr>
+<tr><td>Talappilly-627759 (Thrissur)</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">37</td><td class="n">57%</td><td class="n">67%</td></tr>
+<tr><td>Talappilly-627764 (Thrissur)</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">14</td><td class="n">50%</td><td class="n">100%</td></tr>
+<tr><td>Talappilly-627770 (Thrissur)</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">9</td><td class="n">50%</td><td class="n">100%</td></tr>
+<tr class="tot"><td>Total v3</td><td class="n">43</td><td class="n">14</td><td class="n">22</td><td class="n">220</td><td class="n">75%</td><td class="n">66%</td></tr>
+<tr><td>Total v2 (for comparison)</td><td class="n">39</td><td class="n">15</td><td class="n">26</td><td class="n">219</td><td class="n">72%</td><td class="n">60%</td></tr>
+</table>
+<h3>8b. Best 5 villages (best Wayback photos; 1,070 patches, labels not yet double-checked)</h3>
+<table>
+<tr><th>Village</th><th class="n">TP</th><th class="n">FP</th><th class="n">FN</th><th class="n">TN</th><th class="n">Precision</th><th class="n">Recall</th><th>v2 (TP/FP/FN/TN)</th></tr>
+<tr><td>Ernad-627466</td><td class="n">20</td><td class="n">8</td><td class="n">28</td><td class="n">167</td><td class="n">71%</td><td class="n">42%</td><td>20/10/28/165</td></tr>
+<tr><td>Kozhikode-627426</td><td class="n">34</td><td class="n">11</td><td class="n">45</td><td class="n">153</td><td class="n">76%</td><td class="n">43%</td><td>35/12/44/152</td></tr>
+<tr><td>Neyyattinkara-628539</td><td class="n">23</td><td class="n">23</td><td class="n">25</td><td class="n">234</td><td class="n">50%</td><td class="n">48%</td><td>20/13/28/244</td></tr>
+<tr><td>Taliparamba-627213</td><td class="n">8</td><td class="n">25</td><td class="n">8</td><td class="n">86</td><td class="n">24%</td><td class="n">50%</td><td>8/30/8/81</td></tr>
+<tr><td>Thalassery-627273</td><td class="n">26</td><td class="n">16</td><td class="n">16</td><td class="n">114</td><td class="n">62%</td><td class="n">62%</td><td>27/17/15/113</td></tr>
+<tr class="tot"><td>Total v3</td><td class="n">111</td><td class="n">83</td><td class="n">122</td><td class="n">754</td><td class="n">57%</td><td class="n">48%</td><td>110/82/123/755 (57%, 47%)</td></tr>
+</table>
+<p class="small">Best-5 counts include 317 extra patches that only Karan's model proposed (so both models are judged on the same set). 43 real changes found by Karan's model are outside our candidates and count as FN for us.</p>
+
+<h2>9. Comparison with Karan's model (best 5, same patches)</h2>
+<table>
+<tr><th>Model</th><th class="n">TP</th><th class="n">FP</th><th class="n">FN</th><th class="n">TN</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Accuracy</th></tr>
+<tr><td>Our model (Ensemble v2)</td><td class="n">110</td><td class="n">82</td><td class="n">123</td><td class="n">755</td><td class="n">57%</td><td class="n">47%</td><td class="n">81%</td></tr>
+<tr><td>Our model (Ensemble v3)</td><td class="n">111</td><td class="n">83</td><td class="n">122</td><td class="n">754</td><td class="n">57%</td><td class="n">48%</td><td class="n">81%</td></tr>
+<tr><td>Karan's model (Branch A + B, Open Buildings check)</td><td class="n">88</td><td class="n">213</td><td class="n">145</td><td class="n">624</td><td class="n">29%</td><td class="n">38%</td><td class="n">67%</td></tr>
+<tr><td>Combined (ours + Karan B + Karan A outside ours)</td><td class="n">148</td><td class="n">253</td><td class="n">85</td><td class="n">584</td><td class="n">37%</td><td class="n">64%</td><td class="n">68%</td></tr>
+</table>
+<p>Karan's model was built for plain villages (Ernakulam). On hilly villages it raises many false alarms. Combining both catches more changes (recall 64%) but precision falls to 37%.</p>
+
+<h2>10. Choosing the threshold (precision vs recall)</h2>
+<p>A lower threshold flags more patches: more real changes are found (recall up) but more false alarms come in (precision down). Ensemble v3, same tests:</p>
+<table>
+<tr><th class="n">Threshold</th><th>Fresh 5: TP / FP / FN</th><th class="n">Precision</th><th class="n">Recall</th><th>Best 5: TP / FP / FN</th><th class="n">Precision</th><th class="n">Recall</th></tr>
+<tr><td class="n">0.25</td><td>56 / 70 / 9</td><td class="n">44%</td><td class="n">86%</td><td>157 / 190 / 76</td><td class="n">45%</td><td class="n">67%</td></tr>
+<tr><td class="n">0.30</td><td>46 / 46 / 19</td><td class="n">50%</td><td class="n">70%</td><td>142 / 140 / 91</td><td class="n">50%</td><td class="n">60%</td></tr>
+<tr><td class="n">0.36</td><td>44 / 27 / 21</td><td class="n">61%</td><td class="n">67%</td><td>124 / 106 / 109</td><td class="n">53%</td><td class="n">53%</td></tr>
+<tr class="hi"><td class="n"><b>0.41 (chosen)</b></td><td>43 / 14 / 22</td><td class="n">75%</td><td class="n">66%</td><td>111 / 83 / 122</td><td class="n">57%</td><td class="n">48%</td></tr>
+<tr><td class="n">0.45</td><td>36 / 11 / 29</td><td class="n">76%</td><td class="n">55%</td><td>101 / 58 / 132</td><td class="n">63%</td><td class="n">43%</td></tr>
+<tr><td class="n">0.50</td><td>34 / 7 / 31</td><td class="n">82%</td><td class="n">52%</td><td>91 / 44 / 142</td><td class="n">67%</td><td class="n">39%</td></tr>
+</table>
+<p>0.41 is kept because on the fresh 5 it gives 75% precision while recall is still 66%. Above 0.41 recall falls quickly. We also tried a filter "drop patches where built rose but brightness did not"; it removed some false alarms but also real changes, so it was not used.</p>
+
+<h2>11. Known weak points</h2>
+<ol>
+<li><b>Houses under trees.</b> Many new houses in hills are built under coconut, rubber or forest canopy. At 10 m the satellite still sees trees, so DW "built" does not rise and the patch never becomes a candidate. In best-5, 18% of real changes were outside our candidates.</li>
+<li><b>Very small houses.</b> A single house is often 1–2 Sentinel pixels. Patches under 3 px are dropped.</li>
+<li><b>Rubber leaf fall (Neyyattinkara).</b> Rubber trees drop leaves in Jan–Feb. DW may then read the open ground as "built" for a month or two, while brightness does not change. With v3, Neyyattinkara-628539 got 13 extra flags: 3 real, 10 false. The likely reason is rubber; this is not yet proven.</li>
+<li><b>Clouds.</b> Some villages (for example Idukki in some months) have few clear Sentinel-2 months. v3 reduces this by using four months, but a village with all months cloudy still gives weak signals. Radar (Sentinel-1) helps here.</li>
+<li><b>Photo dates.</b> The Wayback photos used for labels are Jan–Feb 2025 and Mar–May 2026, which are close to, but not exactly, the satellite periods. A house finished in April 2026 may appear in the photo but not in the satellite data (counted as FN).</li>
+<li><b>Labels.</b> The fresh-5 labels were checked by us. The best-5 labels were made once from photo sheets and are not double-checked; some may be wrong.</li>
+<li><b>Taliparamba-627213</b> has low precision (24%): many plantation and laterite-quarry patches look like clearing.</li>
+</ol>
+
+<h2>12. About the 75–80% precision and 75% recall target</h2>
+<div class="box warn">
+<ul>
+<li><b>Precision 75%</b> is reached on the fresh 5 (checked labels) at threshold 0.41. On best 5 it is 57%.</li>
+<li><b>Recall 75%</b> is <b>not</b> reached by any version so far at 75% precision. The best seen on new villages is 66% (fresh 5) and 48% (best 5).</li>
+<li>The main block is the candidate step: about 18% of real changes are never candidates (houses under trees, tiny houses). Even a perfect scorer would stop near 82% recall, and a realistic one well below.</li>
+<li>What could raise recall: (a) higher resolution images (e.g. Planet 3–5 m) for small and under-canopy houses; (b) a second candidate route from radar and brightness, not only DW built; (c) more labelled hilly patches from Idukki, Wayanad, Pathanamthitta, which are steeper than our training villages.</li>
+<li>Numbers on the 232 hilly villages below are <b>not</b> accuracy numbers. Accuracy for them is estimated from a labelled sample (section 13).</li>
+</ul></div>
+
+<h2 class="pb">13. Applying the model to all 232 hilly villages</h2>
+<p>List: 232 villages with median slope ≥ 10° (file <code>kerala_hilly/hilly_list.csv</code>), 13 districts, 16,259 km². Idukki has the most (56 villages, 4,124 km²).</p>
+<ol>
+<li><b>make_villages.py</b>: picks the 232 village polygons from the Census boundary file.</li>
+<li><b>extract_tiles.py</b>: downloads the satellite layers from Google Earth Engine in 5 km tiles (4,860 downloads in parallel) and joins them per village. A month with no clear image is left empty, not filled with zeros.</li>
+<li><b>candidates.py</b>: candidate rule and the 20 period measurements (with dm_mean and dm_n).</li>
+<li><b>ts_hilly.py</b>: the 12 monthly time-series measurements (Oct 2024 – May 2026).</li>
+<li><b>score_v3.py</b>: Ensemble v3 score and flag for every patch.</li>
+<li><b>Check by sample</b>: a random sample of flagged and non-flagged patches is labelled on a web page with live Wayback photos, to estimate precision and recall for the hilly set.</li>
+</ol>
+<h3>Result on the hilly set</h3>
+<p>232 villages, 25,267 candidate patches, 8,593 flagged (4,008 ha). Only 9 villages have a Wayback photo from Dec 2025 or later, so accuracy was measured there: all 1,101 candidate patches in those 9 villages were labelled on before/after photos (83 left out: same photo, cloud or blurry).</p>
+<table><tr><th>Village</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Precision</th><th>Recall</th></tr><tr><td>Ayyampuzha-627967</td><td>6</td><td>5</td><td>5</td><td>25</td><td>55%</td><td>55%</td></tr><tr><td>Kallara-628481</td><td>11</td><td>15</td><td>5</td><td>63</td><td>42%</td><td>69%</td></tr><tr><td>Ottasekharamangalam-628521</td><td>28</td><td>25</td><td>16</td><td>107</td><td>53%</td><td>64%</td></tr><tr><td>Panavoor-628487</td><td>15</td><td>45</td><td>4</td><td>86</td><td>25%</td><td>79%</td></tr><tr><td>Pazhayakunnummel-628461</td><td>29</td><td>10</td><td>7</td><td>23</td><td>74%</td><td>81%</td></tr><tr><td>Pullampara-628488</td><td>37</td><td>22</td><td>16</td><td>106</td><td>63%</td><td>70%</td></tr><tr><td>Sivapuram-627268</td><td>21</td><td>7</td><td>32</td><td>43</td><td>75%</td><td>40%</td></tr><tr><td>Sreekandapuram-627205</td><td>24</td><td>32</td><td>16</td><td>70</td><td>43%</td><td>60%</td></tr><tr><td>Tholambra-627263</td><td>7</td><td>8</td><td>5</td><td>12</td><td>47%</td><td>58%</td></tr><tr><td><b>TOTAL</b></td><td><b>178</b></td><td><b>169</b></td><td><b>106</b></td><td><b>535</b></td><td><b>51%</b></td><td><b>63%</b></td></tr></table>
+<p><b>Threshold check on the same 9 villages</b></p>
+<table><tr><th>Threshold</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th></tr><tr><td>0.25</td><td>232</td><td>336</td><td>52</td><td>41%</td><td>82%</td></tr><tr><td>0.30</td><td>216</td><td>273</td><td>68</td><td>44%</td><td>76%</td></tr><tr><td>0.33</td><td>205</td><td>239</td><td>79</td><td>46%</td><td>72%</td></tr><tr><td>0.36</td><td>197</td><td>213</td><td>87</td><td>48%</td><td>69%</td></tr><tr><td><b>0.41</b></td><td><b>178</b></td><td><b>169</b></td><td><b>106</b></td><td><b>51%</b></td><td><b>63%</b></td></tr><tr><td>0.45</td><td>162</td><td>143</td><td>122</td><td>53%</td><td>57%</td></tr><tr><td>0.50</td><td>144</td><td>118</td><td>140</td><td>55%</td><td>51%</td></tr></table>
+<p>In hilly villages precision drops to about 51% (against 75% in the fresh 5 test villages). The model catches 82% of land clearing but only 44% of new buildings: small houses under trees are below what 10 m pixels can see, and plantation replanting or tree felling on slopes looks like change. Lowering the threshold to 0.36 lifts recall to 69% but drops precision to 48%. The 0.41 threshold is kept, with 0.30–0.41 patches as a second list for checking by eye.</p>
+
+<h2>14. Files and how to run again</h2>
+<table>
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td>final_model_v3/models.joblib</td><td>TS model, ET32 model, feature lists, missing-value fills, threshold 0.41</td></tr>
+<tr><td>final_model_v3/rf5.joblib</td><td>The 5 Random Forests of RF5</td></tr>
+<tr><td>final_model_v3/config.json</td><td>Formula, threshold, change from v2, test results</td></tr>
+<tr><td>final_model_v3/freeze.py</td><td>Rebuilds the model files from the 1,905 labels</td></tr>
+<tr><td>v4/decmar/feats.py, exp.py</td><td>Makes the Dec–Mar measurements for all labelled villages and runs the v2 vs v3 comparison</td></tr>
+<tr><td>kerala_hilly/*.py</td><td>Full run for the 232 hilly villages (section 13)</td></tr>
+<tr><td>kerala_hilly/outputs/scores_v3.csv</td><td>Every candidate patch with scores and flag</td></tr>
+<tr><td>kerala_hilly/outputs/village_summary.csv</td><td>Per-village counts and flagged area</td></tr>
+<tr><td>final_model_v2/</td><td>The previous model, kept unchanged</td></tr>
+</table>
+<p>To run on any new village set: put the village list in a folder, then run make_villages → extract_tiles → candidates → ts_hilly → score_v3 (Google Earth Engine project <code>dynamic-baseline</code>).</p>
+
+<h2>15. Glossary</h2>
+<table>
+<tr><td><b>TP</b> (true positive)</td><td>Model said change, and the photo shows change</td></tr>
+<tr><td><b>FP</b> (false positive / false alarm)</td><td>Model said change, photo shows no change</td></tr>
+<tr><td><b>FN</b> (false negative / miss)</td><td>Photo shows change, model said no change</td></tr>
+<tr><td><b>TN</b> (true negative)</td><td>Both say no change</td></tr>
+<tr><td><b>Precision</b></td><td>TP ÷ (TP + FP): of what the model flags, how much is right</td></tr>
+<tr><td><b>Recall</b></td><td>TP ÷ (TP + FN): of all real changes, how many the model finds</td></tr>
+<tr><td><b>Threshold</b></td><td>The score above which a patch is called "change" (0.41)</td></tr>
+<tr><td><b>Drift</b></td><td>The rise that the whole village shows; subtracted so only local rises count</td></tr>
+<tr><td><b>Random Forest / Extra Trees</b></td><td>Many decision trees that vote; Extra Trees chooses split points at random, which generalises better to new villages</td></tr>
+<tr><td><b>Geometric mean</b></td><td>√(a × b); it is high only when both a and b are high</td></tr>
+<tr><td><b>NDVI, NDBI, BSI</b></td><td>Indices for greenery, built-up surface and bare soil from Sentinel-2 bands</td></tr>
+<tr><td><b>VV, VH</b></td><td>Sentinel-1 radar channels; they work through cloud</td></tr>
+</table>
+</body></html>

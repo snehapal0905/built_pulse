@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ensemble v3 – Step by step</title>
+<style>
+@page{size:A4;margin:16mm 15mm}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#1d2433}
+h1{font-size:20pt;margin:0 0 4px;color:#0f3d5e}
+h2{font-size:14pt;color:#0f3d5e;border-bottom:2px solid #0f3d5e;padding-bottom:3px;margin:22px 0 8px;page-break-after:avoid}
+h3{font-size:11.5pt;margin:14px 0 6px;color:#24507a;page-break-after:avoid}
+.sub{color:#555;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9.5pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:#0f3d5e;color:#fff;text-align:left;padding:5px 6px;font-weight:600}
+td{border-bottom:1px solid #d9dee5;padding:4px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#f5f7fa}
+.box{background:#eef4fa;border-left:4px solid #24507a;padding:8px 12px;margin:8px 0;page-break-inside:avoid}
+.ex{background:#fdf6e7;border-left:4px solid #d08a00;padding:8px 12px;margin:8px 0;page-break-inside:avoid}
+.ok{color:#1a7f37;font-weight:600}.bad{color:#c62828;font-weight:600}
+pre{font-family:Consolas,monospace;font-size:9.5pt;background:#f5f7fa;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+.flow{display:flex;gap:6px;align-items:stretch;margin:10px 0}
+.flow div{flex:1;background:#0f3d5e;color:#fff;padding:8px;border-radius:4px;font-size:9.5pt;text-align:center}
+.flow span{align-self:center;font-weight:bold;color:#0f3d5e}
+.pb{page-break-before:always}
+</style></head><body>
+
+<h1>Ensemble v3 – step by step, aasaan bhasha mein</h1>
+<div class="sub">Kerala new built-up model &nbsp;|&nbsp; Before = Nov 2024 – Mar 2025 &nbsp;|&nbsp; After = Nov 2025 – Mar 2026 &nbsp;|&nbsp; 1 pixel = 10 m × 10 m = 100 m²</div>
+
+<div class="box"><b>Model ek sawaal ka jawab deta hai:</b> "Is village mein pichhle 1 saal mein kahan naya ghar bana, ya building ke liye zameen saaf hui?"<br>
+Dono saal ke <b>same months</b> compare hote hain (dry season: baadal kam). Same months isliye, taaki mausam ka farak change na lage.<br>
+Ek normal Kerala ghar (~80–150 m²) lagbhag <b>1 pixel</b> ka hota hai.</div>
+
+<div class="flow"><div>Step 1<br><b>Gate</b><br>kaunse pixels shak wale</div><span>→</span><div>Step 2<br><b>32 numbers</b><br>har patch ka checkup</div><span>→</span><div>Step 3<br><b>3 models</b><br>score 0–1</div><span>→</span><div>Step 4<br><b>Threshold 0.41</b><br>change / no change</div><span>→</span><div>Step 5<br><b>Photo check</b><br>TP / FP / FN / TN</div></div>
+
+<h2>0. Data kahan se aata hai</h2>
+<table><tr><th>Data</th><th>Kya hai</th><th>Kis kaam aata hai</th></tr>
+<tr><td>Sentinel-2 (10 m)</td><td>Optical satellite photo</td><td>Hariyali (NDVI), khuli mitti (BSI), built index (NDBI), chamak (brightness)</td></tr>
+<tr><td>Sentinel-1</td><td>Radar – baadal ke aar-paar dekhta hai</td><td>VV, VH: surface badla ya ped hate</td></tr>
+<tr><td>Google Dynamic World</td><td>Har pixel ka "built" number 0–1</td><td>Gate, drise, dm_mean, base, now</td></tr>
+<tr><td>Cloud Score+</td><td>Pixel kitna clear hai</td><td>Baadal wale pixels hataana</td></tr>
+<tr><td>Open Buildings 2023</td><td>Purane gharon ke outline</td><td>old_in, old_near (pehle se ghar tha?)</td></tr>
+<tr><td>Copernicus DEM</td><td>Zameen ki unchai</td><td>Slope</td></tr>
+<tr><td>Esri Wayback</td><td>High-resolution photos</td><td><b>Sirf checking (labels) ke liye</b>. Model isko use nahi karta</td></tr>
+</table>
+
+<h2>Step 1 – Gate: pehli chhanni</h2>
+<p>Dynamic World har pixel ko "built" number deta hai: <b>0</b> = khet/ped, <b>1</b> = pakki building. Gate dekhta hai ki kis pixel ka built number village ke baaki hisse se zyada badha.</p>
+
+<div class="ex"><b>Example – ek pixel:</b>
+<table><tr><th></th><th>Jan 2025</th><th>Jan 2026</th><th>Rise</th></tr>
+<tr><td>DW built</td><td>0.15</td><td>0.40</td><td><b>+0.25</b></td></tr></table>
+<b>Drift</b> = poore village ka typical rise (saare pixels ka median), maan lo <b>+0.05</b>. Haze, sensor ya mausam se har jagah thoda badhta hai, isliye ise minus karte hain.<br>
+<b>drise</b> = 0.25 − 0.05 = <b>0.20</b> → sirf "local" badhav bacha.</div>
+
+<table><tr><th>Rule</th><th>Matlab</th><th>Example pixel</th><th>Pass?</th></tr>
+<tr><td>base &lt; 0.35</td><td>Pehle built nahi tha</td><td>0.15</td><td class="ok">✔</td></tr>
+<tr><td>drise ≥ 0.10</td><td>Village se kam se kam 0.10 zyada badha</td><td>0.20</td><td class="ok">✔</td></tr>
+<tr><td>nval ≥ 2</td><td>Kam se kam 2 mahine dono saal clear mile</td><td>4</td><td class="ok">✔</td></tr>
+<tr><td>Patch ≥ 3 pixels</td><td>Paas-paas ke pixels jodo; 300 m² se chhota patch hatao</td><td>5 px = 500 m²</td><td class="ok">✔</td></tr>
+</table>
+<div class="box">Gate <b>jaan-bujh kar dheela</b> hai, taaki real change na chhoote. Ye ~<b>82%</b> real changes andar aane deta hai. Baaki ~18% yahin chhoot jaate hain, unhe koi model nahi pakad sakta. Yahi recall ki "chhat" hai.</div>
+
+<h2>Step 2 – Har patch ke 32 numbers (checkup)</h2>
+<p>Har patch ka "medical checkup": 32 numbers, patch ke saare pixels ka average. Yahan <b>koi fixed cut-off nahi</b> – model sab ko saath dekhta hai.
+"Real" aur "No change" column = 1,905 training patches ka typical (median) value. Dono mein jitna farak, utna kaam ka number. Importance = ET32 model mein share (total 100%).</p>
+
+<table>
+<tr><th>#</th><th>Feature</th><th>Simple matlab</th><th>Real change</th><th>No change</th><th>Imp.</th></tr>
+<tr><td colspan="6"><b>A. Dynamic World "built" (6) – built kitna badha?</b></td></tr>
+<tr><td>1</td><td>base</td><td>Before mein built kitna tha (kam = pehle khaali)</td><td>0.17</td><td>0.21</td><td>3.1%</td></tr>
+<tr><td>2</td><td>now</td><td>After mein built kitna hai</td><td>0.32</td><td>0.33</td><td>1.6%</td></tr>
+<tr><td>3</td><td>drise</td><td>Rise − village drift</td><td>0.135</td><td>0.124</td><td>2.5%</td></tr>
+<tr><td>4</td><td>nrise</td><td>5 mahino mein se kitne mein rise ≥ 0.15</td><td>1.7</td><td>1.4</td><td>3.4%</td></tr>
+<tr><td>5</td><td>dm_mean</td><td>Dec–Mar ka average rise − drift (cloudy mahina skip)</td><td>0.135</td><td>0.114</td><td>2.7%</td></tr>
+<tr><td>6</td><td>dm_n</td><td>Dec–Mar mein kitne mahine rise ≥ 0.15</td><td>1.6</td><td>1.3</td><td>2.5%</td></tr>
+<tr><td colspan="6"><b>B. Optical / Sentinel-2 (7) – hariyali gayi? jagah chamki? mitti khuli?</b></td></tr>
+<tr><td>7</td><td>dtrees</td><td>DW "trees" after − before (negative = ped kate)</td><td>−0.16</td><td>−0.13</td><td>1.8%</td></tr>
+<tr><td>8</td><td>d_ndvi</td><td>Hariyali after − before</td><td>−0.11</td><td>−0.04</td><td>4.8%</td></tr>
+<tr><td>9</td><td>d_ndbi</td><td>Built index after − before</td><td>+0.07</td><td>+0.04</td><td>2.1%</td></tr>
+<tr><td>10</td><td>d_bsi</td><td>Khuli mitti after − before</td><td>+0.08</td><td>+0.04</td><td>2.8%</td></tr>
+<tr><td>11</td><td>d_bright</td><td>Chamak after − before (nayi chhat/concrete chamakti hai)</td><td>+0.016</td><td>+0.006</td><td>6.7%</td></tr>
+<tr><td>12</td><td>ndvi1</td><td>After mein hariyali (kam = change)</td><td>0.55</td><td>0.64</td><td>6.6%</td></tr>
+<tr><td>13</td><td>bsi1</td><td>After mein khuli mitti</td><td>−0.06</td><td>−0.13</td><td>4.2%</td></tr>
+<tr><td colspan="6"><b>C. Radar / Sentinel-1 (3) – surface badla? (baadal mein bhi dikhta hai)</b></td></tr>
+<tr><td>14</td><td>d_vv</td><td>Radar VV after − before</td><td>−0.52</td><td>−0.28</td><td>1.6%</td></tr>
+<tr><td>15</td><td>d_vh</td><td>Radar VH after − before (VH = ped/vegetation)</td><td>−0.60</td><td>−0.20</td><td>1.9%</td></tr>
+<tr><td>16</td><td>vv1</td><td>Radar VV after</td><td>−8.4</td><td>−7.9</td><td>1.7%</td></tr>
+<tr><td colspan="6"><b>D. Patch ki jagah (4)</b></td></tr>
+<tr><td>17</td><td>px</td><td>Patch size (pixels)</td><td>26 px</td><td>18 px</td><td>1.9%</td></tr>
+<tr><td>18</td><td>old_in</td><td>Patch ka kitna hissa pehle se Open Buildings mein (zyada = purana ghar)</td><td>0.025</td><td>0.035</td><td>1.6%</td></tr>
+<tr><td>19</td><td>old_near</td><td>50 m ke andar purane ghar kitne ghane</td><td>0.06</td><td>0.07</td><td>1.6%</td></tr>
+<tr><td>20</td><td>slope</td><td>Patch ka slope (degree)</td><td>6.2°</td><td>5.5°</td><td>1.4%</td></tr>
+<tr><td colspan="6"><b>E. Time-series, Oct 2024 – May 2026, mahina-dar-mahina (12) – sabse kaam ka group</b><br>Har mahine: patch ka value − uske aas-paas (20–80 m ring) ka value. Baseline = Oct 2024–Mar 2025.</td></tr>
+<tr><td>21</td><td>ts_n_bare</td><td>Kitne mahine hariyali baseline se 0.10+ giri</td><td>3</td><td>0</td><td>7.5%</td></tr>
+<tr><td>22</td><td>ts_end_drop</td><td>End mein bhi hariyali kam hai? (wapas hara nahi hua)</td><td>0.088</td><td>0.022</td><td>7.5%</td></tr>
+<tr><td>23</td><td>ts_ndvi_drop2</td><td>Hariyali ka 2nd sabse bada gir (1 kharab mahina ignore)</td><td>0.125</td><td>0.051</td><td>6.0%</td></tr>
+<tr><td>24</td><td>ts_bright_jump</td><td>Chamak ka sabse bada jump</td><td>0.023</td><td>0.011</td><td>5.3%</td></tr>
+<tr><td>25</td><td>ts_ndvi_drop</td><td>Hariyali ka sabse bada gir</td><td>0.137</td><td>0.068</td><td>4.5%</td></tr>
+<tr><td>26</td><td>ts_bsi_jump</td><td>Khuli mitti ka sabse bada jump</td><td>0.094</td><td>0.055</td><td>3.1%</td></tr>
+<tr><td>27</td><td>ts_n_clear</td><td>Kitne mahine clear mile (bharosa)</td><td>13</td><td>13</td><td>2.1%</td></tr>
+<tr><td>28</td><td>ts_vh_end</td><td>Radar VH end mein − baseline</td><td>−0.49</td><td>−0.14</td><td>1.9%</td></tr>
+<tr><td>29</td><td>ts_recover</td><td>Gira, phir kitna wapas hara hua (zyada = fasal/mausam)</td><td>0.046</td><td>0.043</td><td>1.8%</td></tr>
+<tr><td>30</td><td>ts_vh_jump</td><td>Radar VH ka sabse bada jump</td><td>0.80</td><td>1.00</td><td>1.6%</td></tr>
+<tr><td>31</td><td>ts_vv_end</td><td>Radar VV end mein − baseline</td><td>−0.35</td><td>−0.11</td><td>1.5%</td></tr>
+<tr><td>32</td><td>ts_vv_jump</td><td>Radar VV ka sabse bada jump</td><td>0.92</td><td>0.98</td><td>1.2%</td></tr>
+</table>
+
+<div class="ex"><b>Time-series ko aise samjho – "mahina-dar-mahina kahani":</b>
+<pre>Mahina:       Apr   Jun   Aug   Oct   Dec   Feb
+Ghar bana:    hara  hara  gira  gira  gira  gira   → gira aur wapas NAHI aaya  = CHANGE
+Fasal kati:   hara  gira  hara  hara  hara  hara   → gira aur wapas hara hua   = NO CHANGE</pre>
+Isliye <b>ts_end_drop</b> aur <b>ts_n_bare</b> sabse important hain: ye ghar aur fasal ka farak batate hain.</div>
+
+<div class="box"><b>Short mein, model ko change kab dikhta hai:</b> hariyali giri aur wapas nahi aayi, jagah chamki, mitti khuli, radar gira, aur DW built village se zyada badha.<br>
+<b>Change nahi maanta jab:</b> hariyali gir ke wapas aa gayi (fasal/mausam), patch pe pehle se purana ghar hai, ya sirf ek mahine ka jump hai.</div>
+
+<h2 class="pb">Step 3 – 3 models, 1 score</h2>
+<table><tr><th>Model</th><th>Kya dekhta hai</th><th>Aasaan tareeke se</th><th>Training</th></tr>
+<tr><td><b>RF5</b></td><td>Sirf 5 numbers: d_bright 30%, base 20%, dm_mean 19%, d_vv 18%, old_in 13%</td><td>"Before vs after ki ek photo compare karne wala"</td><td>5 Random Forests × 500 trees, 234 patches</td></tr>
+<tr><td><b>TS</b></td><td>12 time-series numbers (#21–32)</td><td>"Mahina-dar-mahina kahani padhne wala"</td><td>Extra Trees, 500 trees</td></tr>
+<tr><td><b>ET32</b></td><td>Saare 32 numbers</td><td>"500 checkers jo sab kuch dekhte hain"</td><td>Extra Trees, 500 trees, 1,905 patches (465 real)</td></tr>
+</table>
+<p><b>Random Forest / Extra Trees kya hai?</b> Bahut saare chhote "agar-to" faisle (jaise: <i>agar d_bright &gt; 0.01 aur ndvi1 &lt; 0.6 → change</i>). Har tree alag combination dekhta hai. Final value = kitne % trees ne "change" bola. Isliye kisi ek feature ka fixed cut-off nahi hota.</p>
+
+<div class="box" style="font-size:12pt;text-align:center"><b>score = ( √(RF5 × TS) + ET32 ) / 2</b></div>
+
+<h3>√(RF5 × TS) kyun, seedha average kyun nahi?</h3>
+<table><tr><th>RF5</th><th>TS</th><th>Seedha average</th><th>√(RF5 × TS)</th><th>Matlab</th></tr>
+<tr><td>0.9</td><td>0.1</td><td>0.50 (change jaisa)</td><td><b>0.30</b></td><td>TS ne mana kiya → chhota. Dono ko "haan" bolna padega</td></tr>
+<tr><td>0.7</td><td>0.7</td><td>0.70</td><td><b>0.70</b></td><td>Dono agree → same</td></tr>
+</table>
+<p>Isse ek model akela galat ho jaaye to bhi galat flag nahi lagta. ET32 phir dono ko balance karta hai.</p>
+
+<div class="ex"><b>3 asli examples:</b>
+<table><tr><th>Patch</th><th>Photo mein</th><th>RF5</th><th>TS</th><th>ET32</th><th>Calculation</th><th>Score</th><th>Result</th></tr>
+<tr><td>Nellanad R628479-00043</td><td>Zameen saaf</td><td>0.68</td><td>0.67</td><td>0.72</td><td>(0.67 + 0.72)/2</td><td><b>0.70</b></td><td class="ok">TP – sahi pakda</td></tr>
+<tr><td>Chuzhali R627197-00052</td><td>Kuch nahi badla</td><td>0.48</td><td>0.54</td><td>0.55</td><td>(0.51 + 0.55)/2</td><td><b>0.53</b></td><td class="bad">FP – galti se change</td></tr>
+<tr><td>Panniyoor R627194-00039</td><td>Naya ghar</td><td>0.30</td><td>0.22</td><td>0.32</td><td>(0.26 + 0.32)/2</td><td><b>0.29</b></td><td class="bad">FN – chhoot gaya</td></tr>
+</table></div>
+
+<h2>Step 4 – Threshold 0.41</h2>
+<p>Score ≥ 0.41 → <b>CHANGE</b> (flag = 1). Score &lt; 0.41 → <b>NO CHANGE</b>.</p>
+<table><tr><th>Threshold</th><th>Kya hota hai</th><th>New rolling 10: P / R</th><th>Kab use karein</th></tr>
+<tr><td>0.30</td><td>Zyada patches change bante hain: kam chhootenge, galat bhi zyada</td><td>55% / 80%</td><td>Screening (kuch chhootna nahi chahiye, galat haath se hatao)</td></tr>
+<tr><td><b>0.41</b></td><td>Balance</td><td><b>65% / 67%</b></td><td>Reporting</td></tr>
+</table>
+<p>Rule: threshold <b>ghatao</b> → recall badhta, precision girta. <b>Badhao</b> → ulta.</p>
+
+<h2>Step 5 – Check kaise hota hai (TP / FP / FN / TN)</h2>
+<p>Har patch ki Esri Wayback photo – before (~Jan–Feb 2025) aur after (Dec 2025 – Apr 2026) – dekhi jaati hai, <b>model ka score dekhe bina</b> (blind). Sirf yellow outline ke andar dekhna hai.</p>
+<table><tr><th>Label</th><th>Matlab</th><th>Positive?</th></tr>
+<tr><td>N (New)</td><td>Nayi building ya extension</td><td>Haan</td></tr>
+<tr><td>C (Cleared)</td><td>Ped/plantation hata ke zameen saaf, construction shuru</td><td>Haan</td></tr>
+<tr><td>O (No change)</td><td>Kuch nahi badla / sirf chhat repaint / change outline ke bahar</td><td>Nahi</td></tr>
+<tr><td>U (Unsure)</td><td>Photo saaf nahi, ya photo update hi nahi hui</td><td>Count se bahar</td></tr>
+</table>
+<table><tr><th></th><th>Photo: change HAI</th><th>Photo: change NAHI</th></tr>
+<tr><td><b>Model: change</b></td><td class="ok">TP</td><td class="bad">FP</td></tr>
+<tr><td><b>Model: no change</b></td><td class="bad">FN</td><td class="ok">TN</td></tr></table>
+<div class="ex"><b>Precision</b> = TP / (TP + FP) → "model ne jo change bola, usme kitna sahi"<br>
+<b>Recall</b> = TP / (TP + FN) → "asli changes mein se model ne kitne pakde"<br>
+Example (new rolling 10): TP 117, FP 62, FN 57 → P = 117/179 = <b>65%</b>, R = 117/174 = <b>67%</b></div>
+
+<h2 class="pb">Results summary (threshold 0.41)</h2>
+<table><tr><th>Set</th><th>TP</th><th>TN</th><th>FP</th><th>FN</th><th>P</th><th>R</th><th>Note</th></tr>
+<tr><td>19 hilly villages</td><td>236</td><td>711</td><td>176</td><td>114</td><td>57%</td><td>67%</td><td>Training mein ek bhi hilly nahi tha</td></tr>
+<tr><td>New rolling 10 (inland)</td><td>117</td><td>319</td><td>62</td><td>57</td><td>65%</td><td>67%</td><td>60 random patches/village, Claude ke labels</td></tr>
+<tr><td>Rolling 10 (pehla set)</td><td>154</td><td>714</td><td>97</td><td>101</td><td>61%</td><td>60%</td><td>4 units sea se 7–10 km</td></tr>
+<tr><td>5 user-checked units</td><td>43</td><td>220</td><td>14</td><td>22</td><td>75%</td><td>66%</td><td>Labels tumne check kiye</td></tr>
+</table>
+
+<h3>Kis type ka change model achha pakadta hai</h3>
+<table><tr><th>Label</th><th>Recall (dono sets milake)</th><th>Kyun</th></tr>
+<tr><td>C – zameen saaf</td><td>84%</td><td>Hariyali girti hai, mitti khulti hai – signal bada</td></tr>
+<tr><td>N – naya ghar</td><td>54%</td><td>Ghar ~1 pixel ka; aksar ped nahi katte; signal chhota</td></tr>
+</table>
+
+<h2>Galtiyan kahan se aati hain</h2>
+<table><tr><th>FP – galat "change"</th><th>FN – chhoota hua change</th></tr>
+<tr><td>Rubber, banana, paddy kati → hariyali giri, mitti khuli</td><td>Gate pe hi chhoota (~18%)</td></tr>
+<tr><td>Sukhi ghaas → chamak badhi, NDVI gira</td><td>Chhota ghar (1–2 pixel)</td></tr>
+<tr><td>Naya ghar patch ke bagal mein (10 m pixel blur)</td><td>Ped nahi kate, hariyali nahi giri</td></tr>
+<tr><td>Quarry, mitti ka dher, road ka kaam</td><td>After photo Apr 2026, satellite window Mar 2026 pe band</td></tr>
+<tr><td>Haze/baadal ka bacha asar; chhat repaint</td><td>Baadal: Dec–Mar mein clear mahine kam</td></tr>
+</table>
+
+<h2>Limitations (seedhi baat)</h2>
+<ul>
+<li>10 m pixel: 100 m² se chhota ghar mushkil se dikhta hai.</li>
+<li>Recall sirf gate se aaye patches pe gina jaata hai; asli recall ~18% tak kam ho sakta hai.</li>
+<li>Labels Wayback photos pe depend hain; bahut villages mein Dec 2025 ke baad ki photo nahi hai.</li>
+<li>Kuch results Claude ke labels pe hain (user-checked nahi): ±5–10 points ka farak ho sakta hai.</li>
+<li>Saare 25 training villages plain/rolling hain; coastal aur steep hilly villages pe model test nahi hua.</li>
+</ul>
+</body></html>
