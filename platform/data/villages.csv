@@ -1,0 +1,687 @@
+code,name,district,taluk,slope,group,coastal_class,area_km2
+628284,Palamel,Alappuzha,Mavelikkara,5.62,A,inland (>10 km),25.476
+628272,Ala (Part),Alappuzha,Chengannur,5.56,A,inland (>10 km),11.58
+628271,Mulakuzha (Part),Alappuzha,Chengannur,7.69,B,inland (>10 km),22.653
+803301,Town 803301,Alappuzha,Chengannur,5.06,A,inland (>10 km),15.39
+628006,Keecherry,Ernakulam,Kanayannur,5.06,A,inland (>10 km),3.525
+627955,Thiruvaniyoor,Ernakulam,Kunnathunad,6.13,A,inland (>10 km),26.984
+628002,Thrikkakara North (Part),Ernakulam,Kanayannur,5.56,A,inland (>10 km),3.023
+628003,Edakkattuvayal,Ernakulam,Kanayannur,7.82,B,inland (>10 km),18.697
+628005,Kulayettikara,Ernakulam,Kanayannur,7.31,A,inland (>10 km),6.803
+628030,Maneed,Ernakulam,Muvattupuzha,7.62,B,inland (>10 km),26.306
+628004,Kaippattur,Ernakulam,Kanayannur,7.57,B,inland (>10 km),7.36
+627952,Vadavukode,Ernakulam,Kunnathunad,6.12,A,inland (>10 km),2.443
+627954,Aikaranad South,Ernakulam,Kunnathunad,6.69,A,inland (>10 km),28.616
+627953,Aikaranad North,Ernakulam,Kunnathunad,6.38,A,inland (>10 km),19.561
+628031,Piravom,Ernakulam,Muvattupuzha,6.63,A,inland (>10 km),30.281
+627950,Pattimattom,Ernakulam,Kunnathunad,6.44,A,inland (>10 km),25.073
+628029,Ramamangalam,Ernakulam,Muvattupuzha,6.63,A,inland (>10 km),15.085
+627947,Arakapady,Ernakulam,Kunnathunad,6.62,A,inland (>10 km),17.7
+628032,Onakkoor,Ernakulam,Muvattupuzha,7.62,B,inland (>10 km),19.498
+627949,Mazhuvannoor,Ernakulam,Kunnathunad,7.13,A,inland (>10 km),26.246
+628028,Memury,Ernakulam,Muvattupuzha,8.87,B,inland (>10 km),24.823
+628036,Elanji,Ernakulam,Muvattupuzha,8.12,B,inland (>10 km),30.349
+627948,Irapuram,Ernakulam,Kunnathunad,5.88,A,inland (>10 km),21.678
+628033,Thirumarady,Ernakulam,Muvattupuzha,8.13,B,inland (>10 km),30.879
+628020,Valakam,Ernakulam,Muvattupuzha,6.37,A,inland (>10 km),21.75
+627946,Rayamangalam,Ernakulam,Kunnathunad,5.63,A,inland (>10 km),29.46
+628035,Koothattukulam,Ernakulam,Muvattupuzha,8.62,B,inland (>10 km),22.463
+627969,Malayattoor,Ernakulam,Aluva,7.13,A,inland (>10 km),48.03
+628027,Marady (Part),Ernakulam,Muvattupuzha,8.87,B,inland (>10 km),8.85
+627941,Kodanad,Ernakulam,Kunnathunad,5.13,A,inland (>10 km),17.65
+628026,Arakuzha,Ernakulam,Muvattupuzha,9.13,B,inland (>10 km),28.006
+628021,Mulavoor,Ernakulam,Muvattupuzha,6.62,A,inland (>10 km),26.454
+627944,Vengoor West,Ernakulam,Kunnathunad,5.37,A,inland (>10 km),19.879
+627945,Asamannoor,Ernakulam,Kunnathunad,6.12,A,inland (>10 km),20.89
+628034,Palakkuzha,Ernakulam,Muvattupuzha,9.12,B,inland (>10 km),23.912
+627943,Vengoor,Ernakulam,Kunnathunad,6.06,A,inland (>10 km),15.092
+628025,Muvattupuzha (Part),Ernakulam,Muvattupuzha,7.62,B,inland (>10 km),11.66
+627942,Kombanad,Ernakulam,Kunnathunad,6.63,A,inland (>10 km),40.062
+628038,Thrikkariyoor (Part),Ernakulam,Kothamangalam,5.56,A,inland (>10 km),12.649
+628022,Enanalloor,Ernakulam,Muvattupuzha,6.88,A,inland (>10 km),30.554
+628039,Kottappady,Ernakulam,Kothamangalam,6.88,A,inland (>10 km),24.927
+628047,Varappetty,Ernakulam,Kothamangalam,6.38,A,inland (>10 km),21.409
+628024,Manjalloor,Ernakulam,Muvattupuzha,9.37,B,inland (>10 km),24.024
+628040,Pindimana,Ernakulam,Kothamangalam,6.37,A,inland (>10 km),22.009
+628023,Kalloorkkad,Ernakulam,Muvattupuzha,9.13,B,inland (>10 km),31.234
+628046,Pothanikkad,Ernakulam,Kothamangalam,6.38,A,inland (>10 km),25.107
+628043,Kuttamangalam,Ernakulam,Kothamangalam,7.12,A,inland (>10 km),25.953
+628042,Keerampara,Ernakulam,Kothamangalam,6.62,A,inland (>10 km),31.313
+628045,Kedavoor,Ernakulam,Kothamangalam,7.62,B,inland (>10 km),30.166
+628018,Town 628018,Ernakulam,Kanayannur,5.81,A,inland (>10 km),22.392
+627963,Town 627963,Ernakulam,Kunnathunad,5.81,A,inland (>10 km),28.056
+628013,Town 628013,Ernakulam,Kanayannur,6.31,A,inland (>10 km),6.887
+627962,Town 627962,Ernakulam,Kunnathunad,5.88,A,inland (>10 km),16.989
+627959,Town 627959,Ernakulam,Kunnathunad,5.44,A,inland (>10 km),11.338
+627961,Town 627961,Ernakulam,Kunnathunad,5.44,A,inland (>10 km),4.944
+628037,Town 628037,Ernakulam,Muvattupuzha,7.45,A,inland (>10 km),1.398
+803291,Town 803291,Ernakulam,Muvattupuzha,6.63,A,inland (>10 km),38.48
+628048,Town 628048,Ernakulam,Kothamangalam,5.87,A,inland (>10 km),19.9
+803292,Town 803292,Ernakulam,Kothamangalam,6.12,A,inland (>10 km),42.449
+628093,Manakkad (Part),Idukki,Thodupuzha,8.88,B,inland (>10 km),19.45
+628092,Thodupuzha (Part),Idukki,Thodupuzha,7.87,B,inland (>10 km),10.224
+628084,Kumaramangalam (Part),Idukki,Thodupuzha,8.88,B,inland (>10 km),17.214
+628091,Karikkode (Part),Idukki,Thodupuzha,8.12,B,inland (>10 km),24.245
+628085,Kodikulam,Idukki,Thodupuzha,7.87,B,inland (>10 km),30.379
+628090,Karimannoor,Idukki,Thodupuzha,8.13,B,inland (>10 km),24.338
+628089,Neyyasseri,Idukki,Thodupuzha,6.88,A,inland (>10 km),10.614
+628083,Anakkara,Idukki,Udumbanchola,8.75,B,inland (>10 km),37.448
+803293,Town 803293,Idukki,Thodupuzha,7.81,B,inland (>10 km),16.913
+627177,Ramanthali,Kannur,Taliparamba,5.37,A,coastline (<=1 km),30.96
+627271,Thrippangottur,Kannur,Thalassery,7.63,B,coastal belt (5-10 km),33.511
+627270,Puthoor,Kannur,Thalassery,6.87,A,coastal belt (5-10 km),32.774
+627180,Alapadamba,Kannur,Taliparamba,5.44,A,inland (>10 km),25.03
+627195,Kuttiyeri,Kannur,Taliparamba,6.63,A,inland (>10 km),22.551
+627208,Kayaralam,Kannur,Taliparamba,5.62,A,inland (>10 km),20.678
+627181,Eramam,Kannur,Taliparamba,5.69,A,inland (>10 km),21.629
+627218,Panapuzha,Kannur,Kannur,7.38,A,inland (>10 km),34.17
+627182,Perinthatta,Kannur,Taliparamba,7.31,A,inland (>10 km),18.481
+627194,Panniyoor,Kannur,Taliparamba,7.87,B,inland (>10 km),24.38
+627183,Kuttoor,Kannur,Taliparamba,9.12,B,inland (>10 km),22.556
+627185,Peringome,Kannur,Taliparamba,8.13,B,inland (>10 km),58.62
+627207,Chengalai,Kannur,Taliparamba,8.38,B,inland (>10 km),23.244
+627193,Kooveri,Kannur,Taliparamba,9.13,B,inland (>10 km),38.065
+627250,Pattannur,Kannur,Thalassery,8.13,B,inland (>10 km),28.813
+627267,Kannavam,Kannur,Thalassery,9.63,B,inland (>10 km),16.717
+627197,Chuzhali,Kannur,Taliparamba,6.63,A,inland (>10 km),45.467
+627184,Vellora,Kannur,Taliparamba,6.87,A,inland (>10 km),31.21
+627206,Malapattam,Kannur,Taliparamba,8.38,B,inland (>10 km),19.482
+627251,Chavassery,Kannur,Thalassery,7.37,A,inland (>10 km),24.132
+627262,Thillenkeri,Kannur,Thalassery,9.62,B,inland (>10 km),24.43
+627204,Kalliad,Kannur,Taliparamba,6.88,A,inland (>10 km),27.134
+627198,Nediyanga,Kannur,Taliparamba,9.62,B,inland (>10 km),32.648
+627261,Muzhakkunnu,Kannur,Thalassery,9.12,B,inland (>10 km),30.214
+627253,Payam,Kannur,Thalassery,9.12,B,inland (>10 km),30.67
+627260,Manathana,Kannur,Thalassery,7.88,B,inland (>10 km),15.943
+627252,Keezhur,Kannur,Thalassery,7.88,B,inland (>10 km),18.281
+627256,Aralam,Kannur,Thalassery,8.38,B,inland (>10 km),81.476
+627246,Town 627246,Kannur,Kannur,5.45,A,coastline (<=1 km),9.606
+627240,Town 627240,Kannur,Kannur,5.06,A,near coast (1-5 km),10.139
+627244,Town 627244,Kannur,Kannur,6.06,A,near coast (1-5 km),11.73
+627241,Town 627241,Kannur,Kannur,5.94,A,near coast (1-5 km),11.067
+627247,Town 627247,Kannur,Kannur,5.57,A,near coast (1-5 km),8.778
+627243,Town 627243,Kannur,Kannur,5.44,A,coastal belt (5-10 km),16.219
+627275,Town 627275,Kannur,Thalassery,5.06,A,coastal belt (5-10 km),12.773
+627235,Town 627235,Kannur,Kannur,5.06,A,coastal belt (5-10 km),13.44
+627222,Town 627222,Kannur,Kannur,5.31,A,coastal belt (5-10 km),18.138
+627210,Town 627210,Kannur,Taliparamba,5.87,A,coastal belt (5-10 km),32.916
+627236,Town 627236,Kannur,Kannur,5.44,A,coastal belt (5-10 km),6.762
+627287,Town 627287,Kannur,Thalassery,6.62,A,coastal belt (5-10 km),13.511
+627242,Town 627242,Kannur,Kannur,5.81,A,coastal belt (5-10 km),11.862
+627274,Town 627274,Kannur,Thalassery,5.37,A,coastal belt (5-10 km),14.698
+627215,Town 627215,Kannur,Taliparamba,5.44,A,coastal belt (5-10 km),11.125
+803262,Town 803262,Kannur,Thalassery,5.32,A,inland (>10 km),16.57
+627276,Town 627276,Kannur,Thalassery,5.19,A,inland (>10 km),15.554
+627211,Town 627211,Kannur,Taliparamba,5.62,A,inland (>10 km),27.029
+627272,Town 627272,Kannur,Thalassery,6.19,A,inland (>10 km),17.361
+627217,Town 627217,Kannur,Taliparamba,5.81,A,inland (>10 km),14.706
+627214,Town 627214,Kannur,Taliparamba,6.44,A,inland (>10 km),12.581
+627273,Town 627273,Kannur,Thalassery,6.87,A,inland (>10 km),28.137
+627278,Town 627278,Kannur,Thalassery,7.12,A,inland (>10 km),16.908
+627277,Town 627277,Kannur,Thalassery,7.13,A,inland (>10 km),15.81
+803261,Town 803261,Kannur,Thalassery,8.12,B,inland (>10 km),54.105
+627213,Town 627213,Kannur,Taliparamba,6.88,A,inland (>10 km),21.503
+627212,Town 627212,Kannur,Taliparamba,6.44,A,inland (>10 km),6.04
+627058,Vorkady,Kasaragod,Kasaragod,8.13,B,coastline (<=1 km),10.919
+627068,Majibail,Kasaragod,Kasaragod,5.44,A,coastline (<=1 km),3.595
+627059,Pathur,Kasaragod,Kasaragod,8.44,B,coastline (<=1 km),12.135
+627057,Pavoor,Kasaragod,Kasaragod,6.12,A,coastline (<=1 km),12.217
+627070,Mulinja,Kasaragod,Kasaragod,5.32,A,coastline (<=1 km),2.258
+627060,Kodalamogaru,Kasaragod,Kasaragod,8.61,B,near coast (1-5 km),11.02
+627071,Kodibail,Kasaragod,Kasaragod,5.32,A,near coast (1-5 km),2.781
+627069,Badaje,Kasaragod,Kasaragod,5.67,A,near coast (1-5 km),6.432
+627072,Ichilangod,Kasaragod,Kasaragod,5.18,A,near coast (1-5 km),4.8
+627067,Kuloor,Kasaragod,Kasaragod,6.19,A,near coast (1-5 km),6.537
+627140,Pullur,Kasaragod,Hosdurg,6.13,A,near coast (1-5 km),27.732
+627065,Kadambar,Kasaragod,Kasaragod,5.94,A,near coast (1-5 km),3.827
+627093,Kannur,Kasaragod,Kasaragod,5.18,A,near coast (1-5 km),5.505
+627061,Koliyoor,Kasaragod,Kasaragod,7.06,A,near coast (1-5 km),5.29
+627153,Ambalathara,Kasaragod,Hosdurg,7.63,B,near coast (1-5 km),28.717
+627101,Perumbala,Kasaragod,Kasaragod,6.63,A,near coast (1-5 km),7.344
+627074,Kubanoor,Kasaragod,Kasaragod,5.56,A,near coast (1-5 km),2.459
+627098,Ichilampady,Kasaragod,Kasaragod,5.43,A,near coast (1-5 km),6.105
+627062,Kaliyoor,Kasaragod,Kasaragod,5.81,A,near coast (1-5 km),4.853
+627075,Bekoor,Kasaragod,Kasaragod,6.62,A,near coast (1-5 km),2.159
+627094,Kidoor,Kasaragod,Kasaragod,6.62,A,near coast (1-5 km),6.447
+627154,Madikai,Kasaragod,Hosdurg,5.31,A,near coast (1-5 km),23.094
+627076,Kayyar,Kasaragod,Kasaragod,6.06,A,near coast (1-5 km),7.282
+627099,Patla,Kasaragod,Kasaragod,6.06,A,near coast (1-5 km),4.62
+627073,Heroor,Kasaragod,Kasaragod,6.18,A,near coast (1-5 km),4.702
+627063,Talikala,Kasaragod,Kasaragod,7.57,B,near coast (1-5 km),4.301
+627102,Thekkil,Kasaragod,Kasaragod,5.13,A,near coast (1-5 km),16.352
+627103,Muttathody,Kasaragod,Kasaragod,5.56,A,near coast (1-5 km),12.292
+627139,Periya,Kasaragod,Hosdurg,6.38,A,near coast (1-5 km),34.427
+627161,Thimiri,Kasaragod,Hosdurg,5.19,A,near coast (1-5 km),7.727
+627064,Meenja,Kasaragod,Kasaragod,7.38,A,coastal belt (5-10 km),10.243
+627078,Paivalike,Kasaragod,Kasaragod,9.12,B,coastal belt (5-10 km),20.733
+627160,Kilayikode,Kasaragod,Hosdurg,5.94,A,coastal belt (5-10 km),7.589
+627077,Kudalmarkala,Kasaragod,Kasaragod,6.87,A,coastal belt (5-10 km),15.387
+627159,Kayyur,Kasaragod,Hosdurg,6.63,A,coastal belt (5-10 km),21.037
+627091,Puthige,Kasaragod,Kasaragod,5.82,A,coastal belt (5-10 km),5.675
+627079,Chippar,Kasaragod,Kasaragod,9.88,B,coastal belt (5-10 km),4.831
+627155,Kinanoor,Kasaragod,Hosdurg,7.87,B,coastal belt (5-10 km),25.458
+627104,Pady,Kasaragod,Kasaragod,6.12,A,coastal belt (5-10 km),12.804
+627113,Kolathur,Kasaragod,Kasaragod,7.63,B,coastal belt (5-10 km),17.722
+627080,Bayar,Kasaragod,Kasaragod,9.87,B,coastal belt (5-10 km),24.584
+627082,Angadimogaru,Kasaragod,Kasaragod,8.32,B,coastal belt (5-10 km),3.516
+627089,Nirchal,Kasaragod,Kasaragod,7.37,A,coastal belt (5-10 km),28.446
+627112,Muliyar,Kasaragod,Kasaragod,9.37,B,coastal belt (5-10 km),41.427
+627083,Mugu,Kasaragod,Kasaragod,6.87,A,coastal belt (5-10 km),5.051
+627114,Bedadka,Kasaragod,Kasaragod,7.87,B,inland (>10 km),29.008
+627081,Badoor,Kasaragod,Kasaragod,9.87,B,inland (>10 km),11.236
+627156,Karindalam,Kasaragod,Hosdurg,7.12,A,inland (>10 km),20.999
+627158,Cheemeni,Kasaragod,Hosdurg,6.13,A,inland (>10 km),37.196
+627105,Nekraje,Kasaragod,Kasaragod,6.62,A,inland (>10 km),20.359
+627088,Badiyadka,Kasaragod,Kasaragod,9.37,B,inland (>10 km),16.65
+627085,Enmakaje,Kasaragod,Kasaragod,8.87,B,inland (>10 km),34.826
+627106,Ubrangala,Kasaragod,Kasaragod,8.43,B,inland (>10 km),5.017
+627111,Karadka,Kasaragod,Kasaragod,9.88,B,inland (>10 km),31.667
+627107,Kumbadaje,Kasaragod,Kasaragod,8.37,B,inland (>10 km),26.618
+627109,Bellur,Kasaragod,Kasaragod,9.87,B,inland (>10 km),9.582
+627110,Adhur,Kasaragod,Kasaragod,7.87,B,inland (>10 km),22.301
+627108,Nettanige,Kasaragod,Kasaragod,9.63,B,inland (>10 km),20.486
+627149,Chittarikkal,Kasaragod,Hosdurg,9.87,B,inland (>10 km),25.937
+627120,Delampady,Kasaragod,Kasaragod,9.12,B,inland (>10 km),26.475
+627135,Town 627135,Kasaragod,Kasaragod,5.56,A,near coast (1-5 km),7.321
+627131,Town 627131,Kasaragod,Kasaragod,5.18,A,near coast (1-5 km),5.859
+627132,Town 627132,Kasaragod,Kasaragod,5.56,A,near coast (1-5 km),12.089
+627134,Town 627134,Kasaragod,Kasaragod,6.38,A,near coast (1-5 km),9.536
+628437,Parippally,Kollam,Kollam,5.32,A,coastal belt (5-10 km),21.658
+628438,Kalluvathukkal,Kollam,Kollam,7.62,B,coastal belt (5-10 km),17.939
+628434,Pallimon,Kollam,Kollam,6.06,A,coastal belt (5-10 km),13.125
+628420,Pooyappally,Kollam,Kottarakkara,6.87,A,inland (>10 km),22.825
+628421,Velinalloor,Kollam,Kottarakkara,7.44,A,inland (>10 km),26.471
+628414,Kareepra,Kollam,Kottarakkara,5.69,A,inland (>10 km),22.161
+628419,Veliyam,Kollam,Kottarakkara,7.38,A,inland (>10 km),13.575
+628413,Ezhukone,Kollam,Kottarakkara,7.44,A,inland (>10 km),17.867
+628377,Kunnathur,Kollam,Kunnathur,5.69,A,inland (>10 km),20.862
+628404,Pavithreswaram,Kollam,Kottarakkara,6.44,A,inland (>10 km),17.411
+628415,Odanavattam,Kollam,Kottarakkara,9.38,B,inland (>10 km),16.322
+628422,Chadayamangalam,Kollam,Kottarakkara,7.88,B,inland (>10 km),21.929
+628418,Elamad,Kollam,Kottarakkara,8.63,B,inland (>10 km),29.364
+628412,Neduvathoor,Kollam,Kottarakkara,7.88,B,inland (>10 km),18.144
+628405,Puthur,Kollam,Kottarakkara,6.38,A,inland (>10 km),13.596
+628416,Ummannoor,Kollam,Kottarakkara,8.87,B,inland (>10 km),16.597
+628427,Kummil,Kollam,Kottarakkara,7.87,B,inland (>10 km),18.257
+628406,Kulakkada,Kollam,Kottarakkara,6.31,A,inland (>10 km),15.157
+628425,Kadakkal,Kollam,Kottarakkara,8.38,B,inland (>10 km),31.932
+628399,Edamulackal,Kollam,Pathanapuram,8.38,B,inland (>10 km),18.407
+628428,Mancode,Kollam,Kottarakkara,8.37,B,inland (>10 km),34.613
+628417,Valakam,Kollam,Kottarakkara,9.19,B,inland (>10 km),16.253
+628411,Vettikkavala,Kollam,Kottarakkara,7.87,B,inland (>10 km),18.978
+628409,Melila,Kollam,Kottarakkara,7.63,B,inland (>10 km),19.471
+628408,Mylom,Kollam,Kottarakkara,8.37,B,inland (>10 km),17.857
+628424,Ittiva,Kollam,Kottarakkara,8.37,B,inland (>10 km),21.498
+628407,Kalayapuram,Kollam,Kottarakkara,7.38,A,inland (>10 km),16.224
+628423,Kottukkal,Kollam,Kottarakkara,6.87,A,inland (>10 km),19.201
+628398,Arackal,Kollam,Pathanapuram,9.64,B,inland (>10 km),18.913
+628429,Chithara,Kollam,Kottarakkara,9.13,B,inland (>10 km),26.396
+628384,Thalavoor,Kollam,Pathanapuram,8.37,B,inland (>10 km),23.301
+628410,Chakkuvarakkal,Kollam,Kottarakkara,9.88,B,inland (>10 km),15.788
+628382,Pattazhy Vadakkekara,Kollam,Pathanapuram,8.37,B,inland (>10 km),20.832
+628383,Pattazhy,Kollam,Pathanapuram,8.37,B,inland (>10 km),19.434
+628400,Anchal,Kollam,Pathanapuram,7.12,A,inland (>10 km),26.935
+628403,Channappetta,Kollam,Pathanapuram,9.63,B,inland (>10 km),29.448
+628402,Alayamon,Kollam,Pathanapuram,9.63,B,inland (>10 km),29.905
+628385,Vilakkudy,Kollam,Pathanapuram,8.12,B,inland (>10 km),20.22
+628401,Eroor,Kollam,Pathanapuram,8.87,B,inland (>10 km),22.262
+628386,Pidavoor,Kollam,Pathanapuram,8.63,B,inland (>10 km),14.719
+628395,Thinkalkarikkakom,Kollam,Pathanapuram,8.88,B,inland (>10 km),72.922
+628387,Pathanapuram,Kollam,Pathanapuram,8.87,B,inland (>10 km),27.267
+628430,Town 628430,Kollam,Kottarakkara,7.31,A,inland (>10 km),17.628
+803307,Town 803307,Kollam,Pathanapuram,9.88,B,inland (>10 km),32.775
+628140,Velloor,Kottayam,Vaikom,6.31,A,inland (>10 km),19.586
+628152,Muttuchira,Kottayam,Vaikom,5.07,A,inland (>10 km),18.484
+628143,Kaduthuruthy,Kottayam,Vaikom,5.94,A,inland (>10 km),19.975
+628141,Mulakulam,Kottayam,Vaikom,7.37,A,inland (>10 km),27.115
+628153,Manjoor,Kottayam,Vaikom,5.56,A,inland (>10 km),15.043
+628154,Kothanalloor,Kottayam,Vaikom,6.31,A,inland (>10 km),13.995
+628142,Njeezhoor,Kottayam,Vaikom,8.88,B,inland (>10 km),28.737
+628129,Kanakkari,Kottayam,Meenachil,6.12,A,inland (>10 km),23.429
+628180,Vakathanam,Kottayam,Changanassery,6.44,A,inland (>10 km),15.144
+628184,Madappally,Kottayam,Changanassery,6.62,A,inland (>10 km),24.28
+628128,Kuravilangad,Kottayam,Meenachil,7.62,B,inland (>10 km),22.851
+628158,Peroor,Kottayam,Kottayam,5.69,A,inland (>10 km),12.144
+628185,Thottackad,Kottayam,Changanassery,6.88,A,inland (>10 km),11.441
+628164,Manarcad,Kottayam,Kottayam,6.56,A,inland (>10 km),22.36
+628186,Karukachal,Kottayam,Changanassery,7.19,A,inland (>10 km),21.615
+628169,Meenadam,Kottayam,Kottayam,7.18,A,inland (>10 km),10.441
+628114,Monippally,Kottayam,Meenachil,8.13,B,inland (>10 km),18.697
+628130,Elackad,Kottayam,Meenachil,8.12,B,inland (>10 km),23.281
+628159,Ayarkunnam,Kottayam,Kottayam,6.93,A,inland (>10 km),22.993
+628127,Kurichithanam,Kottayam,Meenachil,8.88,B,inland (>10 km),15.679
+628170,Pampady,Kottayam,Kottayam,7.62,B,inland (>10 km),32.189
+628131,Kidangoor,Kottayam,Meenachil,7.38,A,inland (>10 km),28.392
+628187,Nedumkunnam,Kottayam,Changanassery,8.12,B,inland (>10 km),25.029
+628113,Veliyannoor,Kottayam,Meenachil,9.12,B,inland (>10 km),18.461
+628115,Uzhavoor,Kottayam,Meenachil,8.63,B,inland (>10 km),12.626
+628163,Kooroppada,Kottayam,Kottayam,8.19,B,inland (>10 km),27.452
+628160,Akalakunnam,Kottayam,Kottayam,8.63,B,inland (>10 km),22.599
+628126,Vallichira,Kottayam,Meenachil,9.12,B,inland (>10 km),20.048
+628116,Vellilappally,Kottayam,Meenachil,8.87,B,inland (>10 km),29.406
+628132,Puliyannoor (Part),Kottayam,Meenachil,8.12,B,inland (>10 km),19.279
+628189,Kangazha,Kottayam,Changanassery,8.13,B,inland (>10 km),26.83
+628190,Vellavoor,Kottayam,Changanassery,9.13,B,inland (>10 km),23.939
+628188,Vazhoor,Kottayam,Changanassery,8.88,B,inland (>10 km),29.512
+628162,Anikkad,Kottayam,Kottayam,8.19,B,inland (>10 km),23.474
+628133,Meenachil (Part),Kottayam,Meenachil,8.62,B,inland (>10 km),21.141
+628125,Lalam (Part),Kottayam,Meenachil,8.88,B,inland (>10 km),18.055
+628161,Chengalam East,Kottayam,Kottayam,7.87,B,inland (>10 km),11.858
+628205,Manimala,Kottayam,Kanjirappally,9.63,B,inland (>10 km),65.203
+628134,Poovarany,Kottayam,Meenachil,7.63,B,inland (>10 km),29.442
+628199,Elamgulam,Kottayam,Kanjirappally,8.13,B,inland (>10 km),20.506
+628124,Bharananganam,Kottayam,Meenachil,8.63,B,inland (>10 km),31.066
+628201,Cheruvally,Kottayam,Kanjirappally,8.87,B,inland (>10 km),12.476
+628198,Elikkulam,Kottayam,Kanjirappally,8.13,B,inland (>10 km),19.378
+628200,Chirakkadavu,Kottayam,Kanjirappally,8.12,B,inland (>10 km),27.423
+628135,Kondoor,Kottayam,Meenachil,8.38,B,inland (>10 km),38.738
+628197,Kanjirappally,Kottayam,Kanjirappally,7.87,B,inland (>10 km),34.758
+628202,Koovappally,Kottayam,Kanjirappally,9.13,B,inland (>10 km),29.865
+628191,Town 628191,Kottayam,Changanassery,5.18,A,inland (>10 km),9.134
+628178,Town 628178,Kottayam,Kottayam,5.69,A,inland (>10 km),24.233
+628174,Town 628174,Kottayam,Kottayam,5.37,A,inland (>10 km),14.831
+628192,Town 628192,Kottayam,Changanassery,5.32,A,inland (>10 km),8.615
+628172,Town 628172,Kottayam,Kottayam,6.31,A,inland (>10 km),21.367
+628175,Town 628175,Kottayam,Kottayam,6.37,A,inland (>10 km),14.368
+628179,Town 628179,Kottayam,Kottayam,6.56,A,inland (>10 km),22.581
+628171,Town 628171,Kottayam,Kottayam,6.63,A,inland (>10 km),15.059
+803294,Town 803294,Kottayam,Meenachil,7.63,B,inland (>10 km),17.03
+628138,Town 628138,Kottayam,Meenachil,9.12,B,inland (>10 km),15.425
+627376,Arikkulam (Part),Kozhikode,Quilandy,5.87,A,near coast (1-5 km),15.681
+627401,Kakkur,Kozhikode,Kozhikode,8.12,B,coastal belt (5-10 km),21.062
+627368,Cheruvannur,Kozhikode,Quilandy,5.44,A,coastal belt (5-10 km),21.197
+627349,Thiruvallur,Kozhikode,Vadakara,5.62,A,coastal belt (5-10 km),10.686
+627417,Madavoor,Kozhikode,Kozhikode,7.88,B,coastal belt (5-10 km),19.852
+627374,Nochad,Kozhikode,Quilandy,6.88,A,coastal belt (5-10 km),25.085
+627381,Avitanallur,Kozhikode,Quilandy,5.88,A,inland (>10 km),16.505
+627377,Kottur,Kozhikode,Quilandy,5.88,A,inland (>10 km),11.681
+627402,Narikkuni,Kozhikode,Kozhikode,7.62,B,inland (>10 km),17.498
+627350,Velom,Kozhikode,Vadakara,5.62,A,inland (>10 km),24.861
+627385,Sivapuram,Kozhikode,Quilandy,6.62,A,inland (>10 km),19.216
+627378,Kayanna,Kozhikode,Quilandy,9.37,B,inland (>10 km),22.274
+627342,Vanimel,Kozhikode,Vadakara,6.62,A,inland (>10 km),24.119
+627347,Narippatta,Kozhikode,Vadakara,7.13,A,inland (>10 km),19.824
+627351,Kuttiadi,Kozhikode,Vadakara,5.87,A,inland (>10 km),14.956
+627383,Kinalur,Kozhikode,Quilandy,6.63,A,inland (>10 km),12.846
+627403,Kizhakkoth,Kozhikode,Kozhikode,7.38,A,inland (>10 km),13.392
+627369,Palery,Kozhikode,Quilandy,6.31,A,inland (>10 km),12.871
+627416,Chathamangalam,Kozhikode,Kozhikode,6.31,A,inland (>10 km),11.082
+627384,Unnikulam,Kozhikode,Quilandy,6.44,A,inland (>10 km),18.365
+627346,Kayakkodi,Kozhikode,Vadakara,8.87,B,inland (>10 km),27.291
+627370,Changaroth,Kozhikode,Quilandy,7.13,A,inland (>10 km),17.477
+627404,Vavad,Kozhikode,Kozhikode,8.37,B,inland (>10 km),14.817
+627415,Puthur,Kozhikode,Kozhikode,7.63,B,inland (>10 km),16.224
+627352,Maruthonkara,Kozhikode,Vadakara,8.37,B,inland (>10 km),29.191
+627405,Raroth,Kozhikode,Kozhikode,8.63,B,inland (>10 km),24.188
+627420,Kodiyathur,Kozhikode,Kozhikode,9.62,B,inland (>10 km),29.687
+627414,Neeleswaram,Kozhikode,Kozhikode,9.62,B,inland (>10 km),13.971
+627409,Koodathayi,Kozhikode,Kozhikode,9.62,B,inland (>10 km),22.355
+627408,Engapuzha,Kozhikode,Kozhikode,9.62,B,inland (>10 km),20.499
+627410,Kodencheri,Kozhikode,Kozhikode,9.87,B,inland (>10 km),18.606
+627400,Town 627400,Kozhikode,Quilandy,6.62,A,near coast (1-5 km),22.371
+627365,Town 627365,Kozhikode,Vadakara,5.31,A,near coast (1-5 km),12.27
+627432,Town 627432,Kozhikode,Kozhikode,5.56,A,near coast (1-5 km),9.202
+627394,Town 627394,Kozhikode,Quilandy,5.37,A,near coast (1-5 km),12.398
+627364,Town 627364,Kozhikode,Vadakara,5.37,A,near coast (1-5 km),17.533
+627398,Town 627398,Kozhikode,Quilandy,6.88,A,near coast (1-5 km),25.915
+627366,Town 627366,Kozhikode,Vadakara,5.56,A,near coast (1-5 km),18.302
+627422,Town 627422,Kozhikode,Kozhikode,6.12,A,near coast (1-5 km),23.454
+627391,Town 627391,Kozhikode,Quilandy,6.13,A,coastal belt (5-10 km),12.088
+627395,Town 627395,Kozhikode,Quilandy,5.63,A,coastal belt (5-10 km),21.864
+627433,Town 627433,Kozhikode,Kozhikode,5.44,A,coastal belt (5-10 km),10.364
+627425,Town 627425,Kozhikode,Kozhikode,6.13,A,coastal belt (5-10 km),17.861
+627421,Town 627421,Kozhikode,Kozhikode,6.87,A,coastal belt (5-10 km),22.422
+627434,Town 627434,Kozhikode,Kozhikode,5.87,A,coastal belt (5-10 km),16.577
+627397,Town 627397,Kozhikode,Quilandy,6.12,A,coastal belt (5-10 km),22.658
+627431,Town 627431,Kozhikode,Kozhikode,6.63,A,coastal belt (5-10 km),10.494
+627390,Town 627390,Kozhikode,Quilandy,5.38,A,coastal belt (5-10 km),10.061
+627354,Town 627354,Kozhikode,Vadakara,7.13,A,coastal belt (5-10 km),24.103
+627426,Town 627426,Kozhikode,Kozhikode,7.37,A,inland (>10 km),24.609
+627430,Town 627430,Kozhikode,Kozhikode,5.62,A,inland (>10 km),14.446
+627396,Town 627396,Kozhikode,Quilandy,5.62,A,inland (>10 km),10.91
+627387,Town 627387,Kozhikode,Quilandy,5.81,A,inland (>10 km),15.895
+627353,Town 627353,Kozhikode,Vadakara,8.62,B,inland (>10 km),21.427
+627389,Town 627389,Kozhikode,Quilandy,7.56,B,inland (>10 km),10.533
+627356,Town 627356,Kozhikode,Vadakara,5.87,A,inland (>10 km),11.496
+627429,Town 627429,Kozhikode,Kozhikode,7.12,A,inland (>10 km),20.767
+627427,Town 627427,Kozhikode,Kozhikode,6.87,A,inland (>10 km),28.864
+627388,Town 627388,Kozhikode,Quilandy,7.12,A,inland (>10 km),8.137
+627428,Town 627428,Kozhikode,Kozhikode,7.13,A,inland (>10 km),19.238
+627558,Vattamkulam,Malappuram,Ponnani,5.07,A,coastal belt (5-10 km),21.793
+627523,Ananthavoor,Malappuram,Tirur,5.19,A,coastal belt (5-10 km),8.298
+627516,Kalpakancheri,Malappuram,Tirur,6.06,A,inland (>10 km),15.372
+627445,Pulikkal,Malappuram,Ernad,9.13,B,inland (>10 km),27.679
+627522,Kurumbathur,Malappuram,Tirur,6.07,A,inland (>10 km),13.589
+627521,Athavanad,Malappuram,Tirur,5.87,A,inland (>10 km),13.109
+627444,Vazhakkad,Malappuram,Ernad,8.37,B,inland (>10 km),23.615
+627517,Marakkara,Malappuram,Tirur,5.93,A,inland (>10 km),11.021
+627455,Nediyiruppu,Malappuram,Ernad,8.37,B,inland (>10 km),20.878
+627454,Muthuvallur,Malappuram,Ernad,8.87,B,inland (>10 km),27.962
+627519,Melmuri,Malappuram,Tirur,6.13,A,inland (>10 km),17.423
+627453,Kuzhimanna,Malappuram,Ernad,7.12,A,inland (>10 km),22.875
+627456,Morayur,Malappuram,Ernad,8.12,B,inland (>10 km),25.519
+627518,Ponmala,Malappuram,Tirur,6.37,A,inland (>10 km),22.472
+627520,Edayoor,Malappuram,Tirur,6.63,A,inland (>10 km),30.228
+627495,Kuruva,Malappuram,Perinthalmanna,6.63,A,inland (>10 km),31.488
+627458,Pulpatta,Malappuram,Ernad,7.37,A,inland (>10 km),29.981
+627457,Pookkottur,Malappuram,Ernad,6.87,A,inland (>10 km),20.001
+627447,Areekode,Malappuram,Ernad,7.12,A,inland (>10 km),15.882
+627452,Kavanoor,Malappuram,Ernad,7.62,B,inland (>10 km),30.25
+627508,Moorkkanad,Malappuram,Perinthalmanna,6.62,A,inland (>10 km),32.064
+627496,Puzhakkattiri,Malappuram,Perinthalmanna,6.37,A,inland (>10 km),16.627
+627494,Vadakkangara,Malappuram,Perinthalmanna,6.62,A,inland (>10 km),16.904
+627448,Urangattiri,Malappuram,Ernad,8.38,B,inland (>10 km),29.38
+627507,Kuruvambalam,Malappuram,Perinthalmanna,7.38,A,inland (>10 km),10.031
+627451,Karakunnu,Malappuram,Ernad,6.87,A,inland (>10 km),14.889
+627459,Trikkalangode,Malappuram,Ernad,8.38,B,inland (>10 km),15.282
+627493,Mankada,Malappuram,Perinthalmanna,8.63,B,inland (>10 km),30.896
+627506,Pulamanthole,Malappuram,Perinthalmanna,6.37,A,inland (>10 km),21.604
+627497,Valambur,Malappuram,Perinthalmanna,6.38,A,inland (>10 km),22.713
+627498,Angadippuram,Malappuram,Perinthalmanna,5.88,A,inland (>10 km),14.459
+627461,Pandalur,Malappuram,Ernad,9.13,B,inland (>10 km),21.031
+627450,Edavanna,Malappuram,Ernad,9.12,B,inland (>10 km),27.19
+627460,Elankur,Malappuram,Ernad,7.62,B,inland (>10 km),29.369
+627505,Elamkulam,Malappuram,Perinthalmanna,6.62,A,inland (>10 km),20.874
+627492,Nenmini,Malappuram,Perinthalmanna,9.38,B,inland (>10 km),21.193
+627479,Thiruvali,Malappuram,Nilambur,6.12,A,inland (>10 km),33.009
+627462,Vettikkattiri,Malappuram,Ernad,7.12,A,inland (>10 km),22.656
+627491,Keezhattur,Malappuram,Perinthalmanna,6.38,A,inland (>10 km),19.017
+627478,Mambad,Malappuram,Nilambur,6.62,A,inland (>10 km),78.929
+627499,Kariavattom,Malappuram,Perinthalmanna,9.62,B,inland (>10 km),19.885
+627504,Anamangad,Malappuram,Perinthalmanna,7.63,B,inland (>10 km),16.436
+627480,Porur,Malappuram,Nilambur,6.13,A,inland (>10 km),34.433
+627464,Pandikkad,Malappuram,Ernad,5.94,A,inland (>10 km),17.932
+627502,Thazhekode,Malappuram,Perinthalmanna,8.37,B,inland (>10 km),23.525
+627490,Melattur,Malappuram,Perinthalmanna,6.13,A,inland (>10 km),26.802
+627503,Aliparamba,Malappuram,Perinthalmanna,7.31,A,inland (>10 km),18.279
+627463,Chembrasseri,Malappuram,Ernad,6.19,A,inland (>10 km),17.019
+627481,Wandoor,Malappuram,Nilambur,5.38,A,inland (>10 km),32.711
+627500,Vettathur,Malappuram,Perinthalmanna,7.87,B,inland (>10 km),16.904
+627489,Edappatta,Malappuram,Perinthalmanna,6.87,A,inland (>10 km),25.82
+627501,Arakkuparamba,Malappuram,Perinthalmanna,7.88,B,inland (>10 km),20.485
+627485,Thuvvur,Malappuram,Nilambur,6.19,A,inland (>10 km),30.63
+627484,Vellayur,Malappuram,Nilambur,5.81,A,inland (>10 km),23.609
+627473,Chungathara,Malappuram,Nilambur,8.87,B,inland (>10 km),73.793
+627474,Edakkara,Malappuram,Nilambur,7.63,B,inland (>10 km),86.825
+627541,Town 627541,Malappuram,Tirurangadi,6.06,A,near coast (1-5 km),15.432
+627531,Town 627531,Malappuram,Tirur,5.31,A,coastal belt (5-10 km),12.601
+627529,Town 627529,Malappuram,Tirur,5.69,A,coastal belt (5-10 km),8.478
+627546,Town 627546,Malappuram,Tirurangadi,5.06,A,coastal belt (5-10 km),19.331
+627466,Town 627466,Malappuram,Ernad,8.87,B,coastal belt (5-10 km),23.166
+627542,Town 627542,Malappuram,Tirurangadi,5.56,A,coastal belt (5-10 km),26.538
+627528,Town 627528,Malappuram,Tirur,5.56,A,coastal belt (5-10 km),11.961
+627467,Town 627467,Malappuram,Ernad,7.62,B,coastal belt (5-10 km),13.335
+627536,Town 627536,Malappuram,Tirur,5.19,A,inland (>10 km),14.782
+627547,Town 627547,Malappuram,Tirurangadi,6.63,A,inland (>10 km),28.758
+627468,Town 627468,Malappuram,Ernad,5.94,A,inland (>10 km),10.544
+627527,Town 627527,Malappuram,Tirur,5.56,A,inland (>10 km),21.214
+627548,Town 627548,Malappuram,Tirurangadi,9.12,B,inland (>10 km),20.665
+627549,Town 627549,Malappuram,Tirurangadi,5.56,A,inland (>10 km),18.137
+627532,Town 627532,Malappuram,Tirur,6.38,A,inland (>10 km),22.801
+627538,Town 627538,Malappuram,Tirur,5.13,A,inland (>10 km),25.144
+803269,Town 803269,Malappuram,Ernad,7.37,A,inland (>10 km),58.07
+627510,Town 627510,Malappuram,Perinthalmanna,6.62,A,inland (>10 km),23.128
+627465,Town 627465,Malappuram,Ernad,7.63,B,inland (>10 km),15.261
+803268,Town 803268,Malappuram,Ernad,6.87,A,inland (>10 km),51.801
+627509,Town 627509,Malappuram,Perinthalmanna,7.12,A,inland (>10 km),20.519
+803270,Town 803270,Malappuram,Perinthalmanna,6.12,A,inland (>10 km),33.773
+627488,Town 627488,Malappuram,Nilambur,5.12,A,inland (>10 km),27.178
+627587,Kappur,Palakkad,Ottappalam,5.06,A,inland (>10 km),25.297
+627566,Anakkara,Palakkad,Ottappalam,5.32,A,inland (>10 km),21.082
+627589,Nagalassery,Palakkad,Ottappalam,5.62,A,inland (>10 km),27.017
+627568,Thiruvegapura,Palakkad,Ottappalam,5.37,A,inland (>10 km),19.994
+627585,Koppam,Palakkad,Ottappalam,6.87,A,inland (>10 km),26.092
+627569,Vilayur,Palakkad,Ottappalam,6.12,A,inland (>10 km),16.381
+627584,Vallapuzha,Palakkad,Ottappalam,6.13,A,inland (>10 km),22.55
+627570,Kulukkallur,Palakkad,Ottappalam,6.63,A,inland (>10 km),21.697
+627571,Nellaya,Palakkad,Ottappalam,7.37,A,inland (>10 km),27.928
+627583,Chalavara,Palakkad,Ottappalam,8.37,B,inland (>10 km),31.171
+627591,Vaniyamkulam-I,Palakkad,Ottappalam,7.38,A,inland (>10 km),14.392
+627704,Kannambra-I,Palakkad,Alathur,6.88,A,inland (>10 km),24.106
+627582,Ananganadi,Palakkad,Ottappalam,7.63,B,inland (>10 km),20.469
+627572,Cherpulacherry,Palakkad,Ottappalam,7.13,A,inland (>10 km),26.256
+627706,Vadakkancheri-I,Palakkad,Alathur,6.38,A,inland (>10 km),20.931
+627703,Puducode,Palakkad,Alathur,5.19,A,inland (>10 km),15.856
+627580,Thrikkadeeri -II,Palakkad,Ottappalam,6.88,A,inland (>10 km),13.185
+627707,Vadakkancheri-II,Palakkad,Alathur,5.38,A,inland (>10 km),15.587
+627581,Thrikkadeeri -I,Palakkad,Ottappalam,8.62,B,inland (>10 km),18.515
+627604,Alanallur-II,Palakkad,Mannarkad,6.19,A,inland (>10 km),12.042
+627592,Ambalapara - II,Palakkad,Ottappalam,7.37,A,inland (>10 km),28.373
+627573,Vellinezhi,Palakkad,Ottappalam,7.12,A,inland (>10 km),31.586
+627626,Thachanattukara-II,Palakkad,Mannarkad,7.18,A,inland (>10 km),12.15
+627625,Thachanattukara-I,Palakkad,Mannarkad,6.88,A,inland (>10 km),23.265
+627605,Alanallur-III,Palakkad,Mannarkad,8.74,B,inland (>10 km),33.883
+627696,Tarur-I,Palakkad,Alathur,5.19,A,inland (>10 km),13.063
+627603,Alanallur-I,Palakkad,Mannarkad,5.82,A,inland (>10 km),14.193
+627709,Vandazhi-I,Palakkad,Alathur,5.81,A,inland (>10 km),14.77
+627594,Lakkidi-Perur- I,Palakkad,Ottappalam,5.87,A,inland (>10 km),14.116
+627697,Tarur-II,Palakkad,Alathur,5.69,A,inland (>10 km),19.354
+627579,Sreekrishnapuram -II,Palakkad,Ottappalam,7.38,A,inland (>10 km),21.118
+627574,Karimpuzha-I,Palakkad,Ottappalam,7.12,A,inland (>10 km),27.081
+627684,Peringottukurissi-II,Palakkad,Alathur,5.44,A,inland (>10 km),20.612
+627593,Ambalapara - I,Palakkad,Ottappalam,6.81,A,inland (>10 km),19.543
+627674,Kairady,Palakkad,Chittur,7.88,B,inland (>10 km),19.329
+627624,Kottoppadam-II,Palakkad,Mannarkad,6.06,A,inland (>10 km),13.699
+627578,Sreekrishnapuram -I,Palakkad,Ottappalam,6.31,A,inland (>10 km),19.344
+627577,Kadampazhipuram-I,Palakkad,Ottappalam,6.87,A,inland (>10 km),23.579
+627607,Kottoppadam-III,Palakkad,Mannarkad,8.12,B,inland (>10 km),22.221
+627695,Kuthannur-II,Palakkad,Alathur,5.69,A,inland (>10 km),11.602
+627630,Mannur,Palakkad,Palakkad,5.69,A,inland (>10 km),18.425
+627629,Keralassery,Palakkad,Palakkad,6.87,A,inland (>10 km),24.276
+627623,Kumaramputhur,Palakkad,Mannarkad,6.37,A,inland (>10 km),17.417
+627575,Karimpuzha-II,Palakkad,Ottappalam,7.88,B,inland (>10 km),21.266
+627628,Kongad-II,Palakkad,Palakkad,6.81,A,inland (>10 km),21.115
+627576,Kadampazhipuram-II,Palakkad,Ottappalam,7.13,A,inland (>10 km),18.638
+627671,Vallanghy,Palakkad,Chittur,5.13,A,inland (>10 km),17.969
+627608,Payyanadam,Palakkad,Mannarkad,7.76,B,inland (>10 km),16.806
+627622,Karakurissi,Palakkad,Mannarkad,6.87,A,inland (>10 km),30.622
+627635,Parli-I,Palakkad,Palakkad,5.38,A,inland (>10 km),15.497
+627632,Kongad-I,Palakkad,Palakkad,6.88,A,inland (>10 km),15.388
+627634,Mundur-I,Palakkad,Palakkad,5.87,A,inland (>10 km),16.87
+627618,Pottassery- II,Palakkad,Mannarkad,6.63,A,inland (>10 km),8.968
+627620,Karimba -I,Palakkad,Mannarkad,6.13,A,inland (>10 km),16.449
+627633,Mundur-II,Palakkad,Palakkad,5.87,A,inland (>10 km),14.522
+627678,Kollengode-II,Palakkad,Chittur,9.25,B,inland (>10 km),33.455
+627621,Karimba -II,Palakkad,Mannarkad,5.63,A,inland (>10 km),9.342
+627619,Thachampara,Palakkad,Mannarkad,6.87,A,inland (>10 km),13.575
+627680,Muthalamada-I,Palakkad,Chittur,5.75,A,inland (>10 km),95.183
+627602,Town 627602,Palakkad,Ottappalam,5.63,A,inland (>10 km),19.562
+627600,Town 627600,Palakkad,Ottappalam,5.62,A,inland (>10 km),19.585
+627599,Town 627599,Palakkad,Ottappalam,5.31,A,inland (>10 km),19.709
+627596,Town 627596,Palakkad,Ottappalam,5.87,A,inland (>10 km),16.601
+627597,Town 627597,Palakkad,Ottappalam,6.88,A,inland (>10 km),16.18
+803273,Town 803273,Palakkad,Ottappalam,5.81,A,inland (>10 km),32.935
+627601,Town 627601,Palakkad,Ottappalam,5.37,A,inland (>10 km),19.483
+803274,Town 803274,Palakkad,Ottappalam,5.37,A,inland (>10 km),31.884
+627649,Town 627649,Palakkad,Palakkad,5.25,A,inland (>10 km),17.671
+628354,Pallickal,Pathanamthitta,Adoor,6.38,A,inland (>10 km),23.089
+628355,Kadampanadu,Pathanamthitta,Adoor,6.37,A,inland (>10 km),24.718
+628297,Kuttoor,Pathanamthitta,Thiruvalla,5.19,A,inland (>10 km),6.859
+628353,Peringanadu (Part),Pathanamthitta,Adoor,7.88,B,inland (>10 km),16.706
+628352,Erathu,Pathanamthitta,Adoor,6.87,A,inland (>10 km),22.314
+628344,Kurampala,Pathanamthitta,Adoor,6.38,A,inland (>10 km),13.672
+628299,Eraviperoor,Pathanamthitta,Thiruvalla,5.38,A,inland (>10 km),21.615
+628322,Kulanada,Pathanamthitta,Kozhenchery,8.62,B,inland (>10 km),18.794
+628298,Kaviyoor,Pathanamthitta,Thiruvalla,6.12,A,inland (>10 km),14.302
+628302,Kunnamthanam,Pathanamthitta,Mallappally,6.69,A,inland (>10 km),16.346
+628356,Enathu,Pathanamthitta,Adoor,7.63,B,inland (>10 km),12.921
+628324,Kidangannur,Pathanamthitta,Kozhenchery,7.87,B,inland (>10 km),11.931
+628345,Pandalam Thekkekara,Pathanamthitta,Adoor,6.37,A,inland (>10 km),25.67
+628325,Aranmula,Pathanamthitta,Kozhenchery,5.37,A,inland (>10 km),11.171
+628300,Koipuram,Pathanamthitta,Thiruvalla,5.56,A,inland (>10 km),23.396
+628323,Mezhuveli,Pathanamthitta,Kozhenchery,9.12,B,inland (>10 km),16.311
+628303,Kallooppara,Pathanamthitta,Mallappally,7.19,A,inland (>10 km),16.048
+628310,Puramattam,Pathanamthitta,Mallappally,8.62,B,inland (>10 km),13.821
+628351,Ezhamkulam,Pathanamthitta,Adoor,8.13,B,inland (>10 km),16.218
+628328,Chenneerkara,Pathanamthitta,Kozhenchery,8.13,B,inland (>10 km),17.856
+628329,Vallicode,Pathanamthitta,Kozhenchery,6.32,A,inland (>10 km),17.438
+628301,Thottapuzhassery,Pathanamthitta,Thiruvalla,7.37,A,inland (>10 km),15.735
+628346,Kodumon,Pathanamthitta,Adoor,8.88,B,inland (>10 km),20.851
+628304,Mallappally,Pathanamthitta,Mallappally,7.63,B,inland (>10 km),21.147
+628326,Mallapuzhassery,Pathanamthitta,Kozhenchery,6.38,A,inland (>10 km),10.732
+628350,Enadimangalam,Pathanamthitta,Adoor,9.88,B,inland (>10 km),34.676
+628327,Elanthoor,Pathanamthitta,Kozhenchery,9.62,B,inland (>10 km),14.445
+628309,Thelliyoor,Pathanamthitta,Mallappally,9.12,B,inland (>10 km),9.703
+628305,Anicad,Pathanamthitta,Mallappally,8.63,B,inland (>10 km),19.047
+628330,Omalloor,Pathanamthitta,Kozhenchery,7.37,A,inland (>10 km),13.673
+628347,Angadickal,Pathanamthitta,Adoor,9.88,B,inland (>10 km),15.704
+628317,Ayiroor,Pathanamthitta,Ranni,9.37,B,inland (>10 km),24.365
+628306,Kottangal,Pathanamthitta,Mallappally,9.88,B,inland (>10 km),22.864
+628336,Pramadom,Pathanamthitta,Kozhenchery,8.37,B,inland (>10 km),19.735
+628307,Perumpetty,Pathanamthitta,Mallappally,9.38,B,inland (>10 km),23.014
+628331,Pathanamthitta (Part),Pathanamthitta,Kozhenchery,7.45,A,inland (>10 km),1.341
+628316,Angadi,Pathanamthitta,Ranni,9.63,B,inland (>10 km),20.253
+628338,Konni,Pathanamthitta,Kozhenchery,8.13,B,inland (>10 km),10.659
+803305,Town 803305,Pathanamthitta,Adoor,6.63,A,inland (>10 km),21.375
+628342,Town 628342,Pathanamthitta,Kozhenchery,6.37,A,inland (>10 km),9.942
+803304,Town 803304,Pathanamthitta,Kozhenchery,9.88,B,inland (>10 km),24.647
+628467,Vettoor-Cherunniyoor,Thiruvananthapuram,Chirayinkeezhu,5.69,A,coastline (<=1 km),16.941
+628534,Kulathoor,Thiruvananthapuram,Neyyattinkara,5.06,A,coastline (<=1 km),13.1
+628532,Karode,Thiruvananthapuram,Neyyattinkara,5.31,A,coastline (<=1 km),14.787
+628468,Manamboor,Thiruvananthapuram,Chirayinkeezhu,5.31,A,near coast (1-5 km),16.297
+628537,Kottukal (Part),Thiruvananthapuram,Neyyattinkara,5.69,A,near coast (1-5 km),9.843
+628508,Andoorkonam,Thiruvananthapuram,Thiruvananthapuram,5.32,A,near coast (1-5 km),9.726
+628533,Chenkal (Part),Thiruvananthapuram,Neyyattinkara,5.44,A,near coast (1-5 km),17.658
+628466,Ottoor,Thiruvananthapuram,Chirayinkeezhu,5.44,A,near coast (1-5 km),10.467
+628506,Melthonnakkal,Thiruvananthapuram,Thiruvananthapuram,5.07,A,near coast (1-5 km),8.414
+628507,Keezhthonnakkal,Thiruvananthapuram,Thiruvananthapuram,6.37,A,coastal belt (5-10 km),9.371
+628455,Navaikulam,Thiruvananthapuram,Chirayinkeezhu,5.44,A,coastal belt (5-10 km),17.346
+628527,Maranalloor,Thiruvananthapuram,Neyyattinkara,6.63,A,coastal belt (5-10 km),30.262
+628531,Kollayil (Part),Thiruvananthapuram,Neyyattinkara,6.43,A,coastal belt (5-10 km),14.192
+628470,Attingal-Avanavancherry (Part),Thiruvananthapuram,Chirayinkeezhu,8.38,B,coastal belt (5-10 km),18.256
+628489,Koliyakode,Thiruvananthapuram,Nedumangad,8.62,B,coastal belt (5-10 km),14.893
+628498,Vembayam,Thiruvananthapuram,Nedumangad,9.37,B,coastal belt (5-10 km),16.743
+628465,Karavaram,Thiruvananthapuram,Chirayinkeezhu,7.37,A,coastal belt (5-10 km),14.261
+628458,Kudavoor,Thiruvananthapuram,Chirayinkeezhu,7.69,B,coastal belt (5-10 km),11.508
+628469,Elamba-Mudakkal,Thiruvananthapuram,Chirayinkeezhu,8.12,B,coastal belt (5-10 km),4.221
+628528,Perumkadavila,Thiruvananthapuram,Neyyattinkara,8.38,B,inland (>10 km),16.981
+628491,Theakada,Thiruvananthapuram,Nedumangad,9.13,B,inland (>10 km),13.076
+628464,Nagaroor,Thiruvananthapuram,Chirayinkeezhu,7.81,B,inland (>10 km),3.813
+628490,Manikkal,Thiruvananthapuram,Nedumangad,7.87,B,inland (>10 km),18.055
+628479,Nellanad,Thiruvananthapuram,Nedumangad,8.13,B,inland (>10 km),16.391
+628463,Koduvazhannoor,Thiruvananthapuram,Chirayinkeezhu,6.38,A,inland (>10 km),12.311
+628499,Aruvikkara,Thiruvananthapuram,Nedumangad,9.13,B,inland (>10 km),12.399
+628530,Kunnathukal,Thiruvananthapuram,Neyyattinkara,6.69,A,inland (>10 km),18.364
+628456,Pallickal,Thiruvananthapuram,Chirayinkeezhu,7.62,B,inland (>10 km),23.014
+628459,Vellalloor,Thiruvananthapuram,Chirayinkeezhu,8.19,B,inland (>10 km),10.959
+628480,Vamanapuram,Thiruvananthapuram,Nedumangad,9.62,B,inland (>10 km),25.647
+628457,Madavoor,Thiruvananthapuram,Chirayinkeezhu,8.37,B,inland (>10 km),15.289
+628501,Perumkulam,Thiruvananthapuram,Nedumangad,9.88,B,inland (>10 km),22.525
+628529,Anavoor,Thiruvananthapuram,Neyyattinkara,8.87,B,inland (>10 km),11.964
+628526,Keezharoor,Thiruvananthapuram,Neyyattinkara,9.38,B,inland (>10 km),20.999
+628462,Pulimath,Thiruvananthapuram,Chirayinkeezhu,8.62,B,inland (>10 km),19.777
+628460,Kilimanoor,Thiruvananthapuram,Chirayinkeezhu,8.13,B,inland (>10 km),20.317
+628492,Anad,Thiruvananthapuram,Nedumangad,9.38,B,inland (>10 km),25.308
+628500,Vellanad,Thiruvananthapuram,Nedumangad,8.13,B,inland (>10 km),22.557
+628525,Vellarada,Thiruvananthapuram,Neyyattinkara,8.88,B,inland (>10 km),22.911
+628502,Veeranakavu,Thiruvananthapuram,Nedumangad,7.62,B,inland (>10 km),18.703
+628497,Uzhamalackal,Thiruvananthapuram,Nedumangad,9.12,B,inland (>10 km),18.951
+628496,Aryanad,Thiruvananthapuram,Nedumangad,8.88,B,inland (>10 km),30.145
+628482,Pangode,Thiruvananthapuram,Nedumangad,8.63,B,inland (>10 km),39.359
+628493,Tholicode,Thiruvananthapuram,Nedumangad,9.62,B,inland (>10 km),26.655
+628485,Palode,Thiruvananthapuram,Nedumangad,9.11,B,inland (>10 km),20.375
+628520,Town 628520,Thiruvananthapuram,Neyyattinkara,5.95,A,coastline (<=1 km),3.529
+628517,Town 628517,Thiruvananthapuram,Thiruvananthapuram,5.12,A,near coast (1-5 km),15.627
+628510,Town 628510,Thiruvananthapuram,Thiruvananthapuram,5.69,A,near coast (1-5 km),11.848
+628476,Town 628476,Thiruvananthapuram,Chirayinkeezhu,5.18,A,near coast (1-5 km),14.584
+628474,Town 628474,Thiruvananthapuram,Chirayinkeezhu,5.81,A,near coast (1-5 km),7.523
+628514,Town 628514,Thiruvananthapuram,Thiruvananthapuram,5.69,A,near coast (1-5 km),8.584
+628512,Town 628512,Thiruvananthapuram,Thiruvananthapuram,5.38,A,near coast (1-5 km),11.716
+803310,Town 803310,Thiruvananthapuram,Chirayinkeezhu,5.31,A,near coast (1-5 km),16.966
+628543,Town 628543,Thiruvananthapuram,Neyyattinkara,6.37,A,coastal belt (5-10 km),19.51
+803313,Town 803313,Thiruvananthapuram,Neyyattinkara,5.87,A,coastal belt (5-10 km),31.476
+628513,Town 628513,Thiruvananthapuram,Thiruvananthapuram,7.06,A,coastal belt (5-10 km),13.485
+628477,Town 628477,Thiruvananthapuram,Chirayinkeezhu,5.44,A,coastal belt (5-10 km),7.668
+628547,Town 628547,Thiruvananthapuram,Neyyattinkara,5.81,A,coastal belt (5-10 km),10.575
+628542,Town 628542,Thiruvananthapuram,Neyyattinkara,6.44,A,coastal belt (5-10 km),10.411
+628515,Town 628515,Thiruvananthapuram,Thiruvananthapuram,5.32,A,coastal belt (5-10 km),6.219
+628546,Town 628546,Thiruvananthapuram,Neyyattinkara,6.19,A,coastal belt (5-10 km),9.483
+628516,Town 628516,Thiruvananthapuram,Thiruvananthapuram,5.87,A,coastal belt (5-10 km),15.7
+628503,Town 628503,Thiruvananthapuram,Nedumangad,9.87,B,coastal belt (5-10 km),16.335
+628541,Town 628541,Thiruvananthapuram,Neyyattinkara,6.63,A,coastal belt (5-10 km),17.278
+628473,Town 628473,Thiruvananthapuram,Chirayinkeezhu,7.18,A,coastal belt (5-10 km),3.964
+628539,Town 628539,Thiruvananthapuram,Neyyattinkara,8.37,B,coastal belt (5-10 km),21.258
+628504,Town 628504,Thiruvananthapuram,Nedumangad,8.88,B,inland (>10 km),12.391
+803311,Town 803311,Thiruvananthapuram,Nedumangad,9.12,B,inland (>10 km),33.33
+628540,Town 628540,Thiruvananthapuram,Neyyattinkara,6.87,A,inland (>10 km),21.767
+627715,Kadangode,Thrissur,Talappilly,7.38,A,inland (>10 km),11.942
+627741,Thayyur,Thrissur,Talappilly,5.38,A,inland (>10 km),7.352
+627888,Kallur,Thrissur,Mukundapuram,7.38,A,inland (>10 km),18.739
+627716,Thichur,Thrissur,Talappilly,6.38,A,inland (>10 km),8.241
+627744,Puthuruthy,Thrissur,Talappilly,6.13,A,inland (>10 km),3.551
+627745,Thekkumkara,Thrissur,Talappilly,6.87,A,inland (>10 km),25.924
+627813,Madakkathara,Thrissur,Thrissur,5.63,A,inland (>10 km),14.907
+627889,Varandarappilly,Thrissur,Mukundapuram,5.19,A,inland (>10 km),10.299
+627743,Parlikad,Thrissur,Talappilly,6.18,A,inland (>10 km),3.028
+627902,Kodassery,Thrissur,Mukundapuram,7.38,A,inland (>10 km),25.781
+627890,Mupliyam,Thrissur,Mukundapuram,6.13,A,inland (>10 km),9.535
+627720,Pilakkad,Thrissur,Talappilly,6.12,A,inland (>10 km),5.692
+627734,Kanjirakode,Thrissur,Talappilly,6.18,A,inland (>10 km),3.38
+627717,Arangottukara,Thrissur,Talappilly,6.61,A,inland (>10 km),3.533
+627733,Mullurkara,Thrissur,Talappilly,6.38,A,inland (>10 km),17.518
+627817,Mannamangalam,Thrissur,Thrissur,9.12,B,inland (>10 km),38.24
+627721,Varavoor,Thrissur,Talappilly,5.82,A,inland (>10 km),4.159
+627718,Pallur,Thrissur,Talappilly,5.13,A,inland (>10 km),9.076
+627719,Thalassery,Thrissur,Talappilly,8.45,B,inland (>10 km),2.23
+627900,Vellikulangara,Thrissur,Mukundapuram,7.88,B,inland (>10 km),16.314
+627901,Kuttichira,Thrissur,Mukundapuram,5.12,A,inland (>10 km),14.473
+627747,Viruppakka,Thrissur,Talappilly,6.06,A,inland (>10 km),3.926
+627731,Panjal,Thrissur,Talappilly,5.56,A,inland (>10 km),6.295
+627750,Thonnurkara,Thrissur,Talappilly,5.94,A,inland (>10 km),8.641
+627722,Painkulam,Thrissur,Talappilly,6.38,A,inland (>10 km),10.343
+627749,Kurumala,Thrissur,Talappilly,6.44,A,inland (>10 km),4.195
+627751,Pangarappilly,Thrissur,Talappilly,7.19,A,inland (>10 km),6.156
+627730,Killimangalam,Thrissur,Talappilly,6.45,A,inland (>10 km),5.649
+627729,Venganellur,Thrissur,Talappilly,9.12,B,inland (>10 km),17.109
+627755,Elanad,Thrissur,Talappilly,7.19,A,inland (>10 km),20.41
+627752,Pulakode,Thrissur,Talappilly,8.88,B,inland (>10 km),6.774
+627728,Chelakode,Thrissur,Talappilly,7.81,B,inland (>10 km),4.13
+627727,Kondazhy,Thrissur,Talappilly,6.68,A,inland (>10 km),13.724
+627753,Pazhayannur,Thrissur,Talappilly,5.81,A,inland (>10 km),17.172
+627726,Vadakkethara,Thrissur,Talappilly,5.44,A,inland (>10 km),8.969
+627725,Thiruvilwamala,Thrissur,Talappilly,5.63,A,inland (>10 km),19.441
+627724,Pampady,Thrissur,Talappilly,6.39,A,inland (>10 km),6.898
+627783,Town 627783,Thrissur,Talappilly,5.06,A,coastal belt (5-10 km),6.406
+627825,Town 627825,Thrissur,Thrissur,7.13,A,inland (>10 km),18.319
+627853,Town 627853,Thrissur,Thrissur,5.87,A,inland (>10 km),13.737
+627764,Town 627764,Thrissur,Talappilly,5.86,A,inland (>10 km),3.674
+627765,Town 627765,Thrissur,Talappilly,6.38,A,inland (>10 km),8.896
+627844,Town 627844,Thrissur,Thrissur,7.11,A,inland (>10 km),6.017
+627781,Town 627781,Thrissur,Talappilly,6.13,A,inland (>10 km),4.122
+627767,Town 627767,Thrissur,Talappilly,5.87,A,inland (>10 km),12.66
+627770,Town 627770,Thrissur,Talappilly,7.19,A,inland (>10 km),3.348
+627766,Town 627766,Thrissur,Talappilly,5.88,A,inland (>10 km),6.295
+627769,Town 627769,Thrissur,Talappilly,6.12,A,inland (>10 km),6.555
+627759,Town 627759,Thrissur,Talappilly,7.44,A,inland (>10 km),6.685
+627758,Town 627758,Thrissur,Talappilly,5.44,A,inland (>10 km),7.823
+627757,Town 627757,Thrissur,Talappilly,5.32,A,inland (>10 km),6.906
+627756,Town 627756,Thrissur,Talappilly,5.31,A,inland (>10 km),12.355
+627330,Vengappally,Wayanad,Vythiri,9.06,B,inland (>10 km),21.228
+627306,Porunnanore,Wayanad,Mananthavady,8.13,B,inland (>10 km),28.137
+627326,Kottathara,Wayanad,Vythiri,9.12,B,inland (>10 km),31.876
+627301,Edavaka,Wayanad,Mananthavady,9.94,B,inland (>10 km),26.745
+627325,Kuppadithara,Wayanad,Vythiri,7.31,A,inland (>10 km),15.404
+627305,Anchukunnu,Wayanad,Mananthavady,7.87,B,inland (>10 km),30.561
+627302,Nalloornad,Wayanad,Mananthavady,8.63,B,inland (>10 km),20.823
+627327,Kaniambetta,Wayanad,Vythiri,6.44,A,inland (>10 km),32.217
+627329,Muttil South,Wayanad,Vythiri,7.62,B,inland (>10 km),28.086
+627328,Muttil North,Wayanad,Vythiri,6.63,A,inland (>10 km),18.537
+627304,Panamaram,Wayanad,Mananthavady,7.13,A,inland (>10 km),26.6
+627303,Cherukottur,Wayanad,Mananthavady,7.37,A,inland (>10 km),17.61
+627294,Thrissilery,Wayanad,Mananthavady,9.88,B,inland (>10 km),34.323
+627310,Poothadi,Wayanad,Sulthanbathery,6.94,A,inland (>10 km),21.21
+627295,Payyampally,Wayanad,Mananthavady,8.38,B,inland (>10 km),24.15
+627315,Purakkadi,Wayanad,Sulthanbathery,7.31,A,inland (>10 km),30.239
+627309,Nadavayal,Wayanad,Sulthanbathery,7.12,A,inland (>10 km),25.564
+627316,Krishnagiri,Wayanad,Sulthanbathery,8.37,B,inland (>10 km),27.593
+627322,Ambalavayal,Wayanad,Sulthanbathery,8.74,B,inland (>10 km),18.553
+627311,Pulpalli,Wayanad,Sulthanbathery,6.63,A,inland (>10 km),82.546
+627321,Nenmeni,Wayanad,Sulthanbathery,7.62,B,inland (>10 km),42.303
+627314,Irulam,Wayanad,Sulthanbathery,9.37,B,inland (>10 km),52.506
+627317,Sulthanbathery,Wayanad,Sulthanbathery,8.38,B,inland (>10 km),20.606
+627313,Kidanganad,Wayanad,Sulthanbathery,6.87,A,inland (>10 km),170.629
+627320,Cheeral,Wayanad,Sulthanbathery,8.62,B,inland (>10 km),27.999
+627312,Padichira,Wayanad,Sulthanbathery,6.13,A,inland (>10 km),47.831
+627318,Kuppadi,Wayanad,Sulthanbathery,5.94,A,inland (>10 km),27.549
+627319,Noolpuzha,Wayanad,Sulthanbathery,6.63,A,inland (>10 km),129.596
+803264,Town 803264,Wayanad,Vythiri,9.88,B,inland (>10 km),40.295
