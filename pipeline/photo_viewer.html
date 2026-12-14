@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kerala v3 – Photo Check Viewer</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f5f7;color:#222}
+header{background:#1f3b57;color:#fff;padding:14px 20px}h1{margin:0;font-size:20px}
+.help{background:#fff;margin:12px 20px;padding:12px 16px;border-radius:8px;font-size:14px;line-height:1.6}
+.bar{margin:0 20px 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,button{padding:6px 10px;font-size:14px}
+.sum{margin:0 20px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:16px;font-weight:600;font-size:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(640px,1fr));gap:14px;margin:0 20px 30px}
+.card{background:#fff;border-radius:8px;padding:10px;border-left:8px solid #999}
+.pics{display:flex;gap:6px}.pics figure{margin:0;flex:1}.pics img{width:100%;display:block;border-radius:4px}
+figcaption{font-size:12px;color:#555;text-align:center}
+.cmp{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%}
+.cmp .top{clip-path:inset(0 50% 0 0)}.cmp input{position:absolute;bottom:6px;left:5%;width:90%}
+.info{font-size:13px;margin-top:8px;line-height:1.6}.big{font-size:15px;font-weight:700}
+.TP{border-color:#2e9d4b}.TN{border-color:#7a8a99}.FP{border-color:#e07b00}.FN{border-color:#d12d2d}.UNSURE{border-color:#bbb}
+.cTP{background:#d8f2de}.cTN{background:#e3e8ec}.cFP{background:#ffe7c7}.cFN{background:#fbd5d5}.cUNSURE{background:#eee}
+</style></head><body>
+<header><h1>Kerala v3 – Photo Check Viewer (har patch ka before / after)</h1></header>
+<div class="help"><b>Kaise padhein:</b> Har card = 1 patch (yellow line wala area). <b>Left = PEHLE</b> ki photo, <b>beech = BAAD</b> ki photo, <b>right = slider</b> (khiska ke dono photo ek hi jagah compare karo).<br>
+<b>Model ne kya bola:</b> score ≥ 0.41 → "NAYA BUILT-UP" (flag), warna "kuch nahi badla".<br>
+<b>Claude (photo dekh ke):</b> N = nayi building bani, C = zameen saaf hui (construction shuru), O = kuch nahi badla, U = photo se pata nahi chala (count nahi hota).<br>
+<b>Result:</b> <span style="color:#2e9d4b">■ TP</span> model sahi, change hua · <span style="color:#7a8a99">■ TN</span> model sahi, change nahi hua · <span style="color:#e07b00">■ FP</span> model galat: bola change, par nahi hua · <span style="color:#d12d2d">■ FN</span> model galat: change hua, par model ne miss kiya.</div>
+<div class="bar">Group: <select id="g"></select> Village: <select id="v"></select> Result: <select id="r"><option value="">Sab</option><option>TP</option><option>TN</option><option>FP</option><option>FN</option><option>UNSURE</option></select>
+Sort: <select id="o"><option value="s">Model score (zyada pehle)</option><option value="px">Patch size</option><option value="id">ID</option></select></div>
+<div class="sum" id="sum"></div><div class="grid" id="grid"></div>
+<script src="data.js"></script><script>
+const LAB={N:'N – nayi building bani',C:'C – zameen saaf hui / construction',O:'O – kuch nahi badla',U:'U – pata nahi chala'};
+const RES={TP:'✅ Model SAHI – change hua aur model ne pakda',TN:'✅ Model SAHI – kuch nahi badla, model ne bhi nahi bola',FP:'❌ Model GALAT – model ne bola naya hai, par photo mein kuch nahi badla',FN:'❌ Model GALAT – change hua tha, model ne MISS kiya',UNSURE:'❔ Photo se decide nahi hua (gine nahi gaye)'};
+const $=id=>document.getElementById(id);
+function opts(el,arr){el.innerHTML='<option value="">Sab</option>'+arr.map(x=>`<option>${x}</option>`).join('')}
+opts($('g'),[...new Set(D.map(d=>d.g))]);
+function vills(){opts($('v'),[...new Set(D.filter(d=>!$('g').value||d.g==$('g').value).map(d=>d.v))].sort())}
+function draw(){
+ let F=D.filter(d=>(!$('g').value||d.g==$('g').value)&&(!$('v').value||d.v==$('v').value));
+ const c={TP:0,TN:0,FP:0,FN:0,UNSURE:0};F.forEach(d=>c[d.res]++);
+ const P=c.TP+c.FP?Math.round(100*c.TP/(c.TP+c.FP)):0,R=c.TP+c.FN?Math.round(100*c.TP/(c.TP+c.FN)):0;
+ $('sum').innerHTML=Object.keys(c).map(k=>`<span class="chip c${k}" onclick="r.value='${k}';draw()">${k}: ${c[k]}</span>`).join('')+
+  `<span class="chip" style="background:#1f3b57;color:#fff">Precision ${P}% (model ne jo bola usme kitna sahi) · Recall ${R}% (asli changes mein se kitne pakde)</span>`;
+ if($('r').value)F=F.filter(d=>d.res==$('r').value);
+ const o=$('o').value;F.sort((a,b)=>o=='id'?a.id.localeCompare(b.id):b[o]-a[o]);
+ $('grid').innerHTML=F.slice(0,400).map(d=>{const b=d.hb?`chips/${d.id}_b.jpg`:'',a=`chips/${d.id}_a.jpg`;
+ return `<div class="card ${d.res}"><div class="pics">
+ <figure>${b?`<img loading="lazy" src="${b}">`:'<div style="aspect-ratio:1;background:#ddd;display:flex;align-items:center;justify-content:center">pehle ki photo nahi</div>'}<figcaption>PEHLE ${d.bd||''}</figcaption></figure>
+ <figure><img loading="lazy" src="${a}"><figcaption>BAAD ${d.ad}</figcaption></figure>
+ <figure>${b?`<div class="cmp"><img src="${a}"><img class="top" src="${b}"><input type="range" value="50" oninput="this.previousElementSibling.style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'"></div>`:''}<figcaption>slider: left=pehle, right=baad</figcaption></figure></div>
+ <div class="info"><span class="big">${RES[d.res]}</span><br>
+ <b>${d.v}</b> (${d.g}) · ${d.id} · area ${d.ha} ha (${d.px} px)<br>
+ Model score: <b>${d.s}</b> → ${d.f?'<b style="color:#c00">NAYA bola</b>':'kuch nahi bola'} &nbsp;|&nbsp; Claude ne photo dekh ke: <b>${LAB[d.lab]}</b>
+ &nbsp;|&nbsp; <a target="_blank" href="https://www.google.com/maps/@${d.lat},${d.lon},19z/data=!3m1!1e3">Google Maps</a></div></div>`}).join('')+(F.length>400?`<p style="margin:10px">Pehle 400 dikhaye (kul ${F.length}). Village/result filter lagao.</p>`:'');
+}
+$('g').onchange=()=>{vills();draw()};['v','r','o'].forEach(i=>$(i).onchange=draw);vills();draw();
+</script></body></html>
