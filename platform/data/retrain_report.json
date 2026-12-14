@@ -1,0 +1,103 @@
+{
+ "ok": true,
+ "report": {
+  "A": {
+   "labelled": 692,
+   "villages": 13,
+   "my_model_v3": {
+    "TP": 116,
+    "FP": 80,
+    "FN": 112,
+    "P": 59,
+    "R": 51,
+    "F1": 55
+   },
+   "v3_best_cutoff": {
+    "cut": 0.25,
+    "TP": 193,
+    "FP": 196,
+    "FN": 35,
+    "P": 50,
+    "R": 85,
+    "F1": 63
+   },
+   "tuned": {
+    "TP": 178,
+    "FP": 172,
+    "FN": 50,
+    "P": 51,
+    "R": 78,
+    "F1": 62
+   },
+   "tuned_cutoff": 0.25
+  },
+  "B": {
+   "labelled": 391,
+   "villages": 16,
+   "my_model_v3": {
+    "TP": 120,
+    "FP": 60,
+    "FN": 49,
+    "P": 67,
+    "R": 71,
+    "F1": 69
+   },
+   "v3_best_cutoff": {
+    "cut": 0.29,
+    "TP": 140,
+    "FP": 81,
+    "FN": 29,
+    "P": 63,
+    "R": 83,
+    "F1": 72
+   },
+   "tuned": {
+    "TP": 127,
+    "FP": 59,
+    "FN": 42,
+    "P": 68,
+    "R": 75,
+    "F1": 72
+   },
+   "tuned_cutoff": 0.39
+  }
+ },
+ "trained_on": {
+  "total": 1083,
+  "yours": 0,
+  "claude": 1083
+ },
+ "top_features": [
+  [
+   "d_bright",
+   0.72
+  ],
+  [
+   "et32",
+   0.69
+  ],
+  [
+   "d_bsi",
+   -0.41
+  ],
+  [
+   "ts",
+   0.27
+  ],
+  [
+   "nrise",
+   0.23
+  ],
+  [
+   "dm_mean",
+   0.13
+  ]
+ ],
+ "tips": [
+  "Group A: my model now P59 R51 (F1 55). Best simple cut-off 0.25 gives P50 R85. Tuned model (cut-off 0.25) gives P51 R78 (F1 62, tested on villages it did not see).",
+  "  -> Group A: use the tuned model, it is clearly better here.",
+  "Group B: my model now P67 R71 (F1 69). Best simple cut-off 0.29 gives P63 R83. Tuned model (cut-off 0.39) gives P68 R75 (F1 72, tested on villages it did not see).",
+  "  -> Group B: use the tuned model, it is clearly better here.",
+  "Missed changes (FN, 161): radar change d_vv -0.21 vs -0.65 for caught ones, brightness change 0.006 vs 0.018, size 2500 m2 vs 2800 m2. Weak signals = small houses under trees; a new branch using higher-resolution imagery would be needed to catch them."
+ ]
+}
