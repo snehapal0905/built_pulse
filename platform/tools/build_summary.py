@@ -22,7 +22,7 @@ app.find_v3 = lambda c: IV.get(c); app.find_karan = lambda c: IK.get(c)
 rows = []
 for v in V.itertuples():
     tg = int(round(area[v.code] / 300)); r = dict(code=v.code, total_grids=tg, area_ha=round(area[v.code] / 1e4, 1))
-    model = 'v3' if v.group == 'B' else 'karan'
+    model = 'v3' if v.group in ('B', 'H') else 'karan'
     if model == 'v3' and v.code in IV:
         F, G = app.load_v3(v.code); f = F[F.flag == 1]
         types = f.pred_type; ha = f.ha if 'ha' in f else f.px * 0.01

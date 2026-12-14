@@ -685,3 +685,235 @@ code,name,district,taluk,slope,group,coastal_class,area_km2
 627318,Kuppadi,Wayanad,Sulthanbathery,5.94,A,inland (>10 km),27.549
 627319,Noolpuzha,Wayanad,Sulthanbathery,6.63,A,inland (>10 km),129.596
 803264,Town 803264,Wayanad,Vythiri,9.88,B,inland (>10 km),40.295
+627967,Ayyampuzha,Ernakulam,Aluva,12.25,H,inland (hilly),231.101
+628041,Kuttampuzha,Ernakulam,Kothamangalam,18.25,H,inland (hilly),647.462
+628044,Neriamangalam,Ernakulam,Kothamangalam,10.87,H,inland (hilly),54.462
+628097,Alacode,Idukki,Thodupuzha,10.87,H,inland (hilly),30.918
+628081,Anavilasam,Idukki,Udumbanchola,16.13,H,inland (hilly),62.778
+628057,Anaviratty,Idukki,Devikulam,14.75,H,inland (hilly),20.892
+628100,Arakkulam,Idukki,Thodupuzha,18.26,H,inland (hilly),20.918
+628080,Ayyappancoil,Idukki,Udumbanchola,14.63,H,inland (hilly),77.872
+628063,Baisonvally,Idukki,Udumbanchola,16.75,H,inland (hilly),46.985
+628082,Chakkupallam,Idukki,Udumbanchola,10.63,H,inland (hilly),24.084
+628069,Chathurangapara,Idukki,Udumbanchola,13.12,H,inland (hilly),23.471
+628064,Chinnakanal,Idukki,Udumbanchola,16.25,H,inland (hilly),65.695
+628102,Elappally,Idukki,Thodupuzha,24.24,H,inland (hilly),31.189
+628105,Elappara,Idukki,Peerumade,16.37,H,inland (hilly),99.39
+628099,Idukki,Idukki,Thodupuzha,16.75,H,inland (hilly),203.037
+628074,Kalkoonthal,Idukki,Udumbanchola,15.88,H,inland (hilly),69.08
+628087,Kanjikuzhi,Idukki,Thodupuzha,20.25,H,inland (hilly),71.839
+628054,Kannan Devan Hills,Idukki,Devikulam,19.25,H,inland (hilly),361.94
+628051,Kanthalloor,Idukki,Devikulam,19.76,H,inland (hilly),20.441
+628067,Kanthippara,Idukki,Udumbanchola,13.87,H,inland (hilly),26.74
+628095,Karimkunnam (Part),Idukki,Thodupuzha,10.62,H,inland (hilly),24.626
+628077,Karunapuram,Idukki,Udumbanchola,10.38,H,inland (hilly),44.314
+628079,Kattappana,Idukki,Udumbanchola,13.13,H,inland (hilly),78.937
+628050,Keezhanthoor,Idukki,Devikulam,19.25,H,inland (hilly),46.861
+628106,Kokkayar,Idukki,Peerumade,22.62,H,inland (hilly),57.591
+628061,Konnathady,Idukki,Udumbanchola,19.75,H,inland (hilly),70.413
+628052,Kottakamboor,Idukki,Devikulam,21.75,H,inland (hilly),23.674
+628101,Kudayathoor,Idukki,Thodupuzha,16.63,H,inland (hilly),22.54
+628110,Kumily,Idukki,Peerumade,15.13,H,inland (hilly),164.854
+628059,Kunjithanny,Idukki,Devikulam,17.12,H,inland (hilly),17.949
+628108,Manjumala,Idukki,Peerumade,16.87,H,inland (hilly),50.287
+628055,Mankulam,Idukki,Devikulam,20.75,H,inland (hilly),75.493
+628056,Mannamkandam,Idukki,Devikulam,20.75,H,inland (hilly),176.784
+628049,Marayoor,Idukki,Devikulam,21.75,H,inland (hilly),260.198
+628111,Mlappara,Idukki,Peerumade,20.25,H,inland (hilly),594.893
+628096,Muttom,Idukki,Thodupuzha,13.62,H,inland (hilly),24.816
+628058,Pallivasal,Idukki,Devikulam,21.25,H,inland (hilly),36.394
+628076,Pampadumpara,Idukki,Udumbanchola,13.88,H,inland (hilly),39.513
+628075,Parathodu,Idukki,Udumbanchola,13.38,H,inland (hilly),18.694
+628107,Peerumade,Idukki,Peerumade,16.37,H,inland (hilly),41.688
+628109,Periyar,Idukki,Peerumade,16.37,H,inland (hilly),92.345
+628112,Peruvanthanam,Idukki,Peerumade,22.13,H,inland (hilly),75.727
+628065,Poopara,Idukki,Udumbanchola,18.26,H,inland (hilly),15.602
+628094,Purapuzha,Idukki,Thodupuzha,10.86,H,inland (hilly),19.065
+628062,Rajakkad,Idukki,Udumbanchola,14.38,H,inland (hilly),26.142
+628066,Rajakumari,Idukki,Udumbanchola,13.74,H,inland (hilly),74.264
+628068,Santhanpara,Idukki,Udumbanchola,15.75,H,inland (hilly),32.783
+628073,Thankamony,Idukki,Udumbanchola,17.38,H,inland (hilly),50.329
+628070,Udumbanchola,Idukki,Udumbanchola,13.75,H,inland (hilly),41.796
+628088,Udumbannoor,Idukki,Thodupuzha,14.63,H,inland (hilly),90.672
+628104,Upputhara,Idukki,Peerumade,14.12,H,inland (hilly),61.061
+628072,Upputhode,Idukki,Udumbanchola,18.37,H,inland (hilly),31.288
+628103,Vagamon,Idukki,Peerumade,14.75,H,inland (hilly),90.496
+628078,Vandanmedu,Idukki,Udumbanchola,10.12,H,inland (hilly),17.625
+628086,Vannapuram,Idukki,Thodupuzha,16.37,H,inland (hilly),69.341
+628071,Vathikudy,Idukki,Udumbanchola,16.62,H,inland (hilly),89.793
+628053,Vattavada,Idukki,Devikulam,21.62,H,inland (hilly),29.947
+628060,Vellathuval,Idukki,Devikulam,19.62,H,inland (hilly),35.749
+628098,Velliyamattom,Idukki,Thodupuzha,18.12,H,inland (hilly),51.819
+627190,Alakode,Kannur,Taliparamba,17.88,H,inland (hilly),71.971
+627255,Ayyankunnu,Kannur,Thalassery,16.38,H,inland (hilly),81.012
+627269,Cheruvanchery,Kannur,Thalassery,16.38,H,inland (hilly),89.172
+627199,Eruvassy,Kannur,Taliparamba,12.12,H,inland (hilly),51.373
+627259,Kanichar,Kannur,Thalassery,13.87,H,inland (hilly),37.157
+627258,Kelakam,Kannur,Thalassery,14.37,H,inland (hilly),91.007
+627266,Koloyad,Kannur,Thalassery,10.13,H,inland (hilly),14.872
+627257,Kottiyoor,Kannur,Thalassery,23.25,H,inland (hilly),83.715
+627192,New Naduvil,Kannur,Taliparamba,13.37,H,inland (hilly),65.05
+627201,Nuchiyad,Kannur,Taliparamba,11.12,H,inland (hilly),30.489
+627203,Padiyoor,Kannur,Taliparamba,10.62,H,inland (hilly),26.377
+627200,Payyavoor,Kannur,Taliparamba,14.12,H,inland (hilly),69.34
+627188,Pulingome,Kannur,Taliparamba,17.62,H,inland (hilly),35.167
+627268,Sivapuram,Kannur,Thalassery,10.38,H,inland (hilly),26.251
+627205,Sreekandapuram,Kannur,Taliparamba,10.63,H,inland (hilly),33.803
+627186,Thimiri,Kannur,Taliparamba,11.12,H,inland (hilly),55.666
+627189,Thirumeni,Kannur,Taliparamba,18.38,H,inland (hilly),17.209
+627263,Tholambra,Kannur,Thalassery,10.62,H,inland (hilly),12.887
+627187,Vayakkara,Kannur,Taliparamba,11.37,H,inland (hilly),21.62
+627202,Vayathur,Kannur,Taliparamba,10.87,H,inland (hilly),44.09
+627265,Vekkalam,Kannur,Thalassery,12.12,H,inland (hilly),15.909
+627191,Vellad,Kannur,Taliparamba,22.88,H,inland (hilly),60.498
+627264,Vellarvelly,Kannur,Thalassery,10.37,H,inland (hilly),16.379
+627254,Vilamana,Kannur,Thalassery,11.38,H,inland (hilly),23.608
+627119,Adoor,Kasaragod,Kasaragod,10.62,H,inland (hilly),60.671
+627145,Balal,Kasaragod,Hosdurg,18.38,H,inland (hilly),55.082
+627118,Bandadka,Kasaragod,Kasaragod,13.88,H,inland (hilly),18.247
+627141,Bellur,Kasaragod,Hosdurg,10.12,H,inland (hilly),33.535
+627150,Bheemanady,Kasaragod,Hosdurg,13.88,H,inland (hilly),30.927
+627157,Cheemeni II,Kasaragod,Hosdurg,12.6,H,inland (hilly),3.824
+627143,Kallar,Kasaragod,Hosdurg,14.88,H,inland (hilly),54.2
+627117,Karivedakam,Kasaragod,Kasaragod,11.13,H,inland (hilly),27.413
+627086,Kattukukke,Kasaragod,Kasaragod,11.13,H,inland (hilly),13.407
+627142,Kodom,Kasaragod,Hosdurg,12.38,H,inland (hilly),18.941
+627116,Kuttikole,Kasaragod,Kasaragod,11.38,H,inland (hilly),20.951
+627084,Maire,Kasaragod,Kasaragod,10.13,H,inland (hilly),13.369
+627146,Maloth,Kasaragod,Hosdurg,19.63,H,inland (hilly),36.222
+627115,Munnad,Kasaragod,Kasaragod,12.87,H,inland (hilly),37.484
+627087,Padre,Kasaragod,Kasaragod,12.37,H,inland (hilly),15.868
+627148,Palavayal,Kasaragod,Hosdurg,16.38,H,inland (hilly),33.965
+627144,Panathady,Kasaragod,Hosdurg,17.87,H,inland (hilly),88.999
+627151,Parappa,Kasaragod,Hosdurg,10.87,H,inland (hilly),22.454
+627152,Thayanur,Kasaragod,Hosdurg,11.13,H,inland (hilly),40.4
+627147,West Eleri,Kasaragod,Hosdurg,16.37,H,inland (hilly),43.559
+628393,Arienkavu,Kollam,Pathanapuram,22.37,H,inland (hilly),154.582
+628396,Ayiranalloor,Kollam,Pathanapuram,11.13,H,inland (hilly),23.62
+628391,Edamon,Kollam,Pathanapuram,14.88,H,inland (hilly),61.369
+628397,Karavaloor (Part),Kollam,Pathanapuram,10.38,H,inland (hilly),35.321
+628394,Kulathupuzha,Kollam,Pathanapuram,17.38,H,inland (hilly),327.641
+628426,Nilamel,Kollam,Kottarakkara,10.12,H,inland (hilly),19.897
+628389,Piravanthur,Kollam,Pathanapuram,13.87,H,inland (hilly),65.815
+628388,Punnala,Kollam,Pathanapuram,12.38,H,inland (hilly),61.241
+628392,Thenmala,Kollam,Pathanapuram,21.12,H,inland (hilly),100.72
+628390,Valacode (Part),Kollam,Pathanapuram,12.37,H,inland (hilly),31.544
+628196,Edakkunnam,Kottayam,Kanjirappally,12.12,H,inland (hilly),30.208
+628203,Erumeli North,Kottayam,Kanjirappally,13.62,H,inland (hilly),54.388
+628204,Erumeli South,Kottayam,Kanjirappally,14.88,H,inland (hilly),62.057
+628118,Kadanad,Kottayam,Meenachil,12.38,H,inland (hilly),32.252
+628194,Koottickal,Kottayam,Kanjirappally,24.25,H,inland (hilly),51.779
+628119,Melukavu,Kottayam,Meenachil,17.13,H,inland (hilly),26.737
+628120,Moonilavu,Kottayam,Meenachil,20.12,H,inland (hilly),33.343
+628195,Mundakayam,Kottayam,Kanjirappally,15.63,H,inland (hilly),37.772
+628137,Poonjar Nadubhagam,Kottayam,Meenachil,16.87,H,inland (hilly),13.362
+628136,Poonjar Thekkekara,Kottayam,Meenachil,18.12,H,inland (hilly),42.099
+628121,Poonjar Vadakkekara,Kottayam,Meenachil,25.75,H,inland (hilly),36.079
+628117,Ramapuram,Kottayam,Meenachil,10.38,H,inland (hilly),33.614
+628122,Teekoy,Kottayam,Meenachil,23.13,H,inland (hilly),37.635
+628123,Thalappalam,Kottayam,Meenachil,10.12,H,inland (hilly),19.111
+627372,Chakkittapara,Kozhikode,Quilandy,17.75,H,inland (hilly),116.925
+627371,Chempanoda,Kozhikode,Quilandy,19.37,H,inland (hilly),51.861
+627419,Kakkad,Kozhikode,Kozhikode,10.63,H,inland (hilly),10.867
+627380,Kanthalad,Kozhikode,Quilandy,17.75,H,inland (hilly),37.265
+627345,Kavilumpara,Kozhikode,Vadakara,24.38,H,inland (hilly),82.497
+627406,Kedavur,Kozhikode,Kozhikode,14.75,H,inland (hilly),48.107
+627412,Koodaranji,Kozhikode,Kozhikode,18.12,H,inland (hilly),114.48
+627379,Koorachundu,Kozhikode,Quilandy,21.37,H,inland (hilly),30.872
+627418,Kumaranallur,Kozhikode,Kozhikode,10.12,H,inland (hilly),18.271
+627411,Nellipoyil,Kozhikode,Kozhikode,24.75,H,inland (hilly),41.042
+627373,Perambra,Kozhikode,Quilandy,10.38,H,inland (hilly),14.237
+627407,Puthuppadi,Kozhikode,Kozhikode,15.75,H,inland (hilly),37.569
+627344,Thinoor,Kozhikode,Vadakara,22.25,H,inland (hilly),29.892
+627413,Thiruvambadi,Kozhikode,Kozhikode,17.25,H,inland (hilly),87.207
+627343,Vilangad,Kozhikode,Vadakara,22.12,H,inland (hilly),20.882
+627471,Akampadam,Malappuram,Nilambur,16.88,H,inland (hilly),92.056
+627476,Amarambalam,Malappuram,Nilambur,12.25,H,inland (hilly),72.014
+627446,Cheekkode,Malappuram,Ernad,10.13,H,inland (hilly),15.608
+627482,Chekkode,Malappuram,Nilambur,13.24,H,inland (hilly),63.926
+627483,Kalikavu,Malappuram,Nilambur,18.88,H,inland (hilly),31.566
+627477,Karulai,Malappuram,Nilambur,18.25,H,inland (hilly),279.545
+627487,Karuvarakundu,Malappuram,Nilambur,13.25,H,inland (hilly),40.368
+627486,Kerala Estate,Malappuram,Nilambur,13.75,H,inland (hilly),32.503
+627472,Kurumbilangode,Malappuram,Nilambur,18.25,H,inland (hilly),156.054
+627449,Perakamanna,Malappuram,Ernad,10.88,H,inland (hilly),24.256
+627470,Pullipadam,Malappuram,Nilambur,18.37,H,inland (hilly),25.045
+627475,Vazhikkadavu,Malappuram,Nilambur,15.25,H,inland (hilly),134.962
+627443,Vettilappara,Malappuram,Ernad,20.62,H,inland (hilly),47.347
+627611,Agali,Palakkad,Mannarkad,14.62,H,inland (hilly),87.21
+627614,Kallamala,Palakkad,Mannarkad,17.75,H,inland (hilly),62.19
+627712,Kizhakkencheri-I,Palakkad,Alathur,10.38,H,inland (hilly),49.217
+627711,Kizhakkencheri-II,Palakkad,Alathur,14.62,H,inland (hilly),65.048
+627612,Kottathara,Palakkad,Mannarkad,10.87,H,inland (hilly),35.283
+627606,Kottoppadam-I,Palakkad,Mannarkad,14.25,H,inland (hilly),40.903
+627638,Malampuzha-I,Palakkad,Palakkad,13.75,H,inland (hilly),91.38
+627710,Mangalam Dam,Palakkad,Alathur,17.87,H,inland (hilly),30.253
+627681,Muthalamada-II,Palakkad,Chittur,13.25,H,inland (hilly),96.229
+627676,Nelliyampathy,Palakkad,Chittur,14.75,H,inland (hilly),448.549
+627609,Padavayal,Palakkad,Mannarkad,23.25,H,inland (hilly),248.45
+627615,Palakkayam,Palakkad,Mannarkad,24.25,H,inland (hilly),123.38
+627610,Pudur,Palakkad,Mannarkad,23.75,H,inland (hilly),139.16
+627647,Pudussery East,Palakkad,Palakkad,13.24,H,inland (hilly),98.382
+627637,Puthuppariyaram-I,Palakkad,Palakkad,23.25,H,inland (hilly),74.251
+627613,Sholayur,Palakkad,Mannarkad,17.62,H,inland (hilly),157.543
+627627,Town 627627,Palakkad,Mannarkad,10.24,H,inland (hilly),34.461
+628339,Aruvappulam,Pathanamthitta,Kozhenchery,21.75,H,inland (hilly),406.937
+628314,Athikkayam,Pathanamthitta,Ranni,12.88,H,inland (hilly),33.176
+628318,Cherukole,Pathanamthitta,Ranni,10.63,H,inland (hilly),23.37
+628311,Chethakkal,Pathanamthitta,Ranni,14.63,H,inland (hilly),10.539
+628321,Chittar-Seethathodu,Pathanamthitta,Ranni,21.25,H,inland (hilly),662.723
+628308,Ezhumattoor,Pathanamthitta,Mallappally,10.12,H,inland (hilly),12.216
+628340,Iravan,Pathanamthitta,Kozhenchery,12.13,H,inland (hilly),37.925
+628349,Kalanjoor,Pathanamthitta,Adoor,11.38,H,inland (hilly),40.293
+628312,Kollamula,Pathanamthitta,Ranni,13.62,H,inland (hilly),23.074
+628335,Konnithazham,Pathanamthitta,Kozhenchery,11.62,H,inland (hilly),16.584
+628348,Koodal,Pathanamthitta,Adoor,12.37,H,inland (hilly),22.927
+628334,Malayalapuzha (Part),Pathanamthitta,Kozhenchery,12.12,H,inland (hilly),28.786
+628333,Mylapra (Part),Pathanamthitta,Kozhenchery,12.62,H,inland (hilly),10.123
+628332,Naranganam,Pathanamthitta,Kozhenchery,12.13,H,inland (hilly),18.654
+628315,Pazhavangadi,Pathanamthitta,Ranni,10.38,H,inland (hilly),27.642
+628313,Perunad,Pathanamthitta,Ranni,18.87,H,inland (hilly),114.09
+628319,Ranni,Pathanamthitta,Ranni,13.37,H,inland (hilly),28.467
+628341,Thannithode,Pathanamthitta,Kozhenchery,16.87,H,inland (hilly),143.011
+628320,Vadasserikkara,Pathanamthitta,Ranni,15.38,H,inland (hilly),118.838
+628337,Vallicode-Kottayam,Pathanamthitta,Kozhenchery,15.13,H,inland (hilly),13.055
+628524,Amboori,Thiruvananthapuram,Neyyattinkara,13.75,H,inland (hilly),27.387
+628481,Kallara,Thiruvananthapuram,Nedumangad,10.63,H,inland (hilly),9.933
+628522,Kallikkad,Thiruvananthapuram,Neyyattinkara,10.63,H,inland (hilly),14.873
+628486,Kurupuzha,Thiruvananthapuram,Nedumangad,10.13,H,inland (hilly),19.737
+628495,Mannoorkara,Thiruvananthapuram,Nedumangad,13.25,H,inland (hilly),94.153
+628521,Ottasekharamangalam,Thiruvananthapuram,Neyyattinkara,10.12,H,inland (hilly),29.262
+628487,Panavoor,Thiruvananthapuram,Nedumangad,10.38,H,inland (hilly),21.836
+628461,Pazhayakunnummel,Thiruvananthapuram,Chirayinkeezhu,11.13,H,inland (hilly),23.507
+628483,Peringamala,Thiruvananthapuram,Nedumangad,12.88,H,inland (hilly),122.96
+628488,Pullampara,Thiruvananthapuram,Nedumangad,11.38,H,inland (hilly),33.785
+628484,Thennoor,Thiruvananthapuram,Nedumangad,18.76,H,inland (hilly),113.967
+628523,Vazhichal,Thiruvananthapuram,Neyyattinkara,17.75,H,inland (hilly),101.791
+628494,Vithura,Thiruvananthapuram,Nedumangad,13.74,H,inland (hilly),118.866
+627732,Attoor,Thrissur,Talappilly,16.13,H,inland (hilly),27.757
+627748,Manalithara,Thrissur,Talappilly,13.88,H,inland (hilly),37.548
+627818,Mulayam,Thrissur,Thrissur,11.88,H,inland (hilly),8.158
+627815,Pananchery,Thrissur,Thrissur,11.62,H,inland (hilly),69.32
+627903,Pariyaram,Thrissur,Mukundapuram,15.87,H,inland (hilly),681.285
+627816,Peechi,Thrissur,Thrissur,13.87,H,inland (hilly),73.039
+627754,Vennur,Thrissur,Talappilly,10.37,H,inland (hilly),23.465
+627333,Achooranam,Wayanad,Vythiri,11.12,H,inland (hilly),21.28
+627336,Chundale,Wayanad,Vythiri,12.38,H,inland (hilly),16.22
+627308,Kanjirangad,Wayanad,Mananthavady,13.63,H,inland (hilly),34.465
+627331,Kavumannam,Wayanad,Vythiri,10.13,H,inland (hilly),15.884
+627337,Kottappadi (Part),Wayanad,Vythiri,16.62,H,inland (hilly),52.457
+627335,Kunnathidavaka,Wayanad,Vythiri,18.62,H,inland (hilly),32.397
+627296,Mananthavady,Wayanad,Mananthavady,10.87,H,inland (hilly),48.121
+627339,Muppainad,Wayanad,Vythiri,14.75,H,inland (hilly),59.756
+627324,Padinharethara,Wayanad,Vythiri,13.38,H,inland (hilly),40.342
+627298,Periya,Wayanad,Mananthavady,14.38,H,inland (hilly),62.587
+627334,Pozhuthana,Wayanad,Vythiri,17.75,H,inland (hilly),48.832
+627332,Thariyode,Wayanad,Vythiri,17.38,H,inland (hilly),44.355
+627297,Thavinhal,Wayanad,Mananthavady,13.38,H,inland (hilly),53.063
+627293,Thirunelly,Wayanad,Mananthavady,10.37,H,inland (hilly),174.065
+627323,Thomattuchal,Wayanad,Sulthanbathery,10.88,H,inland (hilly),35.839
+627299,Thondernad,Wayanad,Mananthavady,18.13,H,inland (hilly),96.897
+627338,Thrikkaipatta (Part),Wayanad,Vythiri,10.63,H,inland (hilly),25.093
+627300,Valat,Wayanad,Mananthavady,12.38,H,inland (hilly),27.207
+627307,Vellamunda,Wayanad,Mananthavady,12.63,H,inland (hilly),36.403
+627340,Vellarimala,Wayanad,Vythiri,19.75,H,inland (hilly),57.079

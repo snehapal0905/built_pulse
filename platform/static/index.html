@@ -39,7 +39,7 @@ table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-
 </style></head><body>
 <div id="side"><h2>Kerala Change Platform</h2>
 <input id="search" placeholder="Search village / district...">
-<div style="padding:0 10px 6px;font-size:12px;color:#555">Group A = 5–7.5° slope (Karan's model) · Group B = 7.5–10° slope (my model) · <span style="color:#1a8f3a;font-weight:700">✓</span> = results ready · (n) = your labels</div>
+<div style="padding:0 10px 6px;font-size:12px;color:#555">Group A = 5–7.5° (Karan's model) · Group B = 7.5–10° and Hilly = ≥10° (my model) · <span style="color:#1a8f3a;font-weight:700">✓</span> = results ready · 🌊 = coastal (&lt;5 km from sea, skipped) · (n) = your labels</div>
 <div id="tree"></div></div>
 <div id="mapwrap"><div id="map"></div>
 <div id="top">
@@ -90,12 +90,14 @@ fetch('/api/villages').then(r=>r.json()).then(d=>{V=d.villages;$('model').innerH
 const OPEN=new Set(JSON.parse(localStorage.openD||'[]')),SHUT=new Set(JSON.parse(localStorage.shutG||'[]'));
 function tog(set,key,el,inv){set.has(key)?set.delete(key):set.add(key);el.nextElementSibling.classList.toggle('hide');
  localStorage.openD=JSON.stringify([...OPEN]);localStorage.shutG=JSON.stringify([...SHUT]);}
+const COAST=v=>/coastline|near coast/.test(v.coastal);   // coastal = within 5 km of the sea (skipped)
+const GN={A:'Group A (5–7.5°)',B:'Group B (7.5–10°)',H:'Hilly (≥10°)'};
 function tree(){const st=$('tree').scrollTop;const q=$('search').value.toLowerCase();const by={};
- V.filter(v=>!q||(v.name+v.district+v.code).toLowerCase().includes(q)).forEach(v=>{(by[v.district]=by[v.district]||{A:[],B:[]})[v.group].push(v)});
- $('tree').innerHTML=Object.keys(by).sort().map(d=>{const n=by[d].A.length+by[d].B.length;
+ V.filter(v=>!q||(v.name+v.district+v.code).toLowerCase().includes(q)).forEach(v=>{(by[v.district]=by[v.district]||{A:[],B:[],H:[]})[v.group].push(v)});
+ $('tree').innerHTML=Object.keys(by).sort().map(d=>{const n=by[d].A.length+by[d].B.length+by[d].H.length;
   return `<div class="dist"><div class="h" onclick="tog(OPEN,'${d}',this)">${d} <small>(${n})</small></div><div class="${q||OPEN.has(d)?'':'hide'}">`+
-  ['A','B'].map(g=>`<div class="grp"><div class="gh" onclick="tog(SHUT,'${d}|${g}',this,1)">Group ${g} ${g=='A'?'(5–7.5°)':'(7.5–10°)'} · ${by[d][g].length}</div><div class="${SHUT.has(d+'|'+g)?'hide':''}">`+
-   by[d][g].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<div class="v ${cur&&cur.code==v.code?'sel':''}" data-c="${v.code}" onclick="pick('${v.code}')"><span>${v.res&&v.res.model?'<span class="ok" title="results ready">✓</span>':''}${v.name}<span class="c">${v.code}</span>${v.coastal.startsWith('inland')?'':' 🌊'}</span><small>${v.slope.toFixed(1)}°${v.labels?' ('+v.labels+')':''}</small></div>`).join('')+'</div></div>').join('')+'</div></div>'}).join('');$('tree').scrollTop=st;}
+  ['A','B','H'].filter(g=>by[d][g].length).map(g=>`<div class="grp"><div class="gh" onclick="tog(SHUT,'${d}|${g}',this,1)">${GN[g]} · ${by[d][g].length}</div><div class="${SHUT.has(d+'|'+g)?'hide':''}">`+
+   by[d][g].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<div class="v ${cur&&cur.code==v.code?'sel':''}" data-c="${v.code}" onclick="pick('${v.code}')"><span>${v.res&&v.res.model?'<span class="ok" title="results ready">✓</span>':''}${v.name}<span class="c">${v.code}</span>${COAST(v)?' 🌊':''}</span><small>${v.slope.toFixed(1)}°${v.labels?' ('+v.labels+')':''}</small></div>`).join('')+'</div></div>').join('')+'</div></div>'}).join('');$('tree').scrollTop=st;}
 $('search').oninput=()=>{tree();$('tree').scrollTop=0};
 // ---------- imagery
 fetch('/api/wayback').then(r=>r.json()).then(R=>{R=R.filter(x=>x.date>='2023-01-01').reverse();
@@ -148,14 +150,14 @@ map.on('overlayadd',e=>{if(e.layer!==nlG)return;if(!nlLoaded){nlLoaded=true;fetc
 map.on('overlayremove',e=>{if(e.layer===nlG&&nlLeg){map.removeControl(nlLeg);nlLeg=null;}});
 const f2=(x,d=2)=>x==null?'–':(+x).toFixed(d);
 function info(v){const r=v.res||{},n=v.ntl||{};const ready=!!r.model;
- $('vinfo').innerHTML=`<div style="font-size:12px;color:#555">Code <b>${v.code}</b> · ${v.district} · ${v.taluk||''} · Group ${v.group} · slope ${v.slope.toFixed(2)}°</div>
+ $('vinfo').innerHTML=`<div style="font-size:12px;color:#555">Code <b>${v.code}</b> · ${v.district} · ${v.taluk||''} · ${GN[v.group]} · slope ${v.slope.toFixed(2)}° · ${v.coastal.replace('inland (>10 km)','inland, >10 km from sea')}</div>
  <h4>Change 2025 → 2026 ${ready?'('+r.model+')':''}</h4>`+(ready?`<table>
  <tr><td>Total 300 m² grids in village</td><td>${(+r.total_grids).toLocaleString()}</td></tr>
  <tr><td>Changed (flagged) patches</td><td>${r.flagged}</td></tr>
  <tr><td style="color:#e6194b">■ New built</td><td class="big" style="color:#e6194b">${r.new_built}</td></tr>
  <tr><td style="color:#ff9800">■ Cleared</td><td class="big" style="color:#ff9800">${r.cleared}</td></tr>
  ${r.infill!=null?`<tr><td>…of which infill (Branch B)</td><td>${r.infill}</td></tr>`:''}
- <tr><td>% growth = new built ÷ total grids</td><td>${f2(r.growth_pct,3)}%</td></tr></table>`:`<p style="color:#b35c00">Model not run on this village yet${v.group=='A'?' (Group A – Karan run in progress)':''}.</p>`)+
+ <tr><td>% growth = new built ÷ total grids</td><td>${f2(r.growth_pct,3)}%</td></tr></table>`:(COAST(v)?`<p style="color:#555">🌊 Coastal village (${v.coastal}) – skipped, not run.</p>`:`<p style="color:#b35c00">Model run in progress for this village – results appear here when its batch finishes.</p>`))+
  `<h4>🌙 Night lights (VIIRS, Jan–Feb avg)</h4><table>
  <tr><td>2023 · 2024</td><td>${f2(n.ntl_2023)} · ${f2(n.ntl_2024)}</td></tr><tr><td>2025 · 2026</td><td>${f2(n.ntl_2025)} · ${f2(n.ntl_2026)}</td></tr>
  <tr><td>CAGR 2023–26</td><td>${f2(n.cagr_23_26_pct)}%</td></tr><tr><td>Trend slope (% / yr)</td><td>${f2(n.trend_slope_score)}</td></tr>
@@ -164,12 +166,12 @@ function info(v){const r=v.res||{},n=v.ntl||{};const ready=!!r.model;
 // ---------- village pick + model
 function pick(code){cur=V.find(v=>v.code==code);
  document.querySelectorAll('#tree .v').forEach(e=>e.classList.toggle('sel',e.dataset.c==code));   // only move the highlight, keep list open + scroll
- if(!OPEN.has(cur.district)){OPEN.add(cur.district);localStorage.openD=JSON.stringify([...OPEN]);tree();}$('vname').textContent=`${cur.name} (${cur.district}) · Group ${cur.group} · ${cur.slope.toFixed(1)}°`;
+ if(!OPEN.has(cur.district)){OPEN.add(cur.district);localStorage.openD=JSON.stringify([...OPEN]);tree();}$('vname').textContent=`${cur.name} (${cur.district}) · ${GN[cur.group]} · ${cur.slope.toFixed(1)}°`;
  fetch('/api/outline/'+code).then(r=>r.json()).then(g=>{boundG.clearLayers();outline=L.geoJSON(g,{pane:'pp',style:{color:'#ffeb3b',weight:3,fill:false,dashArray:'6 4'}}).addTo(boundG);map.fitBounds(outline.getBounds());});
  if($('bsel').value.startsWith('s2:')||$('asel').value.startsWith('s2:'))setImg();
  $('info').querySelector('h3').textContent=cur.name+' ('+cur.code+')';info(cur);P=[];pi=-1;rlist();[newG,clearG,otherG].forEach(g=>g.clearLayers());
- $('model').value=cur.group=='B'?'v3':'karan';
- fetch('/api/status/'+code).then(r=>r.json()).then(s=>{$('job').textContent=(s.v3?'my model: ready ':'my model: not run yet ')+(s.karan?'· Karan: ready':'· Karan: not run yet');if((cur.group=='B'&&s.v3)||(cur.group=='A'&&s.karan))load();});}
+ $('model').value=cur.group=='A'?'karan':'v3';
+ fetch('/api/status/'+code).then(r=>r.json()).then(s=>{$('job').textContent=(s.v3?'my model: ready ':'my model: not run yet ')+(s.karan?'· Karan: ready':'· Karan: not run yet');if((cur.group!='A'&&s.v3)||(cur.group=='A'&&s.karan))load();});}
 $('runbtn').onclick=()=>{if(!cur){$('job').textContent='Pick a village first';return};
  fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:cur.code,model:$('model').value})}).then(r=>r.json()).then(d=>{
   if(!d.started.length)return load();$('job').textContent='running '+d.started.join(' + ')+' (needs Earth Engine, ~5–15 min)…';

@@ -17,6 +17,7 @@ if not os.path.exists(LABELS):
     with open(LABELS, 'w', newline='') as f: csv.writer(f).writerow(LABEL_COLS)
 
 VIL = pd.read_csv(os.path.join(DATA, 'villages.csv'), dtype={'code': str})
+VIL['name'] = VIL['name'].fillna('Town ' + VIL['code']); VIL['taluk'] = VIL['taluk'].fillna('')
 VGEO = {f['properties']['code']: f for f in json.load(open(os.path.join(DATA, 'villages.geojson')))['features']}
 app = Flask(__name__, static_folder='static')
 JOBS = {}
@@ -32,8 +33,10 @@ MODELS = [
 
 # ---------------------------------------------------------------- v3 results
 def v3_dirs():
-    return [d for d in glob.glob(K + '/*/') + glob.glob(RUNS + '/v3/*/') if os.path.exists(d + 'outputs/scores_v3.csv')]
+    return [d for d in glob.glob(K + '/*/') + [K.replace('kerala_all', 'kerala_hilly') + '/'] + glob.glob(RUNS + '/v3/*/') if os.path.exists(d + 'outputs/scores_v3.csv')]
 
+HILLY = set(VIL[VIL.group == 'H'].code)
+def pfx(code): return 'H' if code in HILLY else 'K'   # hilly-232 run used H-ids
 _V3C = {}
 def find_v3(code):
     if code in _V3C: return _V3C[code]
@@ -47,7 +50,7 @@ def _find_v3(code):
             ids = pd.read_csv(d + 'outputs/scores_v3.csv', usecols=['id']).id
         except Exception:
             continue
-        if ids.str.startswith('K' + code + '-').any(): return d
+        if ids.str.startswith(pfx(code) + code + '-').any(): return d
     return None
 
 def v3_type(r):
@@ -61,10 +64,10 @@ def v3_type(r):
 def load_v3(code):
     d = find_v3(code)
     if not d: return None
-    S = pd.read_csv(d + 'outputs/scores_v3.csv'); S = S[S.id.str.startswith('K' + code + '-')]
-    C = pd.read_csv(d + 'outputs/cands.csv'); C = C[C.id.str.startswith('K' + code + '-')]
+    S = pd.read_csv(d + 'outputs/scores_v3.csv'); S = S[S.id.str.startswith(pfx(code) + code + '-')]
+    C = pd.read_csv(d + 'outputs/cands.csv'); C = C[C.id.str.startswith(pfx(code) + code + '-')]
     F = S.merge(C.drop(columns=['village', 'lon', 'lat', 'px', 'dm_mean', 'd_bright'], errors='ignore'), on='id', how='left')
-    G = {f['properties']['id']: f['geometry'] for f in json.load(open(d + 'outputs/cands.geojson'))['features'] if f['properties']['id'].startswith('K' + code + '-')}
+    G = {f['properties']['id']: f['geometry'] for f in json.load(open(d + 'outputs/cands.geojson'))['features'] if f['properties']['id'].startswith(pfx(code) + code + '-')}
     F['pred_type'] = [v3_type(r) for r in F.itertuples()]
     tuned = load_tuned()
     if tuned is not None:
