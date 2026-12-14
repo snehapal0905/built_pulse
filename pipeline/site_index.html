@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerala Village Built-up Viewer – Ensemble v3</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/index.js"></script>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--panel2:#1d2b3a;--line:#2a3b4d;--text:#e6edf3;--muted:#93a4b5;--acc:#4fb3ff;--red:#ff4d4f;--amber:#ffc53d;--green:#52c41a;--blue:#69b1ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:13px}
+header{height:48px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#0b121a;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .sub{color:var(--muted);font-size:12px}
+header .sp{flex:1}
+#app{display:flex;height:calc(100% - 48px)}
+#side{width:340px;display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line)}
+#side .sec{padding:12px;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpi{background:var(--panel2);border-radius:6px;padding:7px 8px}
+.kpi b{display:block;font-size:16px}
+.kpi span{color:var(--muted);font-size:11px}
+input,select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:13px}
+.row{display:flex;gap:6px;margin-top:6px}
+#list{flex:1;overflow:auto}
+.vi{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.vi:hover{background:var(--panel2)}
+.vi.sel{background:#1f3a55;border-left:3px solid var(--acc)}
+.vi .n{font-weight:600}
+.vi .m{color:var(--muted);font-size:11px;margin-top:2px}
+.tag{display:inline-block;padding:1px 6px;border-radius:9px;font-size:10px;background:#24364a;color:#9fd0ff;margin-left:4px}
+.tag.l{background:#1f3d1f;color:#95de64}
+#main{flex:1;position:relative;display:flex}
+.mapbox{flex:1;position:relative}
+#map,#map2{position:absolute;inset:0}
+#map2wrap{display:none;border-left:3px solid var(--acc)}
+.mlabel{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:500;background:rgba(11,18,26,.85);padding:4px 10px;border-radius:12px;font-weight:600;font-size:12px}
+#toolbar{position:absolute;top:10px;left:10px;z-index:600;background:rgba(22,33,45,.95);border:1px solid var(--line);border-radius:8px;padding:10px;width:270px}
+#toolbar h4{margin:0 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+#toolbar label{display:flex;align-items:center;gap:6px;margin:3px 0;cursor:pointer}
+#toolbar input[type=checkbox],#toolbar input[type=radio]{width:auto}
+#toolbar input[type=range]{padding:0}
+.lg{display:inline-block;width:14px;height:10px;border:2px solid;border-radius:2px}
+#reldate{font-weight:600;color:var(--amber)}
+#detail{width:380px;background:var(--panel);border-left:1px solid var(--line);overflow:auto;display:none}
+#detail .hd{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:8px}
+#detail .hd h2{margin:0;font-size:16px}
+#detail .hd .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:18px}
+#detail .bd{padding:12px 14px}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500}
+td.v{text-align:right;font-variant-numeric:tabular-nums}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 12px}
+.cm div{padding:8px;border-radius:6px;text-align:center}
+.cm b{display:block;font-size:18px}
+.btn{display:inline-block;background:var(--acc);color:#04121f;font-weight:600;padding:7px 12px;border-radius:6px;text-decoration:none;cursor:pointer;border:0;margin:2px 4px 2px 0}
+.btn.g{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:11px;line-height:1.4}
+h3{font-size:13px;margin:14px 0 4px;color:#cfe3f5}
+.leaflet-popup-content{margin:10px 12px;min-width:300px}
+.leaflet-popup-content-wrapper{background:#16212d;color:#e6edf3}
+.leaflet-popup-tip{background:#16212d}
+.pp h4{margin:0 0 4px}
+.pp table td{padding:2px 4px}
+.warn{background:#3a2a10;border:1px solid #8a6a20;color:#ffd591;padding:8px;border-radius:6px;font-size:11.5px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kerala Village Built-up Viewer</h1>
+  <span class="sub">Ensemble v3 · threshold 0.41 · Before Nov 2024–Mar 2025 → After Nov 2025–Mar 2026</span>
+  <span class="sp"></span>
+  <span class="btn g" onclick="howto.style.display='flex'">How the test works</span><span class="sub" id="built"></span>
+</header>
+<div id="howto" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+<div style="background:#16212d;border:1px solid #2a3b4d;border-radius:10px;max-width:780px;max-height:88vh;overflow:auto;padding:20px 24px;line-height:1.5">
+<span style="float:right;cursor:pointer;font-size:18px" onclick="howto.style.display='none'">✕</span>
+<h2 style="margin-top:0">How each village is tested</h2>
+<h3>1. Model run (every patch, every village)</h3>
+<ol><li><b>Gate:</b> pixel candidate if built-before &lt; 0.35, rise − village drift ≥ 0.10, ≥ 2 clear months. Neighbouring pixels joined; patches under 3 px (300 m²) dropped.</li>
+<li><b>32 measurements</b> per patch (Dynamic World built, Sentinel-2 greenery/brightness/soil, Sentinel-1 radar, old buildings, slope, 12 monthly time-series numbers).</li>
+<li><b>Score</b> = (√(RF5 × TS) + ET32) / 2. Score ≥ 0.41 → <b style="color:#ff4d4f">CHANGE</b> (red on map), else no change (yellow).</li></ol>
+<h3>2. Photo check (60 random patches, 5 villages per batch)</h3>
+<ol><li>From all candidate patches of the village, keep those where Esri Wayback has an <b>after</b> photo from Dec 2025 or later.</li>
+<li>Pick <b>60 at random</b> (fixed seed) — flagged and not-flagged both, so precision and recall are both measurable.</li>
+<li>Pick one <b>before</b> photo release for the village (latest photo between Jun 2024 and Mar 2025).</li>
+<li>For each patch: before + after photo side by side, patch outline in yellow. <b>Score is not shown</b> (blind).</li>
+<li>Label only what is inside the outline:<br>
+<b>N</b> = new building / extension · <b>C</b> = land cleared for construction (levelled plot, foundation) · <b>O</b> = no change (incl. roof repaint, crop/rubber replanting, dry grass, road earthwork, change outside outline) · <b>U</b> = cloud/blurred/undecidable → dropped.</li></ol>
+<h3>3. Counting, per patch</h3>
+<table><tr><th></th><th>Photo: N or C</th><th>Photo: O</th></tr>
+<tr><td>Model CHANGE (≥ 0.41)</td><td>TP</td><td>FP</td></tr><tr><td>Model no change</td><td>FN</td><td>TN</td></tr></table>
+Precision = TP / (TP + FP) · Recall = TP / (TP + FN), per village; district = pooled patches of its checked villages.
+<h3>4. Village numbers</h3>
+<ul><li><b>Flagged sites / ha</b> = count / area of red patches (all patches, not the sample).</li>
+<li><b>Existing built</b> = Open Buildings v3 (conf ≥ 0.65) or Open Buildings 2023 presence ≥ 0.5, inside the boundary.</li>
+<li><b>Raw growth %</b> = flagged ha ÷ existing built ha.</li>
+<li><b>Corrected</b> (Excel) = flagged × P ÷ R, with the village's own P/R if checked, else the district average.</li></ul>
+<h3>Limits</h3>
+<ul><li>Recall is only over patches that passed the gate (~18% of real changes never become patches).</li>
+<li>Labels are by Claude from Wayback photos, not user-verified. Wayback photo dates vary by place.</li>
+<li>Patch area ≠ building footprint, so ha-based growth is over-stated; site counts are more reliable.</li></ul>
+</div></div>
+<div id="app">
+  <div id="side">
+    <div class="sec">
+      <div class="kpis">
+        <div class="kpi"><b id="k_v">–</b><span>villages done</span></div>
+        <div class="kpi"><b id="k_f">–</b><span>flagged sites</span></div>
+        <div class="kpi"><b id="k_h">–</b><span>flagged ha</span></div>
+        <div class="kpi"><b id="k_l">–</b><span>photo-checked</span></div>
+        <div class="kpi"><b id="k_p">–</b><span>precision</span></div>
+        <div class="kpi"><b id="k_r">–</b><span>recall</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <input id="q" placeholder="Search village / code…">
+      <div class="row">
+        <select id="fd"><option value="">All districts</option></select>
+        <select id="fb"><option value="">All batches</option></select>
+      </div>
+      <div class="row">
+        <select id="sort">
+          <option value="name">Sort: name</option>
+          <option value="flag">Sort: flagged sites ↓</option>
+          <option value="flag_ha">Sort: flagged ha ↓</option>
+          <option value="raw_growth">Sort: raw growth % ↓</option>
+          <option value="built_pct">Sort: existing built % ↓</option>
+        </select>
+        <select id="fl"><option value="">All</option><option value="1">Photo-checked only</option></select>
+      </div>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="main">
+    <div class="mapbox" id="mapwrap"><div id="map"></div><div class="mlabel" id="lab1" style="display:none"></div></div>
+    <div class="mapbox" id="map2wrap"><div id="map2"></div><div class="mlabel" id="lab2"></div></div>
+
+    <div id="toolbar">
+      <h4>Imagery</h4>
+      <label><input type="radio" name="mode" value="latest" checked> Latest Esri satellite</label>
+      <label><input type="radio" name="mode" value="time"> Timeline (Esri Wayback)</label>
+      <label><input type="radio" name="mode" value="compare"> Before | After side by side</label>
+      <div id="timeui" style="display:none;margin-top:6px">
+        <input type="range" id="rel" min="0" value="0">
+        <div>Release: <span id="reldate"></span> <span class="note">(photo date varies by place)</span></div>
+        <div class="row"><button class="btn g" id="rp">◀</button><button class="btn g" id="play">▶ Play</button><button class="btn g" id="rn">▶</button></div>
+      </div>
+      <div id="cmpui" style="display:none;margin-top:6px">
+        <div class="note">Left = before, right = after (maps move together)</div>
+        <div class="row"><select id="cb"></select><select id="ca"></select></div>
+      </div>
+      <h4 style="margin-top:10px">Layers</h4>
+      <label><input type="checkbox" id="lyO" checked> <span class="lg" style="border-color:#00e5ff"></span> Village outlines</label>
+      <label><input type="checkbox" id="lyF" checked> <span class="lg" style="border-color:var(--red);background:rgba(255,77,79,.3)"></span> Flagged CHANGE (score ≥ 0.41)</label>
+      <label><input type="checkbox" id="lyC"> <span class="lg" style="border-color:var(--amber)"></span> Candidate, not flagged</label>
+      <label><input type="checkbox" id="lyL" checked> <span class="lg" style="border-color:var(--green)"></span> Photo label ring (green = real, grey = no change)</label>
+      <div class="row" style="align-items:center">Min score <input type="range" id="ms" min="0" max="100" value="0" style="flex:1"><span id="msv">0.00</span></div>
+    </div>
+  </div>
+
+  <div id="detail"></div>
+</div>
+
+<script>
+const V = window.VILLAGES, BY = Object.fromEntries(V.map(v => [v.code, v]));
+const REL = window.RELEASES; // [date, releaseId]
+const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const wb = r => `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${r}/{z}/{y}/{x}`;
+const labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom: 20, opacity: .8});
+const map = L.map('map', {zoomControl: false, maxZoom: 20}).setView([10.5, 76.3], 8);
+let base = L.tileLayer(esri, {maxZoom: 20, maxNativeZoom: 19, attribution: 'Esri World Imagery / Wayback'}).addTo(map);
+labels.addTo(map);
+L.control.zoom({position: 'bottomright'}).addTo(map);
+const map2 = L.map('map2', {zoomControl: false, maxZoom: 20});
+let base2 = null;
+let current = null, patchLayer = null, patchLayer2 = null;
+document.getElementById('built').textContent = 'Data built ' + window.BUILT;
+
+// ---------- KPIs ----------
+(function () {
+  const sum = k => V.reduce((a, v) => a + (v[k] || 0), 0), T = window.TOTAL_ACC;
+  k_v.textContent = V.length; k_f.textContent = sum('flag').toLocaleString(); k_h.textContent = Math.round(sum('flag_ha')).toLocaleString();
+  const n = T.TP + T.FP + T.FN + T.TN; k_l.textContent = n;
+  k_p.textContent = T.TP + T.FP ? Math.round(100 * T.TP / (T.TP + T.FP)) + '%' : '–';
+  k_r.textContent = T.TP + T.FN ? Math.round(100 * T.TP / (T.TP + T.FN)) + '%' : '–';
+})();
+
+// ---------- outlines ----------
+const outlines = L.geoJSON(window.OUTLINES, {
+  style: f => ({color: '#00e5ff', weight: 1.5, fill: true, fillOpacity: 0.02}),
+  onEachFeature: (f, l) => { const v = BY[f.properties.code]; l.bindTooltip(v.name + ' · ' + v.district, {sticky: true}); l.on('click', () => openVillage(v.code)); }
+}).addTo(map);
+const outlines2 = L.geoJSON(window.OUTLINES, {style: {color: '#00e5ff', weight: 1.5, fill: false}});
+
+// ---------- list ----------
+[...new Set(V.map(v => v.district))].sort().forEach(d => fd.add(new Option(d, d)));
+[...new Set(V.map(v => v.batch))].sort().forEach(b => fb.add(new Option(b, b)));
+function renderList() {
+  const s = q.value.toLowerCase();
+  let r = V.filter(v => (!s || (v.name + ' ' + v.code + ' ' + v.district).toLowerCase().includes(s)) && (!fd.value || v.district === fd.value) && (!fb.value || v.batch === fb.value) && (!fl.value || v.acc));
+  const k = sort.value; r.sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : (b[k] || 0) - (a[k] || 0));
+  list.innerHTML = r.map(v => `<div class="vi ${current === v.code ? 'sel' : ''}" data-c="${v.code}"><div class="n">${v.name}<span class="tag">${v.batch.replace('batch', 'B')}</span>${v.acc ? '<span class="tag l">checked</span>' : ''}</div>
+    <div class="m">${v.district} · ${v.code} · ${v.flag} flagged sites · ${v.flag_ha} ha · built ${v.built_pct}%</div></div>`).join('') || '<div class="vi">No match</div>';
+}
+[q, fd, fb, sort, fl].forEach(e => e.addEventListener('input', renderList));
+list.addEventListener('click', e => { const d = e.target.closest('.vi'); if (d && d.dataset.c) openVillage(d.dataset.c); });
+renderList();
+
+// ---------- patches ----------
+function styleFor(p) {
+  const ms = +document.getElementById('ms').value / 100;
+  if (p.s < ms) return null;
+  const showLab = p.l && lyL.checked;
+  if (p.f && !lyF.checked && !showLab) return null;
+  if (!p.f && !lyC.checked && !showLab) return null;
+  const s = p.f ? {color: '#ff4d4f', weight: 2, fillColor: '#ff4d4f', fillOpacity: .28} : {color: '#ffc53d', weight: 1.5, fillOpacity: .08, fillColor: '#ffc53d', dashArray: '4 3'};
+  if (p.l && lyL.checked) { s.color = (p.l === 'N' || p.l === 'C') ? '#52c41a' : (p.l === 'U' ? '#bfbfbf' : '#8c8c8c'); s.weight = 3.5; }
+  return s;
+}
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function getData(code) { if (!(window.VDATA && window.VDATA[code])) await loadScript(`data/v/${code}.js`); return window.VDATA[code]; }
+function buildPatchLayer(data, withPopup) {
+  return L.geoJSON(data.patches, {
+    filter: f => !!styleFor(f.properties),
+    style: f => styleFor(f.properties),
+    onEachFeature: withPopup ? (f, l) => l.on('click', () => patchPopup(f, l, data)) : undefined
+  });
+}
+function redrawPatches() {
+  if (!current) return;
+  const data = window.VDATA[current];
+  if (patchLayer) map.removeLayer(patchLayer);
+  patchLayer = buildPatchLayer(data, true).addTo(map);
+  if (patchLayer2) map2.removeLayer(patchLayer2);
+  patchLayer2 = buildPatchLayer(data, false); if (mode() === 'compare') patchLayer2.addTo(map2);
+}
+['lyF', 'lyC', 'lyL'].forEach(id => document.getElementById(id).addEventListener('change', redrawPatches));
+ms.addEventListener('input', () => { msv.textContent = (ms.value / 100).toFixed(2); redrawPatches(); });
+lyO.addEventListener('change', () => { lyO.checked ? outlines.addTo(map) : map.removeLayer(outlines); });
+
+const LBLTXT = {N: 'NEW building / extension', C: 'CLEARED for construction', O: 'No change', U: 'Unsure'};
+let chart = null;
+function patchPopup(f, layer, data) {
+  const p = f.properties, verdict = p.l ? ((p.l === 'N' || p.l === 'C') ? (p.f ? 'TP ✔' : 'FN ✘ (missed)') : (p.l === 'U' ? '–' : (p.f ? 'FP ✘ (false alarm)' : 'TN ✔'))) : 'not photo-checked';
+  const geo = Math.sqrt(p.rf * p.ts);
+  const html = `<div class="pp"><h4>${p.id}</h4><table>
+    <tr><td>Area</td><td class="v">${(p.px * 100).toLocaleString()} m² (${p.px} px)</td></tr>
+    <tr><td>RF5 / TS / ET32</td><td class="v">${p.rf} / ${p.ts} / ${p.et}</td></tr>
+    <tr><td>Score</td><td class="v">(√(${p.rf}×${p.ts}) + ${p.et})/2 = <b>${p.s}</b></td></tr>
+    <tr><td>Model says</td><td class="v"><b style="color:${p.f ? '#ff4d4f' : '#ffc53d'}">${p.f ? 'CHANGE' : 'no change'}</b></td></tr>
+    <tr><td>Photo label</td><td class="v">${p.l ? LBLTXT[p.l] : '–'}</td></tr>
+    <tr><td>Result</td><td class="v">${verdict}</td></tr></table>
+    <div class="note">Month-by-month: patch minus 20–80 m ring. Green falling and not coming back = construction.</div>
+    <canvas id="tsc" height="170"></canvas></div>`;
+  layer.bindPopup(html, {maxWidth: 380}).openPopup();
+  setTimeout(() => {
+    const t = data.ts[p.id]; if (!t) return;
+    if (chart) chart.destroy();
+    chart = new Chart(document.getElementById('tsc'), {type: 'line', data: {labels: data.months, datasets: [
+      {label: 'Greenery (NDVI)', data: t[0], borderColor: '#52c41a', yAxisID: 'y', spanGaps: true, tension: .25, pointRadius: 2},
+      {label: 'Brightness ×10', data: t[1].map(x => x == null ? null : x * 10), borderColor: '#ffc53d', yAxisID: 'y', spanGaps: true, tension: .25, pointRadius: 2},
+      {label: 'Radar VH (dB)', data: t[2], borderColor: '#69b1ff', yAxisID: 'y2', spanGaps: true, tension: .25, pointRadius: 1, borderDash: [4, 3]}]},
+      options: {plugins: {legend: {labels: {color: '#cfd8e3', boxWidth: 10, font: {size: 10}}},
+        annotation: {}}, scales: {x: {ticks: {color: '#93a4b5', font: {size: 9}, maxRotation: 60}},
+        y: {ticks: {color: '#93a4b5', font: {size: 9}}, title: {display: true, text: 'patch − ring', color: '#93a4b5', font: {size: 9}}},
+        y2: {position: 'right', grid: {display: false}, ticks: {color: '#69b1ff', font: {size: 9}}}}}});
+  }, 30);
+}
+
+// ---------- village detail ----------
+async function openVillage(code) {
+  current = code; renderList();
+  const v = BY[code]; const data = await getData(code);
+  map.fitBounds([[v.bbox[1], v.bbox[0]], [v.bbox[3], v.bbox[2]]]);
+  redrawPatches();
+  const a = v.acc;
+  const sz = v.sizes, mx = Math.max(...sz, 1);
+  detail.style.display = 'block';
+  detail.innerHTML = `<div class="hd"><div><h2>${v.name}</h2><div class="note">${v.district}${v.taluk ? ' · ' + v.taluk : ''} · code ${v.code} · ${v.batch}</div></div><span class="x" onclick="detail.style.display='none'">✕</span></div>
+  <div class="bd">
+   <a class="btn" href="${v.kml}" download>⬇ KML for Google Earth Pro</a>
+   <h3>Village</h3><table>
+    <tr><td>Area</td><td class="v">${v.area_ha.toLocaleString()} ha</td></tr>
+    <tr><td>Median slope</td><td class="v">${v.slope ?? '–'}°</td></tr>
+    <tr><td>Distance to coast</td><td class="v">${v.coast ?? '–'} km</td></tr>
+    <tr><td>Existing built-up (Open Buildings)</td><td class="v">${v.built_ha} ha (${v.built_pct}%)</td></tr></table>
+   <h3>Model result (v3, score ≥ 0.41)</h3><table>
+    <tr><td>Candidate patches (≥ 300 m²)</td><td class="v">${v.cand} (${v.cand_ha} ha)</td></tr>
+    <tr><td><b>Flagged CHANGE</b></td><td class="v"><b>${v.flag} sites · ${v.flag_ha} ha</b></td></tr>
+    <tr><td>Raw growth (flagged ha ÷ built ha)</td><td class="v">${v.raw_growth}%</td></tr></table>
+   <div class="note">Flagged sites by size:</div>
+   ${['300–499 m²', '500–999 m²', '1,000–4,999 m²', '≥ 5,000 m²'].map((t, i) => `<div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="width:95px">${t}</span><div style="height:12px;background:#ff4d4f;width:${Math.max(2, 180 * sz[i] / mx)}px;border-radius:2px"></div><span>${sz[i]}</span></div>`).join('')}
+   <div class="warn">Raw growth over-states real growth: a patch is the whole changed area (house + cleared land around it) and includes ~35–40% false alarms. Use "flagged sites" and the photo-checked precision/recall.</div>
+   <h3>Photo check (Esri Wayback before/after)</h3>
+   ${a ? `<div class="cm">
+      <div style="background:#1f3d1f"><b>${a.TP}</b>TP · correct change</div><div style="background:#3d1f1f"><b>${a.FP}</b>FP · false alarm</div>
+      <div style="background:#3d2f1f"><b>${a.FN}</b>FN · missed</div><div style="background:#1f2f3d"><b>${a.TN}</b>TN · correct no-change</div></div>
+      <table><tr><td>Precision</td><td class="v"><b>${a.P}%</b></td></tr><tr><td>Recall</td><td class="v"><b>${a.R}%</b></td></tr>
+      <tr><td>Patches checked</td><td class="v">${a.labelled} (real ${a.real}: ${a.N} new building, ${a.C} cleared)</td></tr></table>
+      <div class="note">60 random patches, labelled without seeing the score. Green ring on map = real change in photo, grey ring = no change.</div>`
+    : `<div class="note">Not photo-checked in this batch. ${v.bdate === null ? 'No usable before-photo (Jun 2024 – Mar 2025) on Wayback here.' : ''} District-average precision/recall is used for the corrected numbers in the Excel.</div>`}
+   <h3>How to read the map</h3>
+   <div class="note">Red = model says CHANGE. Yellow dashed = candidate the model rejected. Click any patch for its score and month-by-month timeline. Use "Timeline" to slide through Wayback photo releases, or "Before | After" to compare two dates side by side.</div>
+  </div>`;
+}
+
+// ---------- imagery modes ----------
+const relSel = REL.map((r, i) => [i, r[0], r[1]]);
+rel.max = REL.length - 1; rel.value = REL.length - 1;
+relSel.forEach(([i, d, id]) => { cb.add(new Option(d, id)); ca.add(new Option(d, id)); });
+const before = [...REL].reverse().find(r => r[0] <= '2025-03-31'); cb.value = before ? before[1] : REL[0][1]; ca.value = REL[REL.length - 1][1];
+function mode() { return document.querySelector('input[name=mode]:checked').value; }
+function setBase(url) { map.removeLayer(base); base = L.tileLayer(url, {maxZoom: 20, maxNativeZoom: 19}).addTo(map); base.bringToBack(); }
+function setRel() { const r = REL[+rel.value]; reldate.textContent = r[0]; setBase(wb(r[1])); }
+function setCompare() {
+  setBase(wb(cb.value)); lab1.textContent = 'BEFORE · release ' + cb.selectedOptions[0].text; lab2.textContent = 'AFTER · release ' + ca.selectedOptions[0].text;
+  if (base2) map2.removeLayer(base2); base2 = L.tileLayer(wb(ca.value), {maxZoom: 20, maxNativeZoom: 19}).addTo(map2);
+}
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => {
+  const m = mode(); timeui.style.display = m === 'time' ? 'block' : 'none'; cmpui.style.display = m === 'compare' ? 'block' : 'none';
+  map2wrap.style.display = m === 'compare' ? 'block' : 'none'; lab1.style.display = m === 'compare' ? 'block' : 'none';
+  setTimeout(() => { map.invalidateSize(); map2.invalidateSize(); map2.setView(map.getCenter(), map.getZoom(), {animate: false}); }, 50);
+  if (m === 'latest') setBase(esri);
+  if (m === 'time') setRel();
+  if (m === 'compare') { setCompare(); outlines2.addTo(map2); if (patchLayer2) patchLayer2.addTo(map2); }
+}));
+rel.addEventListener('input', setRel);
+rp.onclick = () => { rel.value = Math.max(0, +rel.value - 1); setRel(); };
+rn.onclick = () => { rel.value = Math.min(REL.length - 1, +rel.value + 1); setRel(); };
+let timer = null;
+play.onclick = () => { if (timer) { clearInterval(timer); timer = null; play.textContent = '▶ Play'; return; }
+  play.textContent = '⏸ Pause'; timer = setInterval(() => { rel.value = (+rel.value + 1) % REL.length; setRel(); }, 1800); };
+cb.onchange = ca.onchange = setCompare;
+let syncing = false;
+function sync(a, b) { a.on('move', () => { if (syncing || mode() !== 'compare') return; syncing = true; b.setView(a.getCenter(), a.getZoom(), {animate: false}); syncing = false; }); }
+sync(map, map2); sync(map2, map);
+const params = new URLSearchParams(location.hash.slice(1)); if (params.get('v') && BY[params.get('v')]) openVillage(params.get('v'));
+</script>
+</body>
+</html>
