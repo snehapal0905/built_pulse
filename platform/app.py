@@ -82,6 +82,8 @@ def find_karan(code):
         if os.path.exists(d + 'dw_patches.geojson'):   # scores_A.csv may still be pending (run in progress)
             if any(str(f['properties']['village_code']) == code for f in json.load(open(d + 'dw_patches.geojson'))['features']):
                 return d
+            if os.path.exists(d + 'infill_patches.geojson') and any(str(f['properties'].get('village_code')) == code for f in json.load(open(d + 'infill_patches.geojson'))['features']):
+                return d
     return None
 
 def load_karan(code):

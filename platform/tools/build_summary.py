@@ -4,6 +4,24 @@ total_grids = village area / 300 m2 ; growth_pct = new-built patches / total_gri
 import sys, os, json, glob, pandas as pd, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(sys.path[0])
 import app
+# speed: every big csv/geojson is read once, not once per village
+_rc, _jl = pd.read_csv, json.load
+_CSV, _JS = {}, {}
+def _read_csv(f, *a, **k):
+    key = (str(f), str(k.get('usecols')))
+    if isinstance(f, str) and not a:
+        if key not in _CSV: _CSV[key] = _rc(f, **k)
+        return _CSV[key].copy()
+    return _rc(f, *a, **k)
+app.pd.read_csv = pd.read_csv = _read_csv
+_open = open
+def _jload(fp, *a, **k):
+    n = getattr(fp, 'name', None)
+    if n and n.endswith('.geojson'):
+        if n not in _JS: _JS[n] = _jl(fp, *a, **k)
+        return _JS[n]
+    return _jl(fp, *a, **k)
+app.json.load = json.load = _jload
 from shapely.geometry import shape
 from shapely.ops import transform
 from pyproj import Transformer
@@ -18,7 +36,10 @@ IK = {}
 for d in [app.K + '/slope8_karan/'] + sorted(glob.glob(app.K + '/karan_kA*/')) + glob.glob(app.RUNS + '/karan/*/'):
     if os.path.exists(d + 'dw_patches.geojson') and os.path.exists(d + 'scores_A.csv'):
         for f in json.load(open(d + 'dw_patches.geojson'))['features']: IK.setdefault(str(f['properties']['village_code']), d)
+        if os.path.exists(d + 'infill_patches.geojson'):      # villages with 0 Branch A patches but infill patches
+            for f in json.load(open(d + 'infill_patches.geojson'))['features']: IK.setdefault(str(f['properties'].get('village_code')), d)
 app.find_v3 = lambda c: IV.get(c); app.find_karan = lambda c: IK.get(c)
+ZERO = set(open('data/zero_candidates.txt').read().split()) if os.path.exists('data/zero_candidates.txt') else set()
 rows = []
 for v in V.itertuples():
     tg = int(round(area[v.code] / 300)); r = dict(code=v.code, total_grids=tg, area_ha=round(area[v.code] / 1e4, 1))
@@ -32,6 +53,8 @@ for v in V.itertuples():
         P = app.load_karan(v.code); f = [p for p in P if p['flag'] == 1]
         r.update(model="Karan's model", candidates=len(P), flagged=len(f), new_built=sum(p['pred_type'] != 'cleared' for p in f),
                  cleared=sum(p['pred_type'] == 'cleared' for p in f), infill=sum(p['branch'].startswith('B') for p in f))
+    elif model == 'v3' and v.code in ZERO:     # model ran, but not a single candidate patch in the village
+        r.update(model='My model (v3)', candidates=0, flagged=0, new_built=0, cleared=0, new_built_ha=0.0, cleared_ha=0.0)
     else:
         r.update(model=None)
     if r.get('model'): r['growth_pct'] = round(100 * r['new_built'] / tg, 3)
