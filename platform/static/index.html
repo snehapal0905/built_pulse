@@ -86,13 +86,17 @@ let V=[],cur=null,beforeL=null,afterL=null,outline=null,patches=null,P=[],pi=-1,
 L.tileLayer('https://{s}.basemap.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{pane:'pp',maxZoom:20}).addTo(map);
 // ---------- villages tree
 fetch('/api/villages').then(r=>r.json()).then(d=>{V=d.villages;$('model').innerHTML=d.models.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');tree();});
-function tree(){const q=$('search').value.toLowerCase();const by={};
+// remember which districts are open (and which groups closed) so the list never collapses by itself
+const OPEN=new Set(JSON.parse(localStorage.openD||'[]')),SHUT=new Set(JSON.parse(localStorage.shutG||'[]'));
+function tog(set,key,el,inv){set.has(key)?set.delete(key):set.add(key);el.nextElementSibling.classList.toggle('hide');
+ localStorage.openD=JSON.stringify([...OPEN]);localStorage.shutG=JSON.stringify([...SHUT]);}
+function tree(){const st=$('tree').scrollTop;const q=$('search').value.toLowerCase();const by={};
  V.filter(v=>!q||(v.name+v.district+v.code).toLowerCase().includes(q)).forEach(v=>{(by[v.district]=by[v.district]||{A:[],B:[]})[v.group].push(v)});
  $('tree').innerHTML=Object.keys(by).sort().map(d=>{const n=by[d].A.length+by[d].B.length;
-  return `<div class="dist"><div class="h" onclick="this.nextElementSibling.classList.toggle('hide')">${d} <small>(${n})</small></div><div class="${q?'':'hide'}">`+
-  ['A','B'].map(g=>`<div class="grp"><div class="gh" onclick="this.nextElementSibling.classList.toggle('hide')">Group ${g} ${g=='A'?'(5–7.5°)':'(7.5–10°)'} · ${by[d][g].length}</div><div>`+
-   by[d][g].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<div class="v ${cur&&cur.code==v.code?'sel':''}" onclick="pick('${v.code}')"><span>${v.res&&v.res.model?'<span class="ok" title="results ready">✓</span>':''}${v.name}<span class="c">${v.code}</span>${v.coastal.startsWith('inland')?'':' 🌊'}</span><small>${v.slope.toFixed(1)}°${v.labels?' ('+v.labels+')':''}</small></div>`).join('')+'</div></div>').join('')+'</div></div>'}).join('');}
-$('search').oninput=tree;
+  return `<div class="dist"><div class="h" onclick="tog(OPEN,'${d}',this)">${d} <small>(${n})</small></div><div class="${q||OPEN.has(d)?'':'hide'}">`+
+  ['A','B'].map(g=>`<div class="grp"><div class="gh" onclick="tog(SHUT,'${d}|${g}',this,1)">Group ${g} ${g=='A'?'(5–7.5°)':'(7.5–10°)'} · ${by[d][g].length}</div><div class="${SHUT.has(d+'|'+g)?'hide':''}">`+
+   by[d][g].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<div class="v ${cur&&cur.code==v.code?'sel':''}" data-c="${v.code}" onclick="pick('${v.code}')"><span>${v.res&&v.res.model?'<span class="ok" title="results ready">✓</span>':''}${v.name}<span class="c">${v.code}</span>${v.coastal.startsWith('inland')?'':' 🌊'}</span><small>${v.slope.toFixed(1)}°${v.labels?' ('+v.labels+')':''}</small></div>`).join('')+'</div></div>').join('')+'</div></div>'}).join('');$('tree').scrollTop=st;}
+$('search').oninput=()=>{tree();$('tree').scrollTop=0};
 // ---------- imagery
 fetch('/api/wayback').then(r=>r.json()).then(R=>{R=R.filter(x=>x.date>='2023-01-01').reverse();
  const wb=R.map(x=>`<option value="wb:${x.id}">Esri Wayback ${x.date}</option>`).join('');
@@ -158,7 +162,9 @@ function info(v){const r=v.res||{},n=v.ntl||{};const ready=!!r.model;
  <tr><td>Night-light built score</td><td>${f2(n.score,3)}</td></tr><tr><td>Night-light rank (of 1352)</td><td>${n.rank_score??'–'} · ${n.score_bucket??''}</td></tr></table>
  <div style="font-size:11px;color:#777">NL source: ${n.ntl_source||'–'}</div>`;}
 // ---------- village pick + model
-function pick(code){cur=V.find(v=>v.code==code);tree();$('vname').textContent=`${cur.name} (${cur.district}) · Group ${cur.group} · ${cur.slope.toFixed(1)}°`;
+function pick(code){cur=V.find(v=>v.code==code);
+ document.querySelectorAll('#tree .v').forEach(e=>e.classList.toggle('sel',e.dataset.c==code));   // only move the highlight, keep list open + scroll
+ if(!OPEN.has(cur.district)){OPEN.add(cur.district);localStorage.openD=JSON.stringify([...OPEN]);tree();}$('vname').textContent=`${cur.name} (${cur.district}) · Group ${cur.group} · ${cur.slope.toFixed(1)}°`;
  fetch('/api/outline/'+code).then(r=>r.json()).then(g=>{boundG.clearLayers();outline=L.geoJSON(g,{pane:'pp',style:{color:'#ffeb3b',weight:3,fill:false,dashArray:'6 4'}}).addTo(boundG);map.fitBounds(outline.getBounds());});
  if($('bsel').value.startsWith('s2:')||$('asel').value.startsWith('s2:'))setImg();
  $('info').querySelector('h3').textContent=cur.name+' ('+cur.code+')';info(cur);P=[];pi=-1;rlist();[newG,clearG,otherG].forEach(g=>g.clearLayers());
@@ -189,7 +195,10 @@ function rlist(){$('plist').innerHTML=P.map((f,i)=>{const p=f.properties;const c
  return `<div class="p ${i==pi?'cur':''}" style="border-left-color:${c}" onclick="sel(${i})">#${i+1} ${p.src=='missed'?'MISSED change (you)':p.pid} ${p.flag?'':'<small>(not flagged)</small>'}<br><small>score ${p.score??'–'} · model guess: ${p.pred_type||'–'}${p.branch?' · '+p.branch:''}${p.area_m2?' · '+p.area_m2+' m²':''}</small>${p.label?`<br><b>you: ${p.label}</b>`:''}</div>`}).join('');}
 function sel(i){if(i<0||i>=P.length)return;pi=i;const f=P[i],p=f.properties;
  if(f.geometry.type=='Point')map.setView([f.geometry.coordinates[1],f.geometry.coordinates[0]],19);else map.fitBounds(f.layer.getBounds(),{maxZoom:($('asel').value.startsWith('s2t')?17:19),padding:[120,120]});
- $('curp').textContent=`Patch #${i+1} of ${P.length}`;$('curinfo').innerHTML=`${p.pid} · ${p.src} · score ${p.score??'–'} · model says: <b>${p.flag?'CHANGE':'no change'}</b> (${p.pred_type||'–'})${p.label?'<br>your label: <b>'+p.label+'</b>':''}`;
+ $('curp').textContent=`Patch #${i+1} of ${P.length}`;$('curinfo').innerHTML=`${p.pid} · ${p.src} · score ${p.score??'–'} · model says: <b>${p.flag?'CHANGE':'no change'}</b> (${p.pred_type||'–'})${p.label?'<br>your label: <b>'+p.label+'</b>':''}`+
+  (()=>{const c=f.layer.getBounds().getCenter(),t=c.lat.toFixed(6)+', '+c.lng.toFixed(6);
+   return `<br>📍 <b>Lat, Lon: <span id="ll" title="click to copy" style="cursor:pointer;text-decoration:underline dotted">${t}</span></b> <a href="https://www.google.com/maps?q=${t.replace(' ','')}&t=k" target="_blank">open in Google Maps</a>`})();
+ const ll=$('ll');if(ll)ll.onclick=()=>{navigator.clipboard.writeText(ll.textContent);ll.style.color='#1a8f3a';};
  rlist();const el=$('plist').children[i];el&&el.scrollIntoView({block:'nearest'});}
 function label(l){if(pi<0)return;const f=P[pi],p=f.properties;if(p.src=='missed')return;const c=f.layer.getBounds().getCenter();
  fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:cur.code,village:cur.name,src:p.src,pid:p.pid,lon:c.lng.toFixed(6),lat:c.lat.toFixed(6),label:l,note:$('note').value,score:p.score??'',pred_type:p.pred_type||''})})
