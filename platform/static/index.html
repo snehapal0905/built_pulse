@@ -1,0 +1,221 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kerala Change Platform</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;font-size:13px;display:flex;height:100vh;color:#222}
+#side{width:290px;background:#f6f7f9;border-right:1px solid #ccc;display:flex;flex-direction:column}
+#side h2{margin:0;padding:10px;background:#1f3b57;color:#fff;font-size:16px}
+#search{margin:8px;padding:6px;border:1px solid #bbb;border-radius:4px}
+#tree{overflow:auto;flex:1;padding:0 6px 10px}
+.dist{margin:3px 0}.dist>div.h{cursor:pointer;font-weight:700;padding:5px;background:#e4e8ee;border-radius:4px}
+.grp{margin:4px 0 4px 8px}.grp .gh{cursor:pointer;font-weight:600;color:#1f3b57;padding:2px}
+.v{padding:3px 6px 3px 14px;cursor:pointer;border-radius:3px;display:flex;justify-content:space-between}.v:hover{background:#dde7f3}.v.sel{background:#1f3b57;color:#fff}
+.v small{opacity:.7}.hide{display:none}
+#mapwrap{flex:1;position:relative}#map{position:absolute;inset:0}
+#top{position:absolute;top:8px;left:50px;right:8px;z-index:1000;background:#fff;border-radius:6px;box-shadow:0 1px 5px #0004;padding:7px 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#top select,#top button{padding:4px 6px;font-size:13px}
+button{cursor:pointer}.pri{background:#1f3b57;color:#fff;border:0;border-radius:4px;padding:5px 10px}
+#divider{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px #000;z-index:900;pointer-events:none}
+#sl{position:absolute;bottom:22px;left:10%;width:80%;z-index:1000}
+.tag{position:absolute;top:118px;z-index:950;background:#000a;color:#fff;padding:3px 8px;border-radius:3px;font-weight:600}
+#right{width:330px;border-left:1px solid #ccc;display:flex;flex-direction:column;background:#fff}
+#info{padding:10px;border-bottom:1px solid #ddd}#info h3{margin:0 0 4px;font-size:15px}
+#plist{overflow:auto;flex:1}
+.p{padding:6px 10px;border-bottom:1px solid #eee;cursor:pointer;border-left:6px solid #ccc}.p.cur{background:#fff6d6}
+#lab{padding:10px;border-top:1px solid #ccc;background:#f6f7f9}
+#lab button{margin:2px 0;width:100%;text-align:left;padding:6px;border:1px solid #bbb;border-radius:4px;background:#fff}
+#lab button:hover{background:#e8f0fa}.kbd{display:inline-block;background:#1f3b57;color:#fff;border-radius:3px;padding:0 5px;margin-right:6px}
+#modal{position:fixed;inset:0;background:#0006;z-index:3000;display:none;align-items:center;justify-content:center}
+#modal>div{background:#fff;max-width:860px;max-height:88vh;overflow:auto;padding:18px;border-radius:8px}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:center}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:3px}.sw{width:12px;height:12px;border:2px solid}
+#job{color:#b35c00;font-weight:600}
+.v .c{font-size:11px;opacity:.65;margin-left:4px}.v .ok{color:#1a8f3a;font-weight:700;margin-right:3px}.v.sel .ok{color:#7dff9b}
+#vinfo table{width:100%;margin:4px 0 8px;font-size:12px}#vinfo td{text-align:left;padding:3px 6px}#vinfo td:last-child{text-align:right;font-weight:600}
+#vinfo h4{margin:8px 0 2px;font-size:13px;color:#1f3b57}.big{font-size:18px;font-weight:700}
+.yr button{padding:2px 7px;margin:0 1px}.nlleg{background:#fff;padding:6px 8px;border-radius:4px;box-shadow:0 1px 4px #0004;font-size:12px;line-height:18px}
+.leaflet-bottom.leaflet-left{bottom:45px}
+.nlleg i{display:inline-block;width:14px;height:12px;margin-right:5px;vertical-align:middle}
+</style></head><body>
+<div id="side"><h2>Kerala Change Platform</h2>
+<input id="search" placeholder="Search village / district...">
+<div style="padding:0 10px 6px;font-size:12px;color:#555">Group A = 5–7.5° slope (Karan's model) · Group B = 7.5–10° slope (my model) · <span style="color:#1a8f3a;font-weight:700">✓</span> = results ready · (n) = your labels</div>
+<div id="tree"></div></div>
+<div id="mapwrap"><div id="map"></div>
+<div id="top">
+ <b id="vname">Pick a village ←</b>
+ Model: <select id="model"></select>
+ <button class="pri" id="runbtn">Run / Show</button>
+ <label><input type="checkbox" id="showall"> show unflagged candidates too</label>
+ <span id="job"></span>
+ <span style="flex-basis:100%;height:0"></span>
+ Before: <button class="st" data-s="bsel" data-d="-1">◀</button><select id="bsel"></select><button class="st" data-s="bsel" data-d="1">▶</button>
+ After: <button class="st" data-s="asel" data-d="-1">◀</button><select id="asel"></select><button class="st" data-s="asel" data-d="1">▶</button>
+ <span class="yr">After (Sentinel-2, Nov–Mar ending): <button data-y="2023">2023</button><button data-y="2024">2024</button><button data-y="2025">2025</button><button data-y="2026">2026</button></span>
+ View: <select id="mode"><option value="slider">Slider</option><option value="before">Before only</option><option value="after">After only</option></select>
+ <button id="statsbtn">📊 Results & Retrain</button>
+ <a href="/api/labels.csv">⬇ my labels</a>
+</div>
+<div id="divider"></div><input type="range" id="sl" min="0" max="100" value="50">
+<div class="tag" id="tagb" style="left:12px">BEFORE</div><div class="tag" id="taga" style="right:12px">AFTER</div>
+<div id="imgwarn" style="display:none;position:absolute;top:150px;left:50%;transform:translateX(-50%);z-index:960;background:#b00020;color:#fff;padding:6px 12px;border-radius:4px;font-weight:600;max-width:70%;text-align:center"></div>
+</div>
+<div id="right">
+ <div id="info"><h3>No village selected</h3><div id="vinfo"></div>
+ <div class="legend"><span><i class="sw" style="border-color:#e6194b"></i>new built</span><span><i class="sw" style="border-color:#9b30ff"></i>barren→built</span><span><i class="sw" style="border-color:#ff9800"></i>cleared</span><span><i class="sw" style="border-color:#33cc33;background:#33cc3355"></i>you: real</span><span><i class="sw" style="border-color:#999;background:#9995"></i>you: no change</span></div></div>
+ <div id="plist"></div>
+ <div id="lab"><b id="curp">Click a patch (or press N)</b><div id="curinfo" style="font-size:12px;color:#555;margin:3px 0"></div>
+ <button data-l="new_built"><span class="kbd">1</span>New building (on trees / vegetation)</button>
+ <button data-l="barren_to_built"><span class="kbd">2</span>Barren / bare land → built</button>
+ <button data-l="cleared"><span class="kbd">3</span>Just cleared / under construction</button>
+ <button data-l="no_change"><span class="kbd">4</span>No real change (model wrong)</button>
+ <button data-l="unsure"><span class="kbd">5</span>Can't tell</button>
+ <button data-l="shifted"><span class="kbd">6</span>Real change is RIGHT NEXT to the patch (patch slightly off)</button>
+ <button id="missbtn"><span class="kbd">M</span>Mark a MISSED change (then click on map)</button>
+ <input id="note" placeholder="optional note" style="width:100%;margin-top:4px;padding:4px">
+ <div style="font-size:11px;color:#666;margin-top:4px">Keys: N / → next · P / ← previous · 1–6 label · M missed</div></div>
+</div>
+<div id="modal" onclick="if(event.target===this)this.style.display='none'"><div id="mbody"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const map=L.map('map',{zoomControl:true}).setView([10.3,76.4],8);
+map.createPane('bp').style.zIndex=210; map.createPane('ap').style.zIndex=220; map.createPane('pp').style.zIndex=450;
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const WB=r=>`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${r}/{z}/{y}/{x}`;
+let V=[],cur=null,beforeL=null,afterL=null,outline=null,patches=null,P=[],pi=-1,missMode=false,poll=null;
+L.tileLayer('https://{s}.basemap.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{pane:'pp',maxZoom:20}).addTo(map);
+// ---------- villages tree
+fetch('/api/villages').then(r=>r.json()).then(d=>{V=d.villages;$('model').innerHTML=d.models.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');tree();});
+function tree(){const q=$('search').value.toLowerCase();const by={};
+ V.filter(v=>!q||(v.name+v.district+v.code).toLowerCase().includes(q)).forEach(v=>{(by[v.district]=by[v.district]||{A:[],B:[]})[v.group].push(v)});
+ $('tree').innerHTML=Object.keys(by).sort().map(d=>{const n=by[d].A.length+by[d].B.length;
+  return `<div class="dist"><div class="h" onclick="this.nextElementSibling.classList.toggle('hide')">${d} <small>(${n})</small></div><div class="${q?'':'hide'}">`+
+  ['A','B'].map(g=>`<div class="grp"><div class="gh" onclick="this.nextElementSibling.classList.toggle('hide')">Group ${g} ${g=='A'?'(5–7.5°)':'(7.5–10°)'} · ${by[d][g].length}</div><div>`+
+   by[d][g].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<div class="v ${cur&&cur.code==v.code?'sel':''}" onclick="pick('${v.code}')"><span>${v.res&&v.res.model?'<span class="ok" title="results ready">✓</span>':''}${v.name}<span class="c">${v.code}</span>${v.coastal.startsWith('inland')?'':' 🌊'}</span><small>${v.slope.toFixed(1)}°${v.labels?' ('+v.labels+')':''}</small></div>`).join('')+'</div></div>').join('')+'</div></div>'}).join('');}
+$('search').oninput=tree;
+// ---------- imagery
+fetch('/api/wayback').then(r=>r.json()).then(R=>{R=R.filter(x=>x.date>='2023-01-01').reverse();
+ const wb=R.map(x=>`<option value="wb:${x.id}">Esri Wayback ${x.date}</option>`).join('');
+ const s2=Object.entries(S2N).map(([k,t])=>`<option value="s2t:${k}">${t}</option>`).join('');
+ $('bsel').innerHTML=s2+wb; $('asel').innerHTML=s2+'<option value="esri">Esri latest (high-res)</option>'+wb;
+ $('bsel').value='s2t:2025'; $('asel').value='s2t:2026'; setImg();});
+const S2N={'2023':'Sentinel-2 Nov22–Mar23','2024':'Sentinel-2 Nov23–Mar24','2025':'Sentinel-2 Nov24–Mar25 (model BEFORE)','2026':'Sentinel-2 Nov25–Mar26 (model AFTER)'};
+function mk(v,pane,cb){if(v.startsWith('s2t:'))return fetch('/api/s2tiles/'+v.slice(4)).then(r=>r.json()).then(d=>cb(L.tileLayer(d.url,{pane,maxZoom:20}))).catch(()=>{$('job').textContent='Sentinel-2 tiles failed';cb(null)});
+ if(v=='esri')return cb(L.tileLayer(ESRI,{pane,maxZoom:20,maxNativeZoom:19}));
+ if(v.startsWith('wb:'))return cb(L.tileLayer(WB(v.slice(3)),{pane,maxZoom:20,maxNativeZoom:19}));
+ if(!cur)return cb(null);$('job').textContent='making Sentinel-2 picture…';
+ fetch(`/api/s2/${cur.code}/${v.slice(3)}`).then(r=>r.json()).then(d=>{$('job').textContent='';cb(L.imageOverlay(d.url,d.bounds,{pane}))}).catch(()=>{$('job').textContent='Sentinel-2 failed';cb(null)});}
+function setImg(){[beforeL,afterL].forEach(l=>l&&map.removeLayer(l));
+ mk($('bsel').value,'bp',l=>{beforeL=l;l&&l.addTo(map);clip()});mk($('asel').value,'ap',l=>{afterL=l;l&&l.addTo(map);clip()});dates();}
+// what date is each picture really from? (Esri often has NO new photo in 2025-26 -> both sides identical)
+let dT=null;map.on('moveend',()=>{clearTimeout(dT);dT=setTimeout(dates,700)});
+function dates(){const c=map.getCenter(),out={};let n=0;
+ const one=(side,v,tag,cb)=>{if(v.startsWith('s2t:')){out[side]=null;$(tag).textContent=side.toUpperCase()+' · '+S2N[v.slice(4)].replace(' (model BEFORE)','').replace(' (model AFTER)','');return cb();}
+  if(v.startsWith('s2:')){out[side]=null;$(tag).textContent=side.toUpperCase()+' · Sentinel-2';return cb();}
+  const rel=v=='esri'?'esri':v.slice(3);$(tag).textContent=side.toUpperCase()+' · Esri photo date …';
+  fetch(`/api/photodate?rel=${rel}&lon=${c.lng.toFixed(4)}&lat=${c.lat.toFixed(4)}`).then(r=>r.json()).then(d=>{out[side]=d.date;$(tag).textContent=`${side.toUpperCase()} · Esri photo taken ${d.date||'?'}`;cb();}).catch(cb);};
+ const done=()=>{if(++n<2)return;const w=$('imgwarn');
+  if(out.before&&out.after&&out.before==out.after){w.style.display='';w.textContent=`⚠ Same Esri photo on both sides (taken ${out.before}) – Esri has no newer high-res photo here. Use Sentinel-2 2025 vs 2026 to see the change.`;}
+  else if(out.after&&out.after<'2025-11-01'){w.style.display='';w.textContent=`⚠ The AFTER Esri photo is from ${out.after}, i.e. BEFORE the change period (Nov 2025–Mar 2026). It cannot show the new change.`;}
+  else w.style.display='none';};
+ one('before',$('bsel').value,'tagb',done);one('after',$('asel').value,'taga',done);}
+$('bsel').onchange=$('asel').onchange=setImg;$('mode').onchange=clip;
+document.querySelectorAll('button.st').forEach(b=>b.onclick=()=>{const s=$(b.dataset.s),i=s.selectedIndex+ +b.dataset.d;if(i>=0&&i<s.options.length){s.selectedIndex=i;setImg();}});
+document.querySelectorAll('.yr button').forEach(b=>b.onclick=()=>{const o=[...$('asel').options].filter(o=>o.text.includes('Wayback '+b.dataset.y));
+ $('asel').value='s2t:'+b.dataset.y;setImg();});
+function clip(){const ap=map.getPane('ap'),bp=map.getPane('bp'),m=$('mode').value;
+ ap.style.display=m=='before'?'none':'';bp.style.display=m=='after'?'none':'';
+ const show=m=='slider';$('divider').style.display=$('sl').style.display=$('tagb').style.display=$('taga').style.display=show?'':'none';
+ if(!show){ap.style.clip='';return}
+ const s=map.getSize(),nw=map.containerPointToLayerPoint([0,0]),se=map.containerPointToLayerPoint(s),x=s.x*$('sl').value/100;
+ ap.style.clip=`rect(${nw.y}px,${se.x}px,${se.y}px,${nw.x+x}px)`;$('divider').style.left=x+'px';}
+$('sl').oninput=clip;map.on('move zoom resize',clip);
+// ---------- layers (tick on/off at top-right)
+const boundG=L.layerGroup().addTo(map),newG=L.layerGroup().addTo(map),clearG=L.layerGroup().addTo(map),otherG=L.layerGroup().addTo(map),nlG=L.layerGroup();
+const NLC={'Very High':'#7a0177','High':'#c51b8a','Medium':'#f768a1','Low':'#fbb4b9','Very Low':'#feebe2'};
+L.control.layers(null,{'Village boundary':boundG,'<span style="color:#e6194b">■</span> New built (flagged)':newG,'<span style="color:#ff9800">■</span> Cleared (flagged)':clearG,
+ 'Other patches (unflagged / missed)':otherG,'🌙 Night-light ranking (all villages)':nlG},{collapsed:false,position:'bottomleft'}).addTo(map);
+let nlLoaded=false,nlLeg=null;
+map.on('overlayadd',e=>{if(e.layer!==nlG)return;if(!nlLoaded){nlLoaded=true;fetch('/api/villages_geo').then(r=>r.json()).then(g=>{
+ L.geoJSON(g,{pane:'pp',style:f=>{const v=V.find(x=>x.code==String(f.properties.code)),b=v&&v.ntl?v.ntl.score_bucket:null;return{color:'#333',weight:.6,fillColor:NLC[b]||'#ccc',fillOpacity:.6}},
+  onEachFeature:(f,l)=>{const v=V.find(x=>x.code==String(f.properties.code));if(!v)return;const n=v.ntl||{};
+   l.bindTooltip(`<b>${v.name}</b> ${v.code}<br>NL rank ${n.rank_score??'–'} / 1352 (${n.score_bucket??'–'})<br>CAGR ${n.cagr_23_26_pct??'–'}%`);l.on('click',()=>pick(v.code));}}).addTo(nlG);});}
+ nlLeg=L.control({position:'bottomright'});nlLeg.onAdd=()=>{const d=L.DomUtil.create('div','nlleg');d.innerHTML='<b>Night-light score (Kerala rank)</b><br>'+Object.entries(NLC).map(([k,c])=>`<i style="background:${c}"></i>${k}`).join('<br>');return d};nlLeg.addTo(map);});
+map.on('overlayremove',e=>{if(e.layer===nlG&&nlLeg){map.removeControl(nlLeg);nlLeg=null;}});
+const f2=(x,d=2)=>x==null?'–':(+x).toFixed(d);
+function info(v){const r=v.res||{},n=v.ntl||{};const ready=!!r.model;
+ $('vinfo').innerHTML=`<div style="font-size:12px;color:#555">Code <b>${v.code}</b> · ${v.district} · ${v.taluk||''} · Group ${v.group} · slope ${v.slope.toFixed(2)}°</div>
+ <h4>Change 2025 → 2026 ${ready?'('+r.model+')':''}</h4>`+(ready?`<table>
+ <tr><td>Total 300 m² grids in village</td><td>${(+r.total_grids).toLocaleString()}</td></tr>
+ <tr><td>Changed (flagged) patches</td><td>${r.flagged}</td></tr>
+ <tr><td style="color:#e6194b">■ New built</td><td class="big" style="color:#e6194b">${r.new_built}</td></tr>
+ <tr><td style="color:#ff9800">■ Cleared</td><td class="big" style="color:#ff9800">${r.cleared}</td></tr>
+ ${r.infill!=null?`<tr><td>…of which infill (Branch B)</td><td>${r.infill}</td></tr>`:''}
+ <tr><td>% growth = new built ÷ total grids</td><td>${f2(r.growth_pct,3)}%</td></tr></table>`:`<p style="color:#b35c00">Model not run on this village yet${v.group=='A'?' (Group A – Karan run in progress)':''}.</p>`)+
+ `<h4>🌙 Night lights (VIIRS, Jan–Feb avg)</h4><table>
+ <tr><td>2023 · 2024</td><td>${f2(n.ntl_2023)} · ${f2(n.ntl_2024)}</td></tr><tr><td>2025 · 2026</td><td>${f2(n.ntl_2025)} · ${f2(n.ntl_2026)}</td></tr>
+ <tr><td>CAGR 2023–26</td><td>${f2(n.cagr_23_26_pct)}%</td></tr><tr><td>Trend slope (% / yr)</td><td>${f2(n.trend_slope_score)}</td></tr>
+ <tr><td>Night-light built score</td><td>${f2(n.score,3)}</td></tr><tr><td>Night-light rank (of 1352)</td><td>${n.rank_score??'–'} · ${n.score_bucket??''}</td></tr></table>
+ <div style="font-size:11px;color:#777">NL source: ${n.ntl_source||'–'}</div>`;}
+// ---------- village pick + model
+function pick(code){cur=V.find(v=>v.code==code);tree();$('vname').textContent=`${cur.name} (${cur.district}) · Group ${cur.group} · ${cur.slope.toFixed(1)}°`;
+ fetch('/api/outline/'+code).then(r=>r.json()).then(g=>{boundG.clearLayers();outline=L.geoJSON(g,{pane:'pp',style:{color:'#ffeb3b',weight:3,fill:false,dashArray:'6 4'}}).addTo(boundG);map.fitBounds(outline.getBounds());});
+ if($('bsel').value.startsWith('s2:')||$('asel').value.startsWith('s2:'))setImg();
+ $('info').querySelector('h3').textContent=cur.name+' ('+cur.code+')';info(cur);P=[];pi=-1;rlist();[newG,clearG,otherG].forEach(g=>g.clearLayers());
+ $('model').value=cur.group=='B'?'v3':'karan';
+ fetch('/api/status/'+code).then(r=>r.json()).then(s=>{$('job').textContent=(s.v3?'my model: ready ':'my model: not run yet ')+(s.karan?'· Karan: ready':'· Karan: not run yet');if((cur.group=='B'&&s.v3)||(cur.group=='A'&&s.karan))load();});}
+$('runbtn').onclick=()=>{if(!cur){$('job').textContent='Pick a village first';return};
+ fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:cur.code,model:$('model').value})}).then(r=>r.json()).then(d=>{
+  if(!d.started.length)return load();$('job').textContent='running '+d.started.join(' + ')+' (needs Earth Engine, ~5–15 min)…';
+  clearInterval(poll);poll=setInterval(()=>fetch('/api/status/'+cur.code).then(r=>r.json()).then(s=>{
+   const j=Object.entries(s.jobs).filter(([k,v])=>v).map(([k,v])=>`${k}: ${v.step}`).join(' · ');$('job').textContent=j;
+   const err=Object.values(s.jobs).find(v=>v&&v.state=='error');if(err){clearInterval(poll);$('job').textContent='ERROR: '+err.step;}
+   if(Object.values(s.jobs).every(v=>!v||v.state!='running')&&!err){clearInterval(poll);load();}}),5000);});};
+$('showall').onchange=()=>cur&&load();
+const COL={new_built:'#e6194b',barren_to_built:'#9b30ff',cleared:'#ff9800'};
+function style(p){if(p.src=='missed')return{};const real=['new_built','barren_to_built','cleared','shifted'].includes(p.label);
+ const c=p.label?(real?'#33cc33':p.label=='no_change'?'#999':'#fff'):(COL[p.pred_type]||'#e6194b');
+ return{color:c,weight:p.flag?3:1.5,dashArray:p.flag?null:'3 3',fillOpacity:p.label?0.25:0,fillColor:c};}
+function load(){fetch(`/api/result/${cur.code}/${$('model').value}?all=${$('showall').checked?1:0}`).then(r=>r.json()).then(d=>{
+ if(d.error)return $('job').textContent=d.error=='not_tuned'?'Press "Results & Retrain" → Retrain first':'Not run yet – press Run';
+ [newG,clearG,otherG].forEach(g=>g.clearLayers());P=d.features;
+ P.forEach(f=>{const p=f.properties,g=!p.flag||p.src=='missed'?otherG:p.pred_type=='cleared'?clearG:newG;
+  const l=L.geoJSON(f,{pane:'pp',style:()=>style(p),pointToLayer:(ff,ll)=>L.circleMarker(ll,{radius:7,color:'#ff0',weight:3,pane:'pp'})});
+  l.on('click',()=>sel(P.indexOf(f)));f.layer=l;l.addTo(g);});
+ P.sort((a,b)=>(b.properties.score??1)-(a.properties.score??1));const n=P.filter(f=>f.properties.flag).length;
+ const nb=P.filter(f=>f.properties.flag&&f.properties.pred_type!='cleared'&&f.properties.src!='missed').length;
+ $('job').textContent=`${n} flagged: ${nb} new built · ${n-nb} cleared${$('showall').checked?' · '+(P.length-n)+' unflagged shown dashed':''}`;rlist();});}
+function rlist(){$('plist').innerHTML=P.map((f,i)=>{const p=f.properties;const c=style(p).color||'#ff0';
+ return `<div class="p ${i==pi?'cur':''}" style="border-left-color:${c}" onclick="sel(${i})">#${i+1} ${p.src=='missed'?'MISSED change (you)':p.pid} ${p.flag?'':'<small>(not flagged)</small>'}<br><small>score ${p.score??'–'} · model guess: ${p.pred_type||'–'}${p.branch?' · '+p.branch:''}${p.area_m2?' · '+p.area_m2+' m²':''}</small>${p.label?`<br><b>you: ${p.label}</b>`:''}</div>`}).join('');}
+function sel(i){if(i<0||i>=P.length)return;pi=i;const f=P[i],p=f.properties;
+ if(f.geometry.type=='Point')map.setView([f.geometry.coordinates[1],f.geometry.coordinates[0]],19);else map.fitBounds(f.layer.getBounds(),{maxZoom:($('asel').value.startsWith('s2t')?17:19),padding:[120,120]});
+ $('curp').textContent=`Patch #${i+1} of ${P.length}`;$('curinfo').innerHTML=`${p.pid} · ${p.src} · score ${p.score??'–'} · model says: <b>${p.flag?'CHANGE':'no change'}</b> (${p.pred_type||'–'})${p.label?'<br>your label: <b>'+p.label+'</b>':''}`;
+ rlist();const el=$('plist').children[i];el&&el.scrollIntoView({block:'nearest'});}
+function label(l){if(pi<0)return;const f=P[pi],p=f.properties;if(p.src=='missed')return;const c=f.layer.getBounds().getCenter();
+ fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:cur.code,village:cur.name,src:p.src,pid:p.pid,lon:c.lng.toFixed(6),lat:c.lat.toFixed(6),label:l,note:$('note').value,score:p.score??'',pred_type:p.pred_type||''})})
+ .then(()=>{p.label=l;f.layer.setStyle(style(p));$('note').value='';cur.labels++;sel(pi+1);});}
+document.querySelectorAll('#lab button[data-l]').forEach(b=>b.onclick=()=>label(b.dataset.l));
+$('missbtn').onclick=()=>{if(!cur)return;missMode=true;map.getContainer().style.cursor='crosshair';$('job').textContent='Click on the map where a change was MISSED';};
+map.on('click',e=>{if(!missMode)return;missMode=false;map.getContainer().style.cursor='';
+ const pid='M'+cur.code+'-'+Date.now();fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:cur.code,village:cur.name,src:$('model').value.startsWith('karan')?'karan':'v3',pid,lon:e.latlng.lng.toFixed(6),lat:e.latlng.lat.toFixed(6),label:'missed',note:$('note').value})})
+ .then(()=>{L.circleMarker(e.latlng,{radius:7,color:'#ff0',weight:3,pane:'pp'}).addTo(map);$('job').textContent='Missed change saved – checking why…';
+  return fetch(`/api/why/${cur.code}?lon=${e.latlng.lng}&lat=${e.latlng.lat}`)}).then(r=>r.json()).then(w=>{$('curinfo').innerHTML='<b style="color:#b00">Why missed:</b> '+w.text;$('job').textContent='Missed change saved';});});
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='range'&&e.target.type!='checkbox')return;
+ const k=e.key.toLowerCase();if(k=='n'||k=='arrowright')sel(pi+1);else if(k=='p'||k=='arrowleft')sel(pi-1);
+ else if('123456'.includes(k)&&k.length==1)label(['new_built','barren_to_built','cleared','no_change','unsure','shifted'][+k-1]);else if(k=='m')$('missbtn').click();});
+// ---------- stats + retrain
+$('statsbtn').onclick=()=>fetch('/api/stats').then(r=>r.json()).then(showStats);
+function tbl(o){return `<table><tr><th>Group</th><th>Model</th><th>labelled</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th></tr>`+
+ Object.entries(o).flatMap(([g,x])=>Object.entries(x.models).map(([m,r])=>`<tr><td>${g}</td><td>${m=='v3'?'My model':'Karan'}</td><td>${r.labelled}</td><td>${r.TP}</td><td>${r.FP}</td><td>${r.FN}</td><td>${r.P}%</td><td>${r.R}%</td></tr>`)).join('')+'</table>';}
+function showStats(s){const e=s.earlier_checks;let h=`<h2>Results</h2><p><b>Earlier photo checks (Claude), villages the model never trained on:</b><br>
+ Group A (5–7.5°): Precision ${e.A.P}% · Recall ${e.A.R}% &nbsp; | &nbsp; Group B (7.5–10°): Precision ${e.B.P}% · Recall ${e.B.R}%<br>→ My model currently works <b>better in Group B</b>.</p>
+ <h3>From YOUR labels on this platform (${s.total} labels)</h3>${tbl(s.your_labels)}
+ <p style="font-size:12px;color:#555">Precision = of patches the model called change, how many you marked real. Recall = of all real changes you found (incl. MISSED points), how many the model caught.</p>
+ <button class="pri" id="rt">🔁 Retrain / tune my model with all labels</button> <span id="rts"></span><div id="rr"></div>`;
+ $('mbody').innerHTML=h;$('modal').style.display='flex';if(s.last_retrain)rrep(s.last_retrain);
+ $('rt').onclick=()=>{$('rts').textContent='training…';fetch('/api/retrain',{method:'POST'}).then(r=>r.json()).then(d=>{$('rts').textContent=d.error||'done – choose "tuned on my labels" in the Model list';if(!d.error)rrep(d);});};}
+function rrep(d){if(!d.report)return;$('rr').innerHTML=`<h3>Last retrain (trained on ${d.trained_on.total} patches: ${d.trained_on.yours} yours, ${d.trained_on.claude} Claude)</h3>
+ <table><tr><th>Group</th><th></th><th>Precision</th><th>Recall</th><th>F1</th></tr>`+Object.entries(d.report).flatMap(([g,r])=>[
+ ['My model (0.41)',r.my_model_v3],[`My model, best cut-off ${r.v3_best_cutoff.cut}`,r.v3_best_cutoff],[`Tuned (cut-off ${r.tuned_cutoff})`,r.tuned]].map(([n,x])=>`<tr><td>${g}</td><td>${n}</td><td>${x.P}%</td><td>${x.R}%</td><td>${x.F1}</td></tr>`)).join('')+
+ `</table><h3>What to change</h3><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul><p style="font-size:12px">Most important features: ${d.top_features.map(f=>f[0]+' ('+f[1]+')').join(', ')}</p>`;}
+</script></body></html>
