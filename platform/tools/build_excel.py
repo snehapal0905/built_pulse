@@ -34,7 +34,7 @@ def header(ws, cols, fills=None):
 # ----------------------------------------------------------------- main sheet
 wb = Workbook(); ws = wb.active; ws.title = 'All villages'
 cols = [('State', 9), ('District', 14), ('Sub-district', 16), ('Village name', 24), ('Village code', 10), ('Slope (°)', 8),
-        ('Terrain', 9), ('Model used', 34), ('Total no. of 300 m × 300 m grids (whole village)', 13),
+        ('Terrain', 9), ('Model used', 34), ('Total no. of 300 m² grids (whole village)', 13),
         ('No. of flagged patches – new built', 12), ('No. of flagged patches – cleared', 12),
         ('Model score of predicted new built (average)', 13), ('Model score of predicted new built (highest)', 13),
         ('Night lights 2023', 10), ('Night lights 2024', 10), ('Night lights 2025', 10), ('Night lights 2026', 10),
@@ -46,7 +46,7 @@ ws.cell(row=1, column=12).comment = Comment("Average of the model's score over t
     "Random Forest ensemble v3: ensemble score 0-1, flagged at >= 0.41. Logistic regression: logistic score 0-1, flagged at >= 0.5; "
     "infill (Branch B) patches have no score and are left out of this average.", 'Sneha')
 ws.cell(row=1, column=21).comment = Comment('Rank of the night-lights built score among all 1,352 villages in the night-lights file (1 = highest).', 'Sneha')
-ws.cell(row=1, column=22).comment = Comment('Formula: flagged new-built patches ÷ total 300 m × 300 m grids of the village.', 'Sneha')
+ws.cell(row=1, column=22).comment = Comment('Formula: flagged new-built patches ÷ total 300 m² grids of the village.', 'Sneha')
 
 RUN = X[~X.coastal5]
 def blank(r):   # why a village has no new-built score
@@ -64,14 +64,14 @@ for i, r in enumerate(RUN.itertuples(), 2):
     for j in (12, 13, 20): ws.cell(row=i, column=j).number_format = '0.000'
     for j in (14, 15, 16, 17, 19): ws.cell(row=i, column=j).number_format = '0.0000'
     ws.cell(row=i, column=18).number_format = '0.00'
-    ws.cell(row=i, column=22).number_format = '0.00%'
+    ws.cell(row=i, column=22).number_format = '0.000%'
 last = len(RUN) + 1
 ws.auto_filter.ref = f'A1:{get_column_letter(len(cols))}{last}'
 
 # ----------------------------------------------------------------- summary sheet (formulas on the main sheet)
 sm = wb.create_sheet('Summary', 0)
 sm['A1'] = 'Kerala – new construction results (Nov 2024–Mar 2025 vs Nov 2025–Mar 2026)'; sm['A1'].font = Font(name=F, bold=True, size=13)
-hdr = ['Terrain', 'Slope', 'Model used', 'Villages run', 'Total 300 m × 300 m grids', 'Flagged new built', 'Flagged cleared', '% growth (new built ÷ grids)', 'Coastal villages not run (<5 km of sea)']
+hdr = ['Terrain', 'Slope', 'Model used', 'Villages run', 'Total 300 m² grids', 'Flagged new built', 'Flagged cleared', '% growth (new built ÷ grids)', 'Coastal villages not run (<5 km of sea)']
 for j, h in enumerate(hdr, 1):
     c = sm.cell(row=3, column=j, value=h); c.font = HFONT; c.fill = HFILL; c.border = BOX; c.alignment = Alignment(wrap_text=True, horizontal='center', vertical='center')
 sm.row_dimensions[3].height = 45
@@ -88,7 +88,7 @@ for j, v in enumerate(row, 1):
     c = sm.cell(row=7, column=j, value=v); c.font = BOLD; c.border = BOX
 for k in range(4, 8):
     for j in (4, 5, 6, 7, 9): sm.cell(row=k, column=j).number_format = '#,##0'
-    sm.cell(row=k, column=8).number_format = '0.00%'
+    sm.cell(row=k, column=8).number_format = '0.000%'
 for j, w in enumerate([10, 11, 36, 10, 14, 12, 12, 14, 16], 1): sm.column_dimensions[get_column_letter(j)].width = w
 
 notes = ['How to read this file',
@@ -96,7 +96,7 @@ notes = ['How to read this file',
  '• Sheet "Coastal – not run": villages within 5 km of the sea, skipped as decided.',
  '• Terrain: Rolling = slope 5–10°, Hilly = ≥ 10° (mean village slope, Copernicus DEM). Plain (< 5°) villages were not part of this run.',
  "• Model used: Rolling 5–7.5° → Logistic regression (flagged at score ≥ 0.5, plus infill rule). Rolling 7.5–10° and Hilly → Random Forest ensemble v3 (flagged at ≥ 0.41).",
- '• Total grids = village area ÷ (300 m × 300 m = 90,000 m²).  % growth = flagged new-built patches ÷ total grids (formula in the sheet).',
+ '• Total grids = village area ÷ 300 m².  % growth = flagged new-built patches ÷ total grids (formula in the sheet).',
  '• Model score of new built = average (and highest) model score of the flagged new-built patches. Logistic regression infill patches have no score, so they are counted but not in the average.',
  '• Night lights = VIIRS monthly avg radiance, mean over village, Jan+Feb of each year. CAGR, slope, built score and ranking come from the night-lights file '
  '(Kerala_NTL_Yearly_v2_2023_2026.xlsx); for villages not in that file they were computed the same way and ranked against its 1,352 villages.',

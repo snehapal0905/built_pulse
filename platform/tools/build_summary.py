@@ -1,6 +1,6 @@
 """Per village result summary for the platform -> data/village_results.csv
 Group B -> Random Forest ensemble v3 (v3, cut-off 0.41); Group A -> Logistic regression (Branch A score>=0.5 + Branch B infill).
-total_grids = village area / (300 m x 300 m = 90,000 m2) ; growth_pct = new-built patches / total_grids x 100 (as asked)."""
+total_grids = village area / 300 m2 ; growth_pct = new-built patches / total_grids x 100 (as asked)."""
 import sys, os, json, glob, pandas as pd, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(sys.path[0])
 import app
@@ -42,7 +42,7 @@ app.find_v3 = lambda c: IV.get(c); app.find_karan = lambda c: IK.get(c)
 ZERO = set(open('data/zero_candidates.txt').read().split()) if os.path.exists('data/zero_candidates.txt') else set()
 rows = []
 for v in V.itertuples():
-    tg = max(1, int(round(area[v.code] / 90000))); r = dict(code=v.code, total_grids=tg, area_ha=round(area[v.code] / 1e4, 1))
+    tg = int(round(area[v.code] / 300)); r = dict(code=v.code, total_grids=tg, area_ha=round(area[v.code] / 1e4, 1))
     model = 'v3' if v.group in ('B', 'H') else 'karan'
     if model == 'v3' and v.code in IV:
         F, G = app.load_v3(v.code); f = F[F.flag == 1]
