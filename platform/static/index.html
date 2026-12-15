@@ -152,7 +152,7 @@ const f2=(x,d=2)=>x==null?'–':(+x).toFixed(d);
 function info(v){const r=v.res||{},n=v.ntl||{};const ready=!!r.model;
  $('vinfo').innerHTML=`<div style="font-size:12px;color:#555">Code <b>${v.code}</b> · ${v.district} · ${v.taluk||''} · ${GN[v.group]} · slope ${v.slope.toFixed(2)}° · ${v.coastal.replace('inland (>10 km)','inland, >10 km from sea')}</div>
  <h4>Change 2025 → 2026 ${ready?'('+r.model+')':''}</h4>`+(ready?`<table>
- <tr><td>Total 300 m² grids in village</td><td>${(+r.total_grids).toLocaleString()}</td></tr>
+ <tr><td>Total 300 m × 300 m grids in village</td><td>${(+r.total_grids).toLocaleString()}</td></tr>
  <tr><td>Changed (flagged) patches</td><td>${r.flagged}</td></tr>
  <tr><td style="color:#e6194b">■ New built</td><td class="big" style="color:#e6194b">${r.new_built}</td></tr>
  <tr><td style="color:#ff9800">■ Cleared</td><td class="big" style="color:#ff9800">${r.cleared}</td></tr>
