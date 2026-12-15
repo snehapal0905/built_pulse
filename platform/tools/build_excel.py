@@ -12,7 +12,7 @@ R = pd.read_csv('data/village_results.csv', dtype={'code': str})
 N = pd.read_csv('data/ntl.csv', dtype={'code': str})
 X = V.merge(R, on='code', how='left').merge(N.drop(columns=['VILLAGE_NAME', 'MASTER_ID']), on='code', how='left')
 X['coastal5'] = X.coastal_class.str.contains('coastline|near coast', na=False)
-TERRAIN = {'A': 'Plain', 'B': 'Rolling', 'H': 'Hilly'}
+TERRAIN = {'A': 'Rolling', 'B': 'Rolling', 'H': 'Hilly'}
 MODEL = {'v3': 'Random Forest ensemble v3', 'karan': 'Logistic regression'}
 X['terrain'] = X.group.map(TERRAIN)
 X['model_used'] = X.group.map(lambda g: MODEL['karan'] if g == 'A' else MODEL['v3'])
@@ -74,10 +74,10 @@ for j, h in enumerate(hdr, 1):
     c = sm.cell(row=3, column=j, value=h); c.font = HFONT; c.fill = HFILL; c.border = BOX; c.alignment = Alignment(wrap_text=True, horizontal='center', vertical='center')
 sm.row_dimensions[3].height = 45
 A = "'All villages'!"
-spec = [('Plain', '5 – 7.5°', MODEL['karan'], 'A'), ('Rolling', '7.5 – 10°', MODEL['v3'], 'B'), ('Hilly', '≥ 10°', MODEL['v3'], 'H')]
+spec = [('Rolling', '5 – 7.5°', MODEL['karan'], 'A'), ('Rolling', '7.5 – 10°', MODEL['v3'], 'B'), ('Hilly', '≥ 10°', MODEL['v3'], 'H')]
 for k, (t, sl, m, g) in enumerate(spec, 4):
-    row = [t, sl, m, f'=COUNTIF({A}$G$2:$G${last},A{k})', f'=SUMIF({A}$G$2:$G${last},A{k},{A}$I$2:$I${last})',
-           f'=SUMIF({A}$G$2:$G${last},A{k},{A}$J$2:$J${last})', f'=SUMIF({A}$G$2:$G${last},A{k},{A}$K$2:$K${last})',
+    row = [t, sl, m, f'=COUNTIFS({A}$G$2:$G${last},A{k},{A}$H$2:$H${last},C{k})', f'=SUMIFS({A}$I$2:$I${last},{A}$G$2:$G${last},A{k},{A}$H$2:$H${last},C{k})',
+           f'=SUMIFS({A}$J$2:$J${last},{A}$G$2:$G${last},A{k},{A}$H$2:$H${last},C{k})', f'=SUMIFS({A}$K$2:$K${last},{A}$G$2:$G${last},A{k},{A}$H$2:$H${last},C{k})',
            f'=IF(E{k}>0,F{k}/E{k},0)', int((X.coastal5 & (X.group == g)).sum())]
     for j, v in enumerate(row, 1):
         c = sm.cell(row=k, column=j, value=v); c.font = BODY; c.border = BOX
@@ -92,8 +92,8 @@ for j, w in enumerate([10, 11, 36, 10, 14, 12, 12, 14, 16], 1): sm.column_dimens
 notes = ['How to read this file',
  '• Sheet "All villages": one row per village/town that was run (coastal villages left out). Columns are in the order asked.',
  '• Sheet "Coastal – not run": villages within 5 km of the sea, skipped as decided.',
- '• Terrain: Plain = slope 5–7.5°, Rolling = 7.5–10°, Hilly = ≥ 10° (mean village slope, Copernicus DEM).',
- "• Model used: Plain → Karan's model (logistic regression, flagged at score ≥ 0.5, plus infill rule). Rolling and Hilly → my model v3 (Random Forest ensemble, flagged at ≥ 0.41).",
+ '• Terrain: Rolling = slope 5–10°, Hilly = ≥ 10° (mean village slope, Copernicus DEM). Plain (< 5°) villages were not part of this run.',
+ "• Model used: Rolling 5–7.5° → Logistic regression (Karan's model, flagged at score ≥ 0.5, plus infill rule). Rolling 7.5–10° and Hilly → Random Forest ensemble v3 (my model, flagged at ≥ 0.41).",
  '• Total grids = village area ÷ 300 m².  % growth = flagged new-built patches ÷ total grids (formula in the sheet).',
  '• Model score of new built = average (and highest) model score of the flagged new-built patches. Karan infill patches have no score, so they are counted but not in the average.',
  '• Night lights = VIIRS monthly avg radiance, mean over village, Jan+Feb of each year. CAGR, slope, built score and ranking come from the night-lights file '
