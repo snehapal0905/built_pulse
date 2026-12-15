@@ -13,7 +13,7 @@ N = pd.read_csv('data/ntl.csv', dtype={'code': str})
 X = V.merge(R, on='code', how='left').merge(N.drop(columns=['VILLAGE_NAME', 'MASTER_ID']), on='code', how='left')
 X['coastal5'] = X.coastal_class.str.contains('coastline|near coast', na=False)
 TERRAIN = {'A': 'Plain', 'B': 'Rolling', 'H': 'Hilly'}
-MODEL = {'v3': 'Random Forest ensemble (my model, v3)', 'karan': "Logistic regression (Karan's model)"}
+MODEL = {'v3': 'Random Forest ensemble v3', 'karan': 'Logistic regression'}
 X['terrain'] = X.group.map(TERRAIN)
 X['model_used'] = X.group.map(lambda g: MODEL['karan'] if g == 'A' else MODEL['v3'])
 X = X.sort_values(['district', 'taluk', 'name']).reset_index(drop=True)
