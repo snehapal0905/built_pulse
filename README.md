@@ -26,7 +26,7 @@ sh pipeline/run_batch.sh     <batch_dir> <codes...>   # older: downloads tiles, 
 ```
 cd platform && python app.py      # http://127.0.0.1:5050
 ```
-Click a village: boundary, flagged **new built** (red) and **cleared** (orange) patches, total 300 m x 300 m grids, growth % (new built / total grids), night lights 2023–2026, CAGR, trend slope, NL score and rank.
+Click a village: boundary, flagged **new built** (red) and **cleared** (orange) patches, total 300 m2 grids, growth % (new built / total grids), night lights 2023–2026, CAGR, trend slope, NL score and rank.
 Imagery: Sentinel-2 Nov–Mar seasons 2023–2026 (live GEE tiles, default before = 2025, after = 2026) and Esri Wayback; the Esri capture date is shown and a warning appears when both sides are the same photo.
 
 ## Night lights
