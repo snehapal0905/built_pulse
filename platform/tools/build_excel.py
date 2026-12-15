@@ -49,10 +49,12 @@ ws.cell(row=1, column=21).comment = Comment('Rank of the night-lights built scor
 ws.cell(row=1, column=22).comment = Comment('Formula: flagged new-built patches ÷ total 300 m² grids of the village.', 'Sneha')
 
 RUN = X[~X.coastal5]
+def blank(r):   # why a village has no new-built score
+    return 'No new built flagged' if int(r.new_built) == 0 else 'Infill only (no score)'
 for i, r in enumerate(RUN.itertuples(), 2):
     vals = ['Kerala', r.district, r.taluk, r.name, int(r.code), round(r.slope, 2), r.terrain, r.model_used,
             int(r.total_grids), int(r.new_built), int(r.cleared),
-            None if pd.isna(r.nb_score_mean) else r.nb_score_mean, None if pd.isna(r.nb_score_max) else r.nb_score_max,
+            blank(r) if pd.isna(r.nb_score_mean) else r.nb_score_mean, blank(r) if pd.isna(r.nb_score_max) else r.nb_score_max,
             r.ntl_2023, r.ntl_2024, r.ntl_2025, r.ntl_2026, r.cagr_23_26_pct, r.trend_slope_score, r.score, int(r.rank_score),
             f'=IF(I{i}>0,J{i}/I{i},0)']
     for j, v in enumerate(vals, 1):
