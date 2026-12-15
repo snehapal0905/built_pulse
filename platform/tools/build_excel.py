@@ -50,7 +50,7 @@ ws.cell(row=1, column=22).comment = Comment('Formula: flagged new-built patches 
 
 RUN = X[~X.coastal5]
 def blank(r):   # why a village has no new-built score
-    return 'No new built flagged' if int(r.new_built) == 0 else 'Infill only (no score)'
+    return None   # left blank as asked (no new built, or infill-only patches which have no score)
 for i, r in enumerate(RUN.itertuples(), 2):
     vals = ['Kerala', r.district, r.taluk, r.name, int(r.code), round(r.slope, 2), r.terrain, r.model_used,
             int(r.total_grids), int(r.new_built), int(r.cleared),
