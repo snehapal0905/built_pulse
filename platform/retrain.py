@@ -1,5 +1,5 @@
-"""Learn from labels: tune my model (v3) per slope group, learn change type, report per-group accuracy.
-Training data = your platform labels (weight 3) + earlier Claude photo checks (batch 1, batch 2, Karan villages; weight 1)."""
+"""Learn from labels: tune Random Forest ensemble v3 per slope group, learn change type, report per-group accuracy.
+Training data = your platform labels (weight 3) + earlier Claude photo checks (batch 1, batch 2, Logistic regression test villages; weight 1)."""
 import os, glob, json, joblib, numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
@@ -37,7 +37,7 @@ def labels():
             L = pd.read_csv(p); L = L[L.label.isin(['N', 'C', 'O'])]
             out.append(pd.DataFrame(dict(id=L.id, y=L.label.isin(['N', 'C']).astype(int),
                                          type=L.label.map({'N': 'new_built', 'C': 'cleared', 'O': 'no_change'}), w=1.0, who='claude')))
-    p = f'{K}/slope8cmp/lab/labels_sites.csv'     # 8-10 deg comparison test: site labels -> each of my model's patches in the site
+    p = f'{K}/slope8cmp/lab/labels_sites.csv'     # 8-10 deg comparison test: site labels -> each of Random Forest ensemble v3's patches in the site
     if os.path.exists(p):
         S = pd.read_csv(p); S = S[S.label.isin(['N', 'C', 'O']) & S.ours_ids.notna()]
         S = S.assign(id=S.ours_ids.str.split(';')).explode('id')
@@ -89,11 +89,11 @@ def advice(report, L, oof, thr):
     tips = []
     for grp, r in report.items():
         a, t, b = r['my_model_v3'], r['tuned'], r['v3_best_cutoff']
-        tips.append(f"Group {grp}: my model now P{a['P']} R{a['R']} (F1 {a['F1']}). Best simple cut-off {b['cut']} gives P{b['P']} R{b['R']}. "
+        tips.append(f"Group {grp}: Random Forest ensemble v3 now P{a['P']} R{a['R']} (F1 {a['F1']}). Best simple cut-off {b['cut']} gives P{b['P']} R{b['R']}. "
                     f"Tuned model (cut-off {r['tuned_cutoff']}) gives P{t['P']} R{t['R']} (F1 {t['F1']}, tested on villages it did not see).")
         if t['F1'] >= a['F1'] + 3: tips.append(f"  -> Group {grp}: use the tuned model, it is clearly better here.")
-        elif b['F1'] >= a['F1'] + 3: tips.append(f"  -> Group {grp}: keep my model but change cut-off 0.41 -> {b['cut']}.")
-        else: tips.append(f"  -> Group {grp}: my model is already about as good as it gets with these features; more labels needed.")
+        elif b['F1'] >= a['F1'] + 3: tips.append(f"  -> Group {grp}: keep Random Forest ensemble v3 but change cut-off 0.41 -> {b['cut']}.")
+        else: tips.append(f"  -> Group {grp}: Random Forest ensemble v3 is already about as good as it gets with these features; more labels needed.")
     fn = L[(L.y == 1) & (L.score < 0.41)]; tp = L[(L.y == 1) & (L.score >= 0.41)]
     if len(fn) > 10:
         tips.append(f"Missed changes (FN, {len(fn)}): radar change d_vv {fn.d_vv.median():.2f} vs {tp.d_vv.median():.2f} for caught ones, "

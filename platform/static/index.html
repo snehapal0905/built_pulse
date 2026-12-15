@@ -39,7 +39,7 @@ table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-
 </style></head><body>
 <div id="side"><h2>Kerala Change Platform</h2>
 <input id="search" placeholder="Search village / district...">
-<div style="padding:0 10px 6px;font-size:12px;color:#555">Group A = 5–7.5° (Karan's model) · Group B = 7.5–10° and Hilly = ≥10° (my model) · <span style="color:#1a8f3a;font-weight:700">✓</span> = results ready · 🌊 = coastal (&lt;5 km from sea, skipped) · (n) = your labels</div>
+<div style="padding:0 10px 6px;font-size:12px;color:#555">Group A = 5–7.5° (Logistic regression) · Group B = 7.5–10° and Hilly = ≥10° (Random Forest ensemble v3) · <span style="color:#1a8f3a;font-weight:700">✓</span> = results ready · 🌊 = coastal (&lt;5 km from sea, skipped) · (n) = your labels</div>
 <div id="tree"></div></div>
 <div id="mapwrap"><div id="map"></div>
 <div id="top">
@@ -171,7 +171,7 @@ function pick(code){cur=V.find(v=>v.code==code);
  if($('bsel').value.startsWith('s2:')||$('asel').value.startsWith('s2:'))setImg();
  $('info').querySelector('h3').textContent=cur.name+' ('+cur.code+')';info(cur);P=[];pi=-1;rlist();[newG,clearG,otherG].forEach(g=>g.clearLayers());
  $('model').value=cur.group=='A'?'karan':'v3';
- fetch('/api/status/'+code).then(r=>r.json()).then(s=>{$('job').textContent=(s.v3?'my model: ready ':'my model: not run yet ')+(s.karan?'· Karan: ready':'· Karan: not run yet');if((cur.group!='A'&&s.v3)||(cur.group=='A'&&s.karan))load();});}
+ fetch('/api/status/'+code).then(r=>r.json()).then(s=>{$('job').textContent=(s.v3?'Random Forest ensemble v3: ready ':'Random Forest ensemble v3: not run yet ')+(s.karan?'· Logistic regression: ready':'· Logistic regression: not run yet');if((cur.group!='A'&&s.v3)||(cur.group=='A'&&s.karan))load();});}
 $('runbtn').onclick=()=>{if(!cur){$('job').textContent='Pick a village first';return};
  fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:cur.code,model:$('model').value})}).then(r=>r.json()).then(d=>{
   if(!d.started.length)return load();$('job').textContent='running '+d.started.join(' + ')+' (needs Earth Engine, ~5–15 min)…';
@@ -217,16 +217,16 @@ document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.t
 // ---------- stats + retrain
 $('statsbtn').onclick=()=>fetch('/api/stats').then(r=>r.json()).then(showStats);
 function tbl(o){return `<table><tr><th>Group</th><th>Model</th><th>labelled</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th></tr>`+
- Object.entries(o).flatMap(([g,x])=>Object.entries(x.models).map(([m,r])=>`<tr><td>${g}</td><td>${m=='v3'?'My model':'Karan'}</td><td>${r.labelled}</td><td>${r.TP}</td><td>${r.FP}</td><td>${r.FN}</td><td>${r.P}%</td><td>${r.R}%</td></tr>`)).join('')+'</table>';}
+ Object.entries(o).flatMap(([g,x])=>Object.entries(x.models).map(([m,r])=>`<tr><td>${g}</td><td>${m=='v3'?'Random Forest ensemble v3':'Logistic regression'}</td><td>${r.labelled}</td><td>${r.TP}</td><td>${r.FP}</td><td>${r.FN}</td><td>${r.P}%</td><td>${r.R}%</td></tr>`)).join('')+'</table>';}
 function showStats(s){const e=s.earlier_checks;let h=`<h2>Results</h2><p><b>Earlier photo checks (Claude), villages the model never trained on:</b><br>
- Group A (5–7.5°): Precision ${e.A.P}% · Recall ${e.A.R}% &nbsp; | &nbsp; Group B (7.5–10°): Precision ${e.B.P}% · Recall ${e.B.R}%<br>→ My model currently works <b>better in Group B</b>.</p>
+ Group A (5–7.5°): Precision ${e.A.P}% · Recall ${e.A.R}% &nbsp; | &nbsp; Group B (7.5–10°): Precision ${e.B.P}% · Recall ${e.B.R}%<br>→ Random Forest ensemble v3 currently works <b>better in Group B</b>.</p>
  <h3>From YOUR labels on this platform (${s.total} labels)</h3>${tbl(s.your_labels)}
  <p style="font-size:12px;color:#555">Precision = of patches the model called change, how many you marked real. Recall = of all real changes you found (incl. MISSED points), how many the model caught.</p>
- <button class="pri" id="rt">🔁 Retrain / tune my model with all labels</button> <span id="rts"></span><div id="rr"></div>`;
+ <button class="pri" id="rt">🔁 Retrain / tune Random Forest ensemble v3 with all labels</button> <span id="rts"></span><div id="rr"></div>`;
  $('mbody').innerHTML=h;$('modal').style.display='flex';if(s.last_retrain)rrep(s.last_retrain);
  $('rt').onclick=()=>{$('rts').textContent='training…';fetch('/api/retrain',{method:'POST'}).then(r=>r.json()).then(d=>{$('rts').textContent=d.error||'done – choose "tuned on my labels" in the Model list';if(!d.error)rrep(d);});};}
 function rrep(d){if(!d.report)return;$('rr').innerHTML=`<h3>Last retrain (trained on ${d.trained_on.total} patches: ${d.trained_on.yours} yours, ${d.trained_on.claude} Claude)</h3>
  <table><tr><th>Group</th><th></th><th>Precision</th><th>Recall</th><th>F1</th></tr>`+Object.entries(d.report).flatMap(([g,r])=>[
- ['My model (0.41)',r.my_model_v3],[`My model, best cut-off ${r.v3_best_cutoff.cut}`,r.v3_best_cutoff],[`Tuned (cut-off ${r.tuned_cutoff})`,r.tuned]].map(([n,x])=>`<tr><td>${g}</td><td>${n}</td><td>${x.P}%</td><td>${x.R}%</td><td>${x.F1}</td></tr>`)).join('')+
+ ['Random Forest ensemble v3 (0.41)',r.my_model_v3],[`Random Forest ensemble v3, best cut-off ${r.v3_best_cutoff.cut}`,r.v3_best_cutoff],[`Tuned (cut-off ${r.tuned_cutoff})`,r.tuned]].map(([n,x])=>`<tr><td>${g}</td><td>${n}</td><td>${x.P}%</td><td>${x.R}%</td><td>${x.F1}</td></tr>`)).join('')+
  `</table><h3>What to change</h3><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul><p style="font-size:12px">Most important features: ${d.top_features.map(f=>f[0]+' ('+f[1]+')').join(', ')}</p>`;}
 </script></body></html>

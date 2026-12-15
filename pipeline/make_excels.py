@@ -12,7 +12,7 @@ dist_of = lambda c: CEN.get(str(c), ('', '', ''))[0]; tal_of = lambda c: CEN.get
 WB = pd.read_csv(K + 'wayback_check.csv', dtype={'code': str}).set_index('code')
 R = pd.read_csv(K + 'all_tests_patches.csv', dtype={'code': str})
 R['district'] = R.code.map(dist_of)
-FAIR = R[~R.source.str[0].isin(['C', 'G'])]          # user asked: Karan units + hilly not in totals
+FAIR = R[~R.source.str[0].isin(['C', 'G'])]          # user asked: Logistic regression units + hilly not in totals
 
 def acc(g):
     tp, fp, fn, tn = (int(g[k].sum()) for k in ('TP', 'FP', 'FN', 'TN'))
@@ -147,13 +147,13 @@ FTR = pd.DataFrame({'Code': FTR.code, 'Village': FTR.code.map(lambda c: CEN.get(
                     'In your 686 list': FTR.code.isin(ML.index), 'Verdict': 'not photo-checked'})
 TT = pd.concat([TT, FTR], ignore_index=True)
 TT = TT[['Test', 'District', 'Taluk', 'Code', 'Village', 'In your 686 list', 'Candidate patches', 'Flagged sites (v3)', 'Flagged ha', 'Patches checked', 'Real changes', 'TP', 'TN', 'FP', 'FN', 'Precision %', 'Recall %', 'Verdict']]
-HK = pd.concat([tests('G', 'Hilly-19 (steep)'), tests('C', 'Rolling-10 (Karan units)')])
+HK = pd.concat([tests('G', 'Hilly-19 (steep)'), tests('C', 'Rolling-10 (Logistic regression units)')])
 HK = HK[['Test', 'District', 'Taluk', 'Code', 'Village', 'In your 686 list', 'Patches checked', 'Real changes', 'TP', 'TN', 'FP', 'FN', 'Precision %', 'Recall %', 'Verdict']]
 
 SUM = []
 for name, pre, inc in [('Training villages, fair test (leave-one-village-out)', 'E', 'yes'), ('Rolling-10 (Dec)', 'B', 'yes'), ('Thrissur-4 (Nov)', 'D', 'yes'),
                        ('New: batch 1 (this week)', 'A batch 1', 'yes'), ('New: batch 2 (this week)', 'A batch 2', 'yes'),
-                       ('Hilly-19 (steep)', 'G', 'NO - you asked to leave out'), ('Rolling-10 Karan units', 'C', 'NO - you asked to leave out')]:
+                       ('Hilly-19 (steep)', 'G', 'NO - you asked to leave out'), ('Rolling-10 Logistic regression units', 'C', 'NO - you asked to leave out')]:
     SUM.append(pd.concat([pd.Series({'Test': name, 'Villages': R[R.source.str.startswith(pre)].code.nunique(), 'In grand total': inc}), acc(R[R.source.str.startswith(pre)])]))
 SUM.append(pd.concat([pd.Series({'Test': 'GRAND TOTAL (all "yes" rows)', 'Villages': FAIR.code.nunique(), 'In grand total': ''}), acc(FAIR)]))
 NT = FAIR[~FAIR.source.str.startswith('E')]
@@ -176,7 +176,7 @@ with pd.ExcelWriter(DESK + 'Kerala_v3_Earlier_Train_Test_Villages.xlsx', engine=
     SUM.to_excel(w, index=False, sheet_name='Summary')
     TV.to_excel(w, index=False, sheet_name='Training villages (25)')
     TT.to_excel(w, index=False, sheet_name='Test villages')
-    HK.to_excel(w, index=False, sheet_name='Hilly + Karan (not in total)')
+    HK.to_excel(w, index=False, sheet_name='Hilly + LogReg (not in total)')
     style(w)
 
 print(SUM.to_string()); print(DS1.to_string()); print(ACC1.to_string())

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Karan's model on Group A batches (runplan/kA*.txt). Resumable: skips finished batches and finished steps.
+# Logistic regression on Group A batches (runplan/kA*.txt). Resumable: skips finished batches and finished steps.
 # Same as run_groups.sh karan, but uses the parallel feature step (karan_p3_fast.py, checked identical to p3_features.py).
 K=/c/Users/Sneha/Downloads/wayanad_final/kerala_all; KP=/c/Users/Sneha/Downloads/karan_repo/kb/pipeline
 PL=/c/Users/Sneha/OneDrive/Desktop/Kerala_Change_Platform

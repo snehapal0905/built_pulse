@@ -1,4 +1,4 @@
-"""Pool our v3 patches + Karan Branch A/B patches, merge overlapping ones into sites, stratify by who flagged it.
+"""Pool RF ensemble v3 patches + Logistic regression Branch A/B patches, merge overlapping ones into sites, stratify by who flagged it.
 -> slope8cmp/outputs/cands.geojson, scores_v3.csv (id,village,lon,lat,px,stratum...)"""
 import json, pandas as pd, numpy as np
 from shapely.geometry import shape, mapping

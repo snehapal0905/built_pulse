@@ -24,11 +24,11 @@ JOBS = {}
 LOCK = threading.Lock()
 
 MODELS = [
-    dict(id='v3', name='My model (Ensemble v3, cut-off 0.41)'),
-    dict(id='v3_recall', name='My model – high recall (cut-off 0.30)'),
-    dict(id='v3_tuned', name='My model – tuned on my labels (after Retrain)'),
-    dict(id='karan', name="Karan's model (Branch A score>=0.50 + Branch B infill)"),
-    dict(id='union', name='My model + Karan together (either one flags)'),
+    dict(id='v3', name='Random Forest ensemble v3 (cut-off 0.41)'),
+    dict(id='v3_recall', name='Random Forest ensemble v3 – high recall (cut-off 0.30)'),
+    dict(id='v3_tuned', name='Random Forest ensemble v3 – tuned on my labels (after Retrain)'),
+    dict(id='karan', name="Logistic regression (Branch A score>=0.50 + Branch B infill)"),
+    dict(id='union', name='Random Forest ensemble v3 + Logistic regression together (either one flags)'),
 ]
 
 # ---------------------------------------------------------------- v3 results
@@ -76,7 +76,7 @@ def load_v3(code):
             F['pred_type'] = tuned_type(tuned, F, F['pred_type'])
     return F, G
 
-# ---------------------------------------------------------------- Karan results
+# ---------------------------------------------------------------- Logistic regression results
 def find_karan(code):
     for d in [K + '/slope8_karan/'] + sorted(glob.glob(K + '/karan_kA*/')) + glob.glob(RUNS + '/karan/*/'):
         if os.path.exists(d + 'dw_patches.geojson'):   # scores_A.csv may still be pending (run in progress)
@@ -348,7 +348,7 @@ def wayback():
 def why_missed(code):
     import why
     d = find_v3(code)
-    if not d: return jsonify(dict(text='My model has not been run on this village yet.'))
+    if not d: return jsonify(dict(text='Random Forest ensemble v3 has not been run on this village yet.'))
     return jsonify(why.why(d, code, float(request.args['lon']), float(request.args['lat'])))
 
 @app.route('/api/labels.csv')

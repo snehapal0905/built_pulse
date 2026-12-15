@@ -32,7 +32,7 @@ li{margin:2px 0}
 <ol class="toc">
 <li>What the model gives as output</li><li>Data used</li><li>Step 1: finding candidate patches</li><li>Step 2: the 32 measurements per patch</li>
 <li>Step 3: the three models and the final score</li><li>What changed from v2 to v3, and why</li><li>Training data and labelling rules</li>
-<li>Test results on villages never used in training</li><li>Comparison with Karan's model</li><li>Choosing the threshold (precision vs recall)</li>
+<li>Test results on villages never used in training</li><li>Comparison with Logistic regression</li><li>Choosing the threshold (precision vs recall)</li>
 <li>Known weak points</li><li>About the 75–80% precision and 75% recall target</li><li>Applying the model to all 232 hilly villages</li>
 <li>Files and how to run again</li><li>Glossary</li></ol>
 
@@ -189,17 +189,17 @@ li{margin:2px 0}
 <tr><td>Thalassery-627273</td><td class="n">26</td><td class="n">16</td><td class="n">16</td><td class="n">114</td><td class="n">62%</td><td class="n">62%</td><td>27/17/15/113</td></tr>
 <tr class="tot"><td>Total v3</td><td class="n">111</td><td class="n">83</td><td class="n">122</td><td class="n">754</td><td class="n">57%</td><td class="n">48%</td><td>110/82/123/755 (57%, 47%)</td></tr>
 </table>
-<p class="small">Best-5 counts include 317 extra patches that only Karan's model proposed (so both models are judged on the same set). 43 real changes found by Karan's model are outside our candidates and count as FN for us.</p>
+<p class="small">Best-5 counts include 317 extra patches that only Logistic regression proposed (so both models are judged on the same set). 43 real changes found by Logistic regression are outside our candidates and count as FN for us.</p>
 
-<h2>9. Comparison with Karan's model (best 5, same patches)</h2>
+<h2>9. Comparison with Logistic regression (best 5, same patches)</h2>
 <table>
 <tr><th>Model</th><th class="n">TP</th><th class="n">FP</th><th class="n">FN</th><th class="n">TN</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Accuracy</th></tr>
 <tr><td>Our model (Ensemble v2)</td><td class="n">110</td><td class="n">82</td><td class="n">123</td><td class="n">755</td><td class="n">57%</td><td class="n">47%</td><td class="n">81%</td></tr>
 <tr><td>Our model (Ensemble v3)</td><td class="n">111</td><td class="n">83</td><td class="n">122</td><td class="n">754</td><td class="n">57%</td><td class="n">48%</td><td class="n">81%</td></tr>
-<tr><td>Karan's model (Branch A + B, Open Buildings check)</td><td class="n">88</td><td class="n">213</td><td class="n">145</td><td class="n">624</td><td class="n">29%</td><td class="n">38%</td><td class="n">67%</td></tr>
-<tr><td>Combined (ours + Karan B + Karan A outside ours)</td><td class="n">148</td><td class="n">253</td><td class="n">85</td><td class="n">584</td><td class="n">37%</td><td class="n">64%</td><td class="n">68%</td></tr>
+<tr><td>Logistic regression (Branch A + B, Open Buildings check)</td><td class="n">88</td><td class="n">213</td><td class="n">145</td><td class="n">624</td><td class="n">29%</td><td class="n">38%</td><td class="n">67%</td></tr>
+<tr><td>Combined (RF ensemble v3 + Logistic regression B + Logistic regression A outside RF ensemble v3)</td><td class="n">148</td><td class="n">253</td><td class="n">85</td><td class="n">584</td><td class="n">37%</td><td class="n">64%</td><td class="n">68%</td></tr>
 </table>
-<p>Karan's model was built for plain villages (Ernakulam). On hilly villages it raises many false alarms. Combining both catches more changes (recall 64%) but precision falls to 37%.</p>
+<p>Logistic regression was built for plain villages (Ernakulam). On hilly villages it raises many false alarms. Combining both catches more changes (recall 64%) but precision falls to 37%.</p>
 
 <h2>10. Choosing the threshold (precision vs recall)</h2>
 <p>A lower threshold flags more patches: more real changes are found (recall up) but more false alarms come in (precision down). Ensemble v3, same tests:</p>

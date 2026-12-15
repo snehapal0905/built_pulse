@@ -1,4 +1,4 @@
-"""Why did my model (v3) not flag this point?  Recomputes the candidate gate at one 10 m pixel (+3x3 around it)."""
+"""Why did Random Forest ensemble v3 not flag this point?  Recomputes the candidate gate at one 10 m pixel (+3x3 around it)."""
 import glob, json, os, numpy as np, rasterio
 from pyproj import Transformer
 _C = {}
@@ -24,15 +24,15 @@ def layers(d, code):
 
 def why(d, code, lon, lat):
     L = layers(d, code)
-    if L is None: return dict(text='No satellite data for this village yet (run my model first).')
+    if L is None: return dict(text='No satellite data for this village yet (run Random Forest ensemble v3 first).')
     x, y = Transformer.from_crs('EPSG:4326', 'EPSG:32643', always_xy=True).transform(lon, lat)
     c, r = ~L['tr'] * (x, y); r, c = int(r), int(c)
     sl = (slice(max(r - 1, 0), r + 2), slice(max(c - 1, 0), c + 2))
     base, drise, nval, dbr = (float(np.nanmax(L[k][sl])) if k != 'base' else float(np.nanmin(L[k][sl])) for k in ('base', 'drise', 'nval', 'dbr'))
     reasons = []
-    if base >= 0.35: reasons.append(f'it already looked BUILT before (built-probability {base:.2f} >= 0.35), so my model skips it on purpose')
+    if base >= 0.35: reasons.append(f'it already looked BUILT before (built-probability {base:.2f} >= 0.35), so Random Forest ensemble v3 skips it on purpose')
     if drise < 0.10: reasons.append(f'the satellite built-signal rose only {drise:.2f} (needs >= 0.10) - change too small/hidden under trees for 10 m pixels')
     if nval < 2: reasons.append('too few cloud-free months')
     if not reasons: reasons.append('it passed the checks at this pixel, but the patch was smaller than 3 pixels (300 m2) or the score was below the cut-off - tick "show unflagged candidates"')
-    hint = ' Brightness jumped here (+%.3f) - looks like a new roof; Karan Branch B / an infill branch would catch it.' % dbr if dbr >= 0.03 and base >= 0.35 else ''
+    hint = ' Brightness jumped here (+%.3f) - looks like a new roof; the Logistic regression infill branch (Branch B) would catch it.' % dbr if dbr >= 0.03 and base >= 0.35 else ''
     return dict(base=round(base, 2), drise=round(drise, 2), nval=int(nval), dbright=round(dbr, 3), text='Not flagged because ' + '; '.join(reasons) + '.' + hint)

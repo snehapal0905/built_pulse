@@ -1,10 +1,10 @@
-"""Parallel copy of Karan's pipeline/p3_features.py (same image, reducer and output; Karan's file untouched).
+"""Parallel copy of the Logistic regression pipeline's p3_features.py (same image, reducer and output; original file untouched).
 Sends 60-patch chunks 8 at a time instead of one by one.  Run with cwd = karan pipeline dir, OUT_DIR set.
 usage: python karan_p3_fast.py dw [out_csv] [limit]"""
 import sys, os, csv, time
 sys.argv = sys.argv[:2] if len(sys.argv) > 1 else ['x', 'dw']
 ARGS = sys.argv
-sys.path.insert(0, os.getcwd())   # Karan pipeline dir (cwd)
+sys.path.insert(0, os.getcwd())   # Logistic regression pipeline dir (cwd)
 from concurrent.futures import ThreadPoolExecutor
 import ee
 ee.Initialize(project=os.environ.get('GEE_PROJECT', 'dynamic-baseline')); ee.data.setDeadline(300000)   # a hung request fails after 5 min and is retried

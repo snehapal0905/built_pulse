@@ -2,7 +2,7 @@
 Sources:
   A  batches 1-2 (kerala_all)                    : v3 frozen, 60 random patches/village, Claude labels
   B  kerala_rolling2 (new rolling 10)            : v3 frozen, 60 random/village
-  C  v4/decmar rolling10_scores (Karan's units)  : v3 score s, labels from best5 (mine) / fresh5 (checked)
+  C  v4/decmar rolling10_scores (Logistic regression units)  : v3 score s, labels from best5 (mine) / fresh5 (checked)
   D  v4/thr5 Thrissur                            : v3 frozen scored here (dm_mean computed here), old labels
   E  training villages (in the 1,905 labels)     : leave-one-village-out v3 (RF5 + ET32 retrained without the village, TS lovo)
   G  kerala_hilly 19 steep villages             : v3 frozen
@@ -51,10 +51,10 @@ L = pd.read_csv(W + 'kerala_rolling2/lab/labels60.csv'); L = L[L.label != 'U']
 for r in L.itertuples():
     add('B rolling-10 (Dec)', r.village.rsplit('-', 1)[0], r.village.rsplit('-', 1)[1], r.label in ('N', 'C'), r.score)
 
-# ---- C: Karan's units (v3 score already in s)
+# ---- C: Logistic regression units (v3 score already in s)
 L = pd.read_csv(W + 'v4/decmar/rolling10_scores.csv')
 for r in L.itertuples():
-    add('C rolling-10 (Karan units)', r.village.rsplit('-', 1)[0], r.village.rsplit('-', 1)[1], bool(r.y), r.s)
+    add('C rolling-10 (Logistic regression units)', r.village.rsplit('-', 1)[0], r.village.rsplit('-', 1)[1], bool(r.y), r.s)
 
 # ---- D: Thrissur thr5 -> compute dm features, score v3
 d = W + 'v4/thr5/'; BN = json.load(open(d + 'data/bands.json')); V = json.load(open(d + 'data/villages.geojson'))
@@ -116,7 +116,7 @@ R['flag'] = R.score >= THR
 R['TP'] = R.real & R.flag; R['FP'] = ~R.real & R.flag; R['FN'] = R.real & ~R.flag; R['TN'] = ~R.real & ~R.flag
 R.to_csv(K + 'all_tests_patches.csv', index=False)
 pd.DataFrame([dict(village=v, code=c, set=TRDS[v], labelled=int((D.village == v).sum()), real=int(D.y[D.village == v].sum())) for v, c in TR.items()]).to_csv(K + 'training_villages.csv', index=False)
-R = R[~R.source.str[0].isin(['C', 'G'])]  # user: drop Karan's units and hilly
+R = R[~R.source.str[0].isin(['C', 'G'])]  # user: drop Logistic regression units and hilly
 
 def summ(g):
     tp, fp, fn, tn = (int(g[k].sum()) for k in ('TP', 'FP', 'FN', 'TN'))

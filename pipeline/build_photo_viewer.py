@@ -2,7 +2,7 @@
 import os, json, shutil, pandas as pd
 K='C:/Users/Sneha/Downloads/wayanad_final/kerala_all'; OUT='C:/Users/Sneha/OneDrive/Desktop/Kerala_Photo_Check_Viewer'
 os.makedirs(OUT+'/chips',exist_ok=True)
-GROUP={'batch01':'Batch 1','batch02':'Batch 2','karan11':"Karan's test villages"}
+GROUP={'batch01':'Batch 1','batch02':'Batch 2','karan11':"Logistic regression test villages"}
 rows=[]
 for b,g in GROUP.items():
     L=pd.read_csv(f'{K}/{b}/lab/labels60.csv'); S=pd.read_csv(f'{K}/{b}/lab/sample60.csv',dtype=str)

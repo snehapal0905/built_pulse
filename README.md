@@ -9,11 +9,11 @@ Satellite-based detection of new buildings and cleared land in rolling (5–10°
 | `pipeline/` | Batch pipeline on Google Earth Engine: village outline -> candidates -> time-series -> v3 score -> village stats |
 | `platform/` | Flask + Leaflet web app: district/village tree, before/after slider, new built / cleared layers, night lights, labelling, retrain |
 | `runplan/` | Village code lists per batch (Group B `gB*`, Group A `kA*`) |
-| `results/` | Group B village results (Excel) |
+| `results/` | `Kerala_All_Villages_Results.xlsx` (851 villages) and flagged patches per batch (geojson) |
 
 ## Groups
-- Group A = 5–7.5° slope -> Karan's plain-land model (Branch A DW rule + L1 score >= 0.50, Branch B infill)
-- Group B = 7.5–10° slope -> my model (Ensemble v3)
+- Group A = 5–7.5° slope -> Logistic regression (Branch A DW rule + L1 score >= 0.50, Branch B infill)
+- Group B = 7.5–10° slope -> Random Forest ensemble v3
 
 ## Pipeline
 ```

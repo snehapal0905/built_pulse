@@ -1,5 +1,5 @@
 #!/bin/sh
-# Parallel-safe Karan Group A runner.  usage: run_karan_par.sh <gee_project> <profile_dir|-> <fwd|rev>
+# Parallel-safe Logistic regression Group A runner.  usage: run_karan_par.sh <gee_project> <profile_dir|-> <fwd|rev>
 # Two copies (two GEE accounts) can run together: each batch is claimed with an atomic lock dir, one goes forward, one backward.
 K=/c/Users/Sneha/Downloads/wayanad_final/kerala_all; KP=/c/Users/Sneha/Downloads/karan_repo/kb/pipeline
 PL=/c/Users/Sneha/OneDrive/Desktop/Kerala_Change_Platform

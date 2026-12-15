@@ -43,7 +43,7 @@ cols = [('State', 9), ('District', 14), ('Sub-district', 16), ('Village name', 2
         ('% growth of village (new built ÷ total grids)', 13)]
 header(ws, cols, {**{j: NTLFILL for j in range(14, 22)}, **{j: MFILL for j in range(9, 14)}, 22: MFILL})
 ws.cell(row=1, column=12).comment = Comment("Average of the model's score over this village's flagged NEW BUILT patches. "
-    "My model (v3): ensemble score 0-1, flagged at >= 0.41. Karan's model: logistic score 0-1, flagged at >= 0.5; "
+    "Random Forest ensemble v3: ensemble score 0-1, flagged at >= 0.41. Logistic regression: logistic score 0-1, flagged at >= 0.5; "
     "infill (Branch B) patches have no score and are left out of this average.", 'Sneha')
 ws.cell(row=1, column=21).comment = Comment('Rank of the night-lights built score among all 1,352 villages in the night-lights file (1 = highest).', 'Sneha')
 ws.cell(row=1, column=22).comment = Comment('Formula: flagged new-built patches ÷ total 300 m² grids of the village.', 'Sneha')
@@ -95,9 +95,9 @@ notes = ['How to read this file',
  '• Sheet "All villages": one row per village/town that was run (coastal villages left out). Columns are in the order asked.',
  '• Sheet "Coastal – not run": villages within 5 km of the sea, skipped as decided.',
  '• Terrain: Rolling = slope 5–10°, Hilly = ≥ 10° (mean village slope, Copernicus DEM). Plain (< 5°) villages were not part of this run.',
- "• Model used: Rolling 5–7.5° → Logistic regression (Karan's model, flagged at score ≥ 0.5, plus infill rule). Rolling 7.5–10° and Hilly → Random Forest ensemble v3 (my model, flagged at ≥ 0.41).",
+ "• Model used: Rolling 5–7.5° → Logistic regression (flagged at score ≥ 0.5, plus infill rule). Rolling 7.5–10° and Hilly → Random Forest ensemble v3 (flagged at ≥ 0.41).",
  '• Total grids = village area ÷ 300 m².  % growth = flagged new-built patches ÷ total grids (formula in the sheet).',
- '• Model score of new built = average (and highest) model score of the flagged new-built patches. Karan infill patches have no score, so they are counted but not in the average.',
+ '• Model score of new built = average (and highest) model score of the flagged new-built patches. Logistic regression infill patches have no score, so they are counted but not in the average.',
  '• Night lights = VIIRS monthly avg radiance, mean over village, Jan+Feb of each year. CAGR, slope, built score and ranking come from the night-lights file '
  '(Kerala_NTL_Yearly_v2_2023_2026.xlsx); for villages not in that file they were computed the same way and ranked against its 1,352 villages.',
  '• All counts are model output. They have not been checked by eye on imagery.']

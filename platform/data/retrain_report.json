@@ -94,9 +94,9 @@
   ]
  ],
  "tips": [
-  "Group A: my model now P59 R51 (F1 55). Best simple cut-off 0.25 gives P50 R85. Tuned model (cut-off 0.25) gives P51 R78 (F1 62, tested on villages it did not see).",
+  "Group A: Random Forest ensemble v3 now P59 R51 (F1 55). Best simple cut-off 0.25 gives P50 R85. Tuned model (cut-off 0.25) gives P51 R78 (F1 62, tested on villages it did not see).",
   "  -> Group A: use the tuned model, it is clearly better here.",
-  "Group B: my model now P67 R71 (F1 69). Best simple cut-off 0.29 gives P63 R83. Tuned model (cut-off 0.39) gives P68 R75 (F1 72, tested on villages it did not see).",
+  "Group B: Random Forest ensemble v3 now P67 R71 (F1 69). Best simple cut-off 0.29 gives P63 R83. Tuned model (cut-off 0.39) gives P68 R75 (F1 72, tested on villages it did not see).",
   "  -> Group B: use the tuned model, it is clearly better here.",
   "Missed changes (FN, 161): radar change d_vv -0.21 vs -0.65 for caught ones, brightness change 0.006 vs 0.018, size 2500 m2 vs 2800 m2. Weak signals = small houses under trees; a new branch using higher-resolution imagery would be needed to catch them."
  ]
