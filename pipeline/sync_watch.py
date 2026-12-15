@@ -15,7 +15,7 @@ def export(b):
     for f in json.load(open(d + 'infill_patches.geojson'))['features']:
         q = f['properties']; F.append(dict(type='Feature', geometry=f['geometry'], properties=dict(id=q['id'], village_code=str(q.get('village_code')), branch='B infill', score=None, type='new_built')))
     os.makedirs(f'{REPO}/results/groupA_logistic_regression', exist_ok=True)
-    json.dump(dict(type='FeatureCollection', features=F), open(f'{REPO}/results/groupA_logistic_regression/{b}_flagged.geojson', 'w'))
+    json.dump(dict(type='FeatureCollection', features=F), open(f'{REPO}/results/groupA_logistic_regression/{b.replace("karan_", "")}_flagged.geojson', 'w'))
     return len(F)
 done = set(open(DONEF).read().split()) if os.path.exists(DONEF) else set()
 def plan(): return sorted(os.path.basename(f)[:-4] for f in glob.glob(K + '/runplan/kA*.txt') + glob.glob(K + '/runplan/gB12.txt'))

@@ -1,6 +1,6 @@
 """Parallel copy of the Logistic regression pipeline's p3_features.py (same image, reducer and output; original file untouched).
 Sends 60-patch chunks 8 at a time instead of one by one.  Run with cwd = karan pipeline dir, OUT_DIR set.
-usage: python karan_p3_fast.py dw [out_csv] [limit]"""
+usage: python logreg_p3_fast.py dw [out_csv] [limit]"""
 import sys, os, csv, time
 sys.argv = sys.argv[:2] if len(sys.argv) > 1 else ['x', 'dw']
 ARGS = sys.argv
