@@ -1,4 +1,4 @@
-"""Final Kerala results Excel -> Desktop/Kerala_All_Villages_Results.xlsx (columns in the order the user asked)."""
+"""Final Kerala results Excel -> Desktop/Kerala_Built_Results.xlsx (columns in the order the user asked)."""
 import os, sys, pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -6,7 +6,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.comments import Comment
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(HERE)
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), 'Kerala_All_Villages_Results.xlsx')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), 'Kerala_Built_Results.xlsx')
 V = pd.read_csv('data/villages.csv', dtype={'code': str})
 R = pd.read_csv('data/village_results.csv', dtype={'code': str})
 N = pd.read_csv('data/ntl.csv', dtype={'code': str})
