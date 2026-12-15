@@ -49,10 +49,14 @@ for v in V.itertuples():
         types = f.pred_type; ha = f.ha if 'ha' in f else f.px * 0.01
         r.update(model='My model (v3)', candidates=len(F), flagged=len(f), new_built=int(types.isin(['new_built', 'barren_to_built']).sum()),
                  cleared=int((types == 'cleared').sum()), new_built_ha=round(float(ha[types != 'cleared'].sum()), 2), cleared_ha=round(float(ha[types == 'cleared'].sum()), 2))
+        nb = f.score[types.isin(['new_built', 'barren_to_built'])]
+        if len(nb): r.update(nb_score_mean=round(float(nb.mean()), 4), nb_score_max=round(float(nb.max()), 4))
     elif model == 'karan' and v.code in IK:
         P = app.load_karan(v.code); f = [p for p in P if p['flag'] == 1]
         r.update(model="Karan's model", candidates=len(P), flagged=len(f), new_built=sum(p['pred_type'] != 'cleared' for p in f),
                  cleared=sum(p['pred_type'] == 'cleared' for p in f), infill=sum(p['branch'].startswith('B') for p in f))
+        nb = [p['score'] for p in f if p['pred_type'] != 'cleared' and p['score'] is not None and p['score'] == p['score']]
+        if nb: r.update(nb_score_mean=round(float(np.mean(nb)), 4), nb_score_max=round(float(np.max(nb)), 4))
     elif model == 'v3' and v.code in ZERO:     # model ran, but not a single candidate patch in the village
         r.update(model='My model (v3)', candidates=0, flagged=0, new_built=0, cleared=0, new_built_ha=0.0, cleared_ha=0.0)
     else:
